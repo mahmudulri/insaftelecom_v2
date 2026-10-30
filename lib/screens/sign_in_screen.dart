@@ -209,7 +209,7 @@ class _SignInScreenState extends State<SignInScreen> {
                                         child: Row(
                                           children: [
                                             Center(
-                                              child: KText(
+                                              child: NText(
                                                 text: languagesController
                                                     .alllanguagedata[index]["fullname"]
                                                     .toString(),
@@ -227,14 +227,14 @@ class _SignInScreenState extends State<SignInScreen> {
                         },
                       );
                     },
-                    child: KText(
+                    child: NText(
                       text: languagesController.tr("LOGIN"),
                       fontSize: 20,
                       color: Colors.white,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
-                  KText(
+                  NText(
                     text: languagesController.tr("ENTER_YOUR_LOGIN_INFO"),
                     fontSize: 12,
                     color: Color(0xffF4F6F8),
@@ -252,13 +252,13 @@ class _SignInScreenState extends State<SignInScreen> {
                   SizedBox(height: 10),
                   Row(
                     children: [
-                      KText(
+                      NText(
                         text: languagesController.tr("FORGOT_YOUR_PASSWORD"),
                         color: Colors.white,
                         fontSize: 12,
                       ),
                       SizedBox(width: 8),
-                      KText(
+                      NText(
                         text: languagesController.tr("PASSWORD_RECOVERY"),
                         color: Colors.white,
                         fontSize: 12,
@@ -299,7 +299,7 @@ class _SignInScreenState extends State<SignInScreen> {
                           onTap: () {
                             whatsapp();
                           },
-                          child: Icon(
+                          child: FaIcon(
                             FontAwesomeIcons.whatsapp,
                             size: 40,
                             color: Colors.white,
@@ -320,7 +320,7 @@ class _SignInScreenState extends State<SignInScreen> {
                           onTap: () {
                             _makePhoneCall(phoneNumber);
                           },
-                          child: Icon(
+                          child: FaIcon(
                             FontAwesomeIcons.phone,
                             size: 28,
                             color: Colors.white,
@@ -333,7 +333,7 @@ class _SignInScreenState extends State<SignInScreen> {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      KText(
+                      NText(
                         text: languagesController.tr("HAVE_NOT_REGISTERED_YET"),
                         color: Colors.white,
                         fontSize: 14,
@@ -343,7 +343,7 @@ class _SignInScreenState extends State<SignInScreen> {
                         onTap: () {
                           Get.to(() => SignUpScreen());
                         },
-                        child: KText(
+                        child: NText(
                           text: languagesController.tr("REGISTER"),
                           color: Colors.white,
                           fontSize: 14,
@@ -466,7 +466,7 @@ class SinInbutton extends StatelessWidget {
                   ),
                 ),
                 child: Center(
-                  child: KText(
+                  child: NText(
                     text: buttonName.toString(),
                     color: Colors.white,
                     fontSize: 15,

@@ -107,13 +107,13 @@ class _CreateSellingPriceScreenState extends State<CreateSellingPriceScreen> {
                             borderRadius: BorderRadius.circular(8),
                           ),
                           child: Center(
-                            child: Icon(FontAwesomeIcons.chevronLeft),
+                            child: FaIcon(FontAwesomeIcons.chevronLeft),
                           ),
                         ),
                       ),
                       Spacer(),
                       Obx(
-                        () => KText(
+                        () => NText(
                           text: languagesController.tr("CREATE_SELLING_PRICE"),
                           fontWeight: FontWeight.bold,
                           fontSize: screenWidth * 0.045,
@@ -275,7 +275,7 @@ class _CreateSellingPriceScreenState extends State<CreateSellingPriceScreen> {
                                   ),
                                 ),
                               ),
-                              Icon(
+                              FaIcon(
                                 FontAwesomeIcons.chevronDown,
                                 size: screenHeight * 0.018,
                                 color: Colors.grey,
@@ -357,7 +357,7 @@ class _CreateSellingPriceScreenState extends State<CreateSellingPriceScreen> {
                               radius: 22,
                               backgroundColor: Colors.white,
                               child: Center(
-                                child: Icon(
+                                child: FaIcon(
                                   FontAwesomeIcons.chevronDown,
                                   size: 14,
                                 ),

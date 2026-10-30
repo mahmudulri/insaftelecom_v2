@@ -47,11 +47,8 @@ class ProductButton extends StatelessWidget {
               // SizedBox(
               //   width: 10,
               // ),
-              Icon(
-                Icons.menu,
-                color: Colors.white,
-              ),
-              KText(
+              Icon(Icons.menu, color: Colors.white),
+              NText(
                 text: languagesController.tr("VIEW_PRODUCTS"),
                 fontSize: 16,
                 fontWeight: FontWeight.w600,
@@ -73,7 +70,7 @@ class ProductButton extends StatelessWidget {
                 // ),
                 child: Padding(
                   padding: EdgeInsets.all(10.0),
-                  child: Icon(
+                  child: FaIcon(
                     box.read("language") != "Fa"
                         ? FontAwesomeIcons.arrowRight
                         : FontAwesomeIcons.arrowLeft,

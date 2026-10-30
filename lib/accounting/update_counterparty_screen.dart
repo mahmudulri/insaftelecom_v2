@@ -294,7 +294,7 @@ class _UpdateCounterpartyScreenState extends State<UpdateCounterpartyScreen> {
           _appBarButton(icon: Icons.arrow_back_rounded, onTap: Get.back),
           const SizedBox(width: 10),
           Expanded(
-            child: KText(
+            child: NText(
               text: languageController.tr('UPDATE_COUNTER_PARTY'),
               color: AppColors.primaryColor,
               fontSize: 15,
@@ -387,7 +387,7 @@ class _UpdateCounterpartyScreenState extends State<UpdateCounterpartyScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                KText(
+                NText(
                   text: name.isNotEmpty
                       ? name
                       : languageController.tr('COUNTER_PARTY'),
@@ -399,7 +399,7 @@ class _UpdateCounterpartyScreenState extends State<UpdateCounterpartyScreen> {
                 ),
                 if (type.isNotEmpty) ...[
                   const SizedBox(height: 4),
-                  KText(
+                  NText(
                     text: languageController.tr(type.toUpperCase()),
                     color: Colors.white.withOpacity(0.66),
                     fontSize: 9,
@@ -419,7 +419,7 @@ class _UpdateCounterpartyScreenState extends State<UpdateCounterpartyScreen> {
               border: Border.all(color: Colors.white.withOpacity(0.08)),
             ),
             child: Obx(
-              () => KText(
+              () => NText(
                 text: updatePartyController.createDefaultAccount.value
                     ? languageController.tr('CREATE_DEFAULT_ACCOUNT')
                     : languageController.tr('ACCOUNT_TYPE'),
@@ -477,7 +477,7 @@ class _UpdateCounterpartyScreenState extends State<UpdateCounterpartyScreen> {
               items: typeOptions.map((item) {
                 return DropdownMenuItem<String>(
                   value: item['value'],
-                  child: KText(
+                  child: NText(
                     text: item['title'] ?? '',
                     color: AppColors.primaryColor,
                     fontSize: 11.5,
@@ -521,7 +521,7 @@ class _UpdateCounterpartyScreenState extends State<UpdateCounterpartyScreen> {
               items: accountTypeOptions.map((item) {
                 return DropdownMenuItem<String>(
                   value: item['value'],
-                  child: KText(
+                  child: NText(
                     text: item['title'] ?? '',
                     color: AppColors.primaryColor,
                     fontSize: 11.5,
@@ -578,7 +578,7 @@ class _UpdateCounterpartyScreenState extends State<UpdateCounterpartyScreen> {
                   ),
                   const SizedBox(width: 9),
                   Expanded(
-                    child: KText(
+                    child: NText(
                       text: languageController.tr('CREATE_DEFAULT_ACCOUNT'),
                       color: AppColors.primaryColor,
                       fontSize: 10.5,
@@ -664,7 +664,7 @@ class _UpdateCounterpartyScreenState extends State<UpdateCounterpartyScreen> {
               color: AppColors.afraPayBackground,
               borderRadius: BorderRadius.circular(13),
             ),
-            child: KText(
+            child: NText(
               text: languageController.tr('NO_CURRENCY_FOUND'),
               color: AppColors.fontColor,
               fontSize: 10,
@@ -720,7 +720,7 @@ class _UpdateCounterpartyScreenState extends State<UpdateCounterpartyScreen> {
                           : AppColors.primaryColor.withOpacity(0.07),
                     ),
                   ),
-                  child: KText(
+                  child: NText(
                     text: currency.code?.toString() ?? '--',
                     color: isSelected ? Colors.white : AppColors.primaryColor,
                     fontSize: 10,
@@ -772,7 +772,7 @@ class _UpdateCounterpartyScreenState extends State<UpdateCounterpartyScreen> {
               ),
               const SizedBox(width: 8),
               Expanded(
-                child: KText(
+                child: NText(
                   text: title,
                   color: AppColors.primaryColor,
                   fontSize: 11.5,
@@ -830,7 +830,7 @@ class _UpdateCounterpartyScreenState extends State<UpdateCounterpartyScreen> {
           child: Row(
             children: [
               Expanded(
-                child: KText(
+                child: NText(
                   text: languageController.tr('NO_OFFICE_FOUND'),
                   color: AppColors.fontColor,
                   fontSize: 10,
@@ -877,7 +877,7 @@ class _UpdateCounterpartyScreenState extends State<UpdateCounterpartyScreen> {
           color: AppColors.fontColor,
         ),
         decoration: _dropdownDecoration(languageController.tr('SELECT_OFFICE')),
-        hint: KText(
+        hint: NText(
           text: languageController.tr('PLEASE_SELECT_AN_OFFICE'),
           color: AppColors.fontColor,
           fontSize: 11,
@@ -894,7 +894,7 @@ class _UpdateCounterpartyScreenState extends State<UpdateCounterpartyScreen> {
 
           return DropdownMenuItem<int>(
             value: office.id,
-            child: KText(
+            child: NText(
               text: code.isEmpty ? name : '$name ($code)',
               color: AppColors.primaryColor,
               fontSize: 11.5,
@@ -915,7 +915,7 @@ class _UpdateCounterpartyScreenState extends State<UpdateCounterpartyScreen> {
     return InputDecoration(
       filled: true,
       fillColor: AppColors.primaryColor.withOpacity(0.045),
-      label: KText(
+      label: NText(
         text: label,
         color: AppColors.fontColor,
         fontSize: 10,
@@ -996,7 +996,7 @@ class _UpdateCounterpartyScreenState extends State<UpdateCounterpartyScreen> {
                           size: 18,
                         ),
                         const SizedBox(width: 6),
-                        KText(
+                        NText(
                           text: languageController.tr('UPDATE_NOW'),
                           color: Colors.white,
                           fontSize: 12.5,

@@ -104,7 +104,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                             radius: 30,
                           ),
                           SizedBox(height: 10),
-                          KText(
+                          NText(
                             text: languagesController.tr("ORDER_DETAILS"),
                             fontSize: 18,
                             fontWeight: FontWeight.w600,
@@ -119,7 +119,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                             height: 40,
                           ),
                           SizedBox(height: 6),
-                          KText(
+                          NText(
                             text: widget.status.toString() == "0"
                                 ? languagesController.tr("PENDING")
                                 : widget.status.toString() == "1"
@@ -168,7 +168,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                               ),
                               SizedBox(width: 8),
 
-                              KText(
+                              NText(
                                 text: widget.validityType.toString() == "yearly"
                                     ? languagesController.tr("YEARLY")
                                     : widget.validityType.toString() ==
@@ -193,7 +193,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                             ],
                           ),
                           SizedBox(height: 10),
-                          KText(
+                          NText(
                             text: widget.rechargebleAccount.toString(),
                             fontSize: 17,
                             color: Color(0xff212B36),
@@ -207,7 +207,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                           Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              KText(
+                              NText(
                                 text: languagesController.tr(
                                   "TRANSACTION_NUMBER",
                                 ),
@@ -215,7 +215,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                                 color: Color(0xff637381),
                                 fontWeight: FontWeight.w400,
                               ),
-                              KText(
+                              NText(
                                 text: widget.orderID.toString(),
                                 fontSize: 15,
                                 color: Color(0xff637381),
@@ -227,7 +227,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                           Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              KText(
+                              NText(
                                 text: languagesController.tr(
                                   "TRANSACTION_DATE",
                                 ),
@@ -254,7 +254,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                           Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              KText(
+                              NText(
                                 text: languagesController.tr("TIME"),
                                 fontSize: 14,
                                 color: Color(0xff637381),
@@ -284,7 +284,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
-                                KText(
+                                NText(
                                   text: languagesController.tr("PRICE"),
                                   fontSize: 14,
                                   color: Color(0xff637381),
@@ -292,13 +292,13 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                                 ),
                                 Row(
                                   children: [
-                                    KText(
+                                    NText(
                                       text: widget.currencyCode.toString(),
                                       fontSize: 14,
                                       color: Colors.grey,
                                     ),
                                     SizedBox(width: 8),
-                                    KText(
+                                    NText(
                                       text:
                                           NumberFormat.currency(
                                             locale: 'en_US',
@@ -323,7 +323,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                             color: Colors.grey.shade300,
                           ),
                           SizedBox(height: 10),
-                          KText(
+                          NText(
                             text: widget.resellerName.toString(),
                             fontSize: 15,
                             color: Color(0xff637381),
@@ -331,7 +331,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
 
                           //     Row(
                           //       children: [
-                          //         KText(
+                          //         NText(
                           //           text: box.read("currency_code"),
                           //           fontSize: 14,
                           //           color: Colors.grey,
@@ -340,7 +340,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                           //         SizedBox(
                           //           width: 8,
                           //         ),
-                          //         KText(
+                          //         NText(
                           //           text: NumberFormat.currency(
                           //             locale: 'en_US',
                           //             symbol: '',
@@ -363,7 +363,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                           //   mainAxisAlignment:
                           //       MainAxisAlignment.spaceBetween,
                           //   children: [
-                          //     KText(
+                          //     NText(
                           //       text:
                           //           languagesController.tr("PHONE_NUMBER"),
                           //       fontSize: 14,
@@ -374,7 +374,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                           //       width: 10,
                           //     ),
                           //     Flexible(
-                          //       child: KText(
+                          //       child: NText(
                           //         text:
                           //             widget.rechargebleAccount.toString(),
                           //         fontSize: 14,
@@ -387,7 +387,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                           //   mainAxisAlignment:
                           //       MainAxisAlignment.spaceBetween,
                           //   children: [
-                          //     KText(
+                          //     NText(
                           //       text: languagesController.tr("SENDER"),
                           //       fontSize: 14,
                           //       color: Color(0xff637381),
@@ -397,7 +397,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                           //       width: 10,
                           //     ),
                           //     Flexible(
-                          //       child: KText(
+                          //       child: NText(
                           //         text: widget.resellerName.toString(),
                           //         fontSize: 14,
                           //         color: Color(0xff212B36),
@@ -471,7 +471,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                                     borderRadius: BorderRadius.circular(10),
                                   ),
                                   child: Center(
-                                    child: KText(
+                                    child: NText(
                                       text: languagesController.tr(
                                         "SAVE_TO_GALLERY",
                                       ),
@@ -496,7 +496,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                                     borderRadius: BorderRadius.circular(10),
                                   ),
                                   child: Center(
-                                    child: KText(
+                                    child: NText(
                                       text: languagesController.tr("SHARE"),
                                       fontSize: 12,
                                       color: Colors.white,
@@ -525,7 +525,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                             borderRadius: BorderRadius.circular(10),
                           ),
                           child: Center(
-                            child: KText(
+                            child: NText(
                               text: languagesController.tr("CLOSE"),
                               fontSize: 14,
                               color: Colors.black,

@@ -206,7 +206,7 @@ class _AccountsPageState extends State<AccountsPage> {
           // _appBarButton(icon: Icons.arrow_back_rounded, onTap: Get.back),
           // const SizedBox(width: 10),
           Expanded(
-            child: KText(
+            child: NText(
               text: languagesController.tr("ACCOUNTS"),
               color: AppColors.primaryColor,
               fontSize: 15,
@@ -379,7 +379,7 @@ class _AccountsPageState extends State<AccountsPage> {
                           borderRadius: BorderRadius.circular(20),
                           border: Border.all(color: Colors.white, width: 1.5),
                         ),
-                        child: KText(
+                        child: NText(
                           text: activeFilterCount.toString(),
                           color: Colors.white,
                           fontSize: 9,
@@ -508,7 +508,7 @@ class _AccountsPageState extends State<AccountsPage> {
                   ),
                 ),
                 const SizedBox(height: 14),
-                KText(
+                NText(
                   text: languagesController.tr("NO_ACCOUNTS_FOUND"),
                   color: AppColors.fontColor,
                   fontSize: 13,
@@ -628,7 +628,7 @@ class _AccountsPageState extends State<AccountsPage> {
                   ),
                   borderRadius: BorderRadius.circular(13),
                 ),
-                child: KText(
+                child: NText(
                   text: currencyCode,
                   color: Colors.white,
                   fontSize: 10,
@@ -641,7 +641,7 @@ class _AccountsPageState extends State<AccountsPage> {
               const SizedBox(width: 10),
 
               Expanded(
-                child: KText(
+                child: NText(
                   text: account.name ?? "---",
                   color: AppColors.primaryColor,
                   fontSize: 13.5,
@@ -658,7 +658,7 @@ class _AccountsPageState extends State<AccountsPage> {
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
-                  KText(
+                  NText(
                     text:
                         "${account.currency?.symbol ?? currencyCode} "
                         "${formatMoney(account.currentBalance)}",
@@ -675,7 +675,7 @@ class _AccountsPageState extends State<AccountsPage> {
                     children: [
                       Icon(balanceRelationIcon, size: 12, color: balanceColor),
                       const SizedBox(width: 4),
-                      KText(
+                      NText(
                         text: balanceRelationText,
                         color: balanceColor,
                         fontSize: 9.5,
@@ -726,7 +726,7 @@ class _AccountsPageState extends State<AccountsPage> {
               children: [
                 const Icon(Icons.add_rounded, color: Colors.white, size: 19),
                 const SizedBox(width: 6),
-                KText(
+                NText(
                   text: languagesController.tr("ADD_NEW_ACCOUNT"),
                   color: Colors.white,
                   fontSize: 13,
@@ -824,7 +824,7 @@ class _AccountsPageState extends State<AccountsPage> {
                         ),
                         const SizedBox(width: 9),
                         Expanded(
-                          child: KText(
+                          child: NText(
                             text: languagesController.tr("FILTER"),
                             color: AppColors.primaryColor,
                             fontSize: 15,
@@ -895,7 +895,7 @@ class _AccountsPageState extends State<AccountsPage> {
                         items: [
                           DropdownMenuItem<String>(
                             value: "",
-                            child: KText(
+                            child: NText(
                               text: languagesController.tr("SELECT_CURRENCY"),
                               color: AppColors.fontColor,
                               fontSize: 12,
@@ -905,7 +905,7 @@ class _AccountsPageState extends State<AccountsPage> {
                           ...uniqueCurrencies.map(
                             (currency) => DropdownMenuItem<String>(
                               value: currency.code.toString(),
-                              child: KText(
+                              child: NText(
                                 text:
                                     "${currency.name ?? currency.code ?? ""} (${currency.code ?? ""})",
                                 color: AppColors.primaryColor,
@@ -965,7 +965,7 @@ class _AccountsPageState extends State<AccountsPage> {
                         items: [
                           DropdownMenuItem<int>(
                             value: 0,
-                            child: KText(
+                            child: NText(
                               text: languagesController.tr(
                                 "SELECT_COUNTER_PARTY",
                               ),
@@ -977,7 +977,7 @@ class _AccountsPageState extends State<AccountsPage> {
                           ...uniqueCounterparties.map(
                             (counterparty) => DropdownMenuItem<int>(
                               value: counterparty.id,
-                              child: KText(
+                              child: NText(
                                 text: counterparty.name ?? "---",
                                 color: AppColors.primaryColor,
                                 fontSize: 12,
@@ -1035,7 +1035,7 @@ class _AccountsPageState extends State<AccountsPage> {
                         items: [
                           DropdownMenuItem<int>(
                             value: 0,
-                            child: KText(
+                            child: NText(
                               text: languagesController.tr("SELECT_OFFICE"),
                               color: AppColors.fontColor,
                               fontSize: 12,
@@ -1045,7 +1045,7 @@ class _AccountsPageState extends State<AccountsPage> {
                           ...uniqueOffices.map(
                             (office) => DropdownMenuItem<int>(
                               value: office.id,
-                              child: KText(
+                              child: NText(
                                 text: office.name ?? "---",
                                 color: AppColors.primaryColor,
                                 fontSize: 12,
@@ -1079,7 +1079,7 @@ class _AccountsPageState extends State<AccountsPage> {
                       items: [
                         DropdownMenuItem<String>(
                           value: "",
-                          child: KText(
+                          child: NText(
                             text: languagesController.tr(
                               "SELECT_BALANCE_STATUS",
                             ),
@@ -1090,7 +1090,7 @@ class _AccountsPageState extends State<AccountsPage> {
                         ),
                         DropdownMenuItem<String>(
                           value: "receivable",
-                          child: KText(
+                          child: NText(
                             text: languagesController.tr("RECEIVABLE"),
                             color: AppColors.primaryColor,
                             fontSize: 12,
@@ -1099,7 +1099,7 @@ class _AccountsPageState extends State<AccountsPage> {
                         ),
                         DropdownMenuItem<String>(
                           value: "payable",
-                          child: KText(
+                          child: NText(
                             text: languagesController.tr("PAYABLE"),
                             color: AppColors.primaryColor,
                             fontSize: 12,
@@ -1137,7 +1137,7 @@ class _AccountsPageState extends State<AccountsPage> {
                                   ),
                                 ),
                               ),
-                              child: KText(
+                              child: NText(
                                 text: languagesController.tr("REMOVE_FILTER"),
                                 color: AppColors.primaryColor,
                                 fontSize: 11.5,
@@ -1171,7 +1171,7 @@ class _AccountsPageState extends State<AccountsPage> {
                                 ),
                                 borderRadius: BorderRadius.circular(13),
                               ),
-                              child: KText(
+                              child: NText(
                                 text: languagesController.tr("APPLY_FILTER"),
                                 color: Colors.white,
                                 fontSize: 11.5,
@@ -1195,7 +1195,7 @@ class _AccountsPageState extends State<AccountsPage> {
   }
 
   Widget _filterLabel(String text) {
-    return KText(
+    return NText(
       text: text,
       color: AppColors.primaryColor,
       fontSize: 11.5,
@@ -1266,7 +1266,7 @@ class _AccountsPageState extends State<AccountsPage> {
           const SizedBox(width: 5),
           ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 145),
-            child: KText(
+            child: NText(
               text: label,
               color: AppColors.primaryColor,
               fontSize: 9.5,
@@ -1389,7 +1389,7 @@ class _AccountsPageState extends State<AccountsPage> {
                         ),
                         borderRadius: BorderRadius.circular(13),
                       ),
-                      child: KText(
+                      child: NText(
                         text: account.currencyCode ?? "--",
                         color: Colors.white,
                         fontSize: 10,
@@ -1401,7 +1401,7 @@ class _AccountsPageState extends State<AccountsPage> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          KText(
+                          NText(
                             text: account.name ?? "---",
                             color: AppColors.primaryColor,
                             fontSize: 14,
@@ -1410,7 +1410,7 @@ class _AccountsPageState extends State<AccountsPage> {
                             overflow: TextOverflow.ellipsis,
                           ),
                           const SizedBox(height: 3),
-                          KText(
+                          NText(
                             text: account.accountType ?? "---",
                             color: AppColors.fontColor,
                             fontSize: 10,
@@ -1519,7 +1519,7 @@ class _AccountsPageState extends State<AccountsPage> {
             children: [
               SizedBox(
                 width: 120,
-                child: KText(
+                child: NText(
                   text: title,
                   color: AppColors.fontColor,
                   fontSize: 10.5,
@@ -1527,7 +1527,7 @@ class _AccountsPageState extends State<AccountsPage> {
                 ),
               ),
               Expanded(
-                child: KText(
+                child: NText(
                   text: value,
                   color: AppColors.primaryColor,
                   fontSize: 10.5,

@@ -87,7 +87,7 @@ class _CurrencyScreenState extends State<CurrencyScreen> {
           _appBarButton(icon: Icons.arrow_back_rounded, onTap: Get.back),
           const SizedBox(width: 10),
           Expanded(
-            child: KText(
+            child: NText(
               text: languagesController.tr('CURRENCY'),
               color: AppColors.primaryColor,
               fontSize: 15,
@@ -192,7 +192,7 @@ class _CurrencyScreenState extends State<CurrencyScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    KText(
+                    NText(
                       text: languagesController.tr('ACCOUNTING_CURRENCIES'),
                       color: Colors.white,
                       fontSize: 13.5,
@@ -201,7 +201,7 @@ class _CurrencyScreenState extends State<CurrencyScreen> {
                       overflow: TextOverflow.ellipsis,
                     ),
                     const SizedBox(height: 3),
-                    KText(
+                    NText(
                       text:
                           '$totalItems ${languagesController.tr('CURRENCIES_AVAILABLE')}',
                       color: Colors.white.withOpacity(0.68),
@@ -354,7 +354,7 @@ class _CurrencyScreenState extends State<CurrencyScreen> {
                   ),
                   borderRadius: BorderRadius.circular(14),
                 ),
-                child: KText(
+                child: NText(
                   text: symbol,
                   color: Colors.white,
                   fontSize: 11,
@@ -369,7 +369,7 @@ class _CurrencyScreenState extends State<CurrencyScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    KText(
+                    NText(
                       text: name,
                       color: AppColors.primaryColor,
                       fontSize: 13.5,
@@ -387,7 +387,7 @@ class _CurrencyScreenState extends State<CurrencyScreen> {
                         color: AppColors.afraPayBackground,
                         borderRadius: BorderRadius.circular(8),
                       ),
-                      child: KText(
+                      child: NText(
                         text: code,
                         color: AppColors.fontColor,
                         fontSize: 9,
@@ -402,7 +402,7 @@ class _CurrencyScreenState extends State<CurrencyScreen> {
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
-                  KText(
+                  NText(
                     text: rate,
                     color: AppColors.afraPayTurquoise,
                     fontSize: 13,
@@ -412,7 +412,7 @@ class _CurrencyScreenState extends State<CurrencyScreen> {
                     textAlign: TextAlign.end,
                   ),
                   const SizedBox(height: 4),
-                  KText(
+                  NText(
                     text: languagesController.tr('EXCHANGE_RATE_PER_USD'),
                     color: AppColors.fontColor,
                     fontSize: 8.5,
@@ -467,7 +467,7 @@ class _CurrencyScreenState extends State<CurrencyScreen> {
               ),
             ),
             const SizedBox(height: 14),
-            KText(
+            NText(
               text: languagesController.tr('NO_CURRENCIES_FOUND'),
               color: AppColors.primaryColor,
               fontSize: 13,
@@ -475,7 +475,7 @@ class _CurrencyScreenState extends State<CurrencyScreen> {
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 5),
-            KText(
+            NText(
               text: languagesController.tr(
                 'ADD_YOUR_FIRST_ACCOUNTING_CURRENCY',
               ),
@@ -521,7 +521,7 @@ class _CurrencyScreenState extends State<CurrencyScreen> {
               children: [
                 const Icon(Icons.add_rounded, color: Colors.white, size: 19),
                 const SizedBox(width: 6),
-                KText(
+                NText(
                   text: languagesController.tr('ADD_NEW_CURRENCY'),
                   color: Colors.white,
                   fontSize: 13,
@@ -580,7 +580,7 @@ class _CurrencyScreenState extends State<CurrencyScreen> {
                         color: AppColors.afraPayTurquoise.withOpacity(0.08),
                         borderRadius: BorderRadius.circular(12),
                       ),
-                      child: KText(
+                      child: NText(
                         text: code,
                         color: AppColors.afraPayTurquoise,
                         fontSize: 9.5,
@@ -591,7 +591,7 @@ class _CurrencyScreenState extends State<CurrencyScreen> {
                     ),
                     const SizedBox(width: 10),
                     Expanded(
-                      child: KText(
+                      child: NText(
                         text: name,
                         color: AppColors.primaryColor,
                         fontSize: 13.5,
@@ -662,7 +662,7 @@ class _CurrencyScreenState extends State<CurrencyScreen> {
               ),
               const SizedBox(width: 10),
               Expanded(
-                child: KText(
+                child: NText(
                   text: title,
                   color: color,
                   fontSize: 12,
@@ -878,7 +878,7 @@ class _CurrencyScreenState extends State<CurrencyScreen> {
                       ),
                       child: Row(
                         children: [
-                          KText(
+                          NText(
                             text: currency.code ?? '---',
                             color: AppColors.primaryColor,
                             fontSize: 11,
@@ -894,7 +894,7 @@ class _CurrencyScreenState extends State<CurrencyScreen> {
                             ),
                           ),
                           const SizedBox(width: 8),
-                          KText(
+                          NText(
                             text: currency.symbol ?? '---',
                             color: AppColors.fontColor,
                             fontSize: 11,
@@ -1018,7 +1018,7 @@ class _CurrencyScreenState extends State<CurrencyScreen> {
                 ),
               ),
               const SizedBox(height: 14),
-              KText(
+              NText(
                 text: languagesController.tr('DELETE_CURRENCY_QUESTION'),
                 color: AppColors.primaryColor,
                 fontSize: 15.5,
@@ -1028,7 +1028,7 @@ class _CurrencyScreenState extends State<CurrencyScreen> {
                 overflow: TextOverflow.ellipsis,
               ),
               const SizedBox(height: 7),
-              KText(
+              NText(
                 text:
                     '${languagesController.tr('ARE_YOU_SURE_YOU_WANT_TO_DELETE')} ${currency.name ?? languagesController.tr('THIS_CURRENCY')}?',
                 color: AppColors.fontColor,
@@ -1123,7 +1123,7 @@ class _CurrencyScreenState extends State<CurrencyScreen> {
         ),
         const SizedBox(width: 10),
         Expanded(
-          child: KText(
+          child: NText(
             text: title,
             color: AppColors.primaryColor,
             fontSize: 14,
@@ -1154,7 +1154,7 @@ class _CurrencyScreenState extends State<CurrencyScreen> {
   }
 
   Widget _formLabel(String text) {
-    return KText(
+    return NText(
       text: text,
       color: AppColors.primaryColor,
       fontSize: 11.5,
@@ -1221,7 +1221,7 @@ class _CurrencyScreenState extends State<CurrencyScreen> {
         color: const Color(0xFFFFF0F2),
         borderRadius: BorderRadius.circular(10),
       ),
-      child: KText(
+      child: NText(
         text: message,
         color: const Color(0xFFE05263),
         fontSize: 10.5,
@@ -1247,7 +1247,7 @@ class _CurrencyScreenState extends State<CurrencyScreen> {
           borderRadius: BorderRadius.circular(13),
           border: Border.all(color: AppColors.primaryColor.withOpacity(0.06)),
         ),
-        child: KText(
+        child: NText(
           text: title,
           color: AppColors.primaryColor,
           fontSize: 11.5,
@@ -1287,7 +1287,7 @@ class _CurrencyScreenState extends State<CurrencyScreen> {
                   color: Colors.white,
                 ),
               )
-            : KText(
+            : NText(
                 text: title,
                 color: Colors.white,
                 fontSize: 11.5,
@@ -1322,7 +1322,7 @@ class _CurrencyScreenState extends State<CurrencyScreen> {
                   color: Colors.white,
                 ),
               )
-            : KText(
+            : NText(
                 text: title,
                 color: Colors.white,
                 fontSize: 11.5,

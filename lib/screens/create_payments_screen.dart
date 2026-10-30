@@ -126,13 +126,13 @@ class _CreatePaymentsScreenState extends State<CreatePaymentsScreen> {
                             borderRadius: BorderRadius.circular(8),
                           ),
                           child: Center(
-                            child: Icon(FontAwesomeIcons.chevronLeft),
+                            child: FaIcon(FontAwesomeIcons.chevronLeft),
                           ),
                         ),
                       ),
                       Spacer(),
                       Obx(
-                        () => KText(
+                        () => NText(
                           text: languagesController.tr("ADD_NEW_RECEIPT"),
                           fontWeight: FontWeight.bold,
                           fontSize: screenWidth * 0.045,
@@ -184,7 +184,7 @@ class _CreatePaymentsScreenState extends State<CreatePaymentsScreen> {
                   padding: EdgeInsets.symmetric(horizontal: 15),
                   child: ListView(
                     children: [
-                      KText(
+                      NText(
                         text: languagesController.tr("PAYMENT_METHOD"),
                         color: Colors.grey.shade600,
                         fontSize: screenHeight * 0.020,
@@ -267,7 +267,7 @@ class _CreatePaymentsScreenState extends State<CreatePaymentsScreen> {
                                                             ),
                                                         child: Row(
                                                           children: [
-                                                            KText(
+                                                            NText(
                                                               text: data
                                                                   .methodName
                                                                   .toString(),
@@ -293,7 +293,7 @@ class _CreatePaymentsScreenState extends State<CreatePaymentsScreen> {
                               children: [
                                 Expanded(
                                   child: Obx(
-                                    () => KText(
+                                    () => NText(
                                       text: selectedMethod.toString(),
                                       fontSize: screenHeight * 0.020,
                                       color: Colors.grey.shade600,
@@ -304,7 +304,7 @@ class _CreatePaymentsScreenState extends State<CreatePaymentsScreen> {
                                   backgroundColor: AppColors.primaryColor
                                       .withOpacity(0.7),
                                   radius: 15,
-                                  child: Icon(
+                                  child: FaIcon(
                                     FontAwesomeIcons.chevronDown,
                                     color: Colors.white,
                                     size: 17,
@@ -319,12 +319,12 @@ class _CreatePaymentsScreenState extends State<CreatePaymentsScreen> {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          KText(
+                          NText(
                             text: languagesController.tr("AMOUNT"),
                             color: Colors.grey.shade600,
                             fontSize: screenHeight * 0.020,
                           ),
-                          KText(
+                          NText(
                             text: languagesController.tr("CURRENCY"),
                             color: Colors.grey.shade600,
                             fontSize: screenHeight * 0.020,
@@ -410,7 +410,7 @@ class _CreatePaymentsScreenState extends State<CreatePaymentsScreen> {
                                           MainAxisAlignment.spaceBetween,
                                       children: [
                                         Obx(
-                                          () => KText(
+                                          () => NText(
                                             text: selectedcurrency.toString(),
                                             color: Colors.grey.shade600,
                                           ),
@@ -491,7 +491,7 @@ class _CreatePaymentsScreenState extends State<CreatePaymentsScreen> {
                                                                       child: Center(
                                                                         child: Row(
                                                                           children: [
-                                                                            KText(
+                                                                            NText(
                                                                               text: data.symbol.toString(),
                                                                             ),
                                                                           ],
@@ -517,7 +517,7 @@ class _CreatePaymentsScreenState extends State<CreatePaymentsScreen> {
                                                 .primaryColor
                                                 .withOpacity(0.7),
                                             radius: 15,
-                                            child: Icon(
+                                            child: FaIcon(
                                               FontAwesomeIcons.chevronDown,
                                               color: Colors.white,
                                               size: 17,
@@ -534,7 +534,7 @@ class _CreatePaymentsScreenState extends State<CreatePaymentsScreen> {
                         ),
                       ),
                       SizedBox(height: 10),
-                      KText(
+                      NText(
                         text: languagesController.tr("PAYMENT_DATE"),
                         color: Colors.grey.shade600,
                         fontSize: screenHeight * 0.020,
@@ -557,7 +557,7 @@ class _CreatePaymentsScreenState extends State<CreatePaymentsScreen> {
                             children: [
                               Expanded(
                                 child: Obx(
-                                  () => KText(
+                                  () => NText(
                                     text:
                                         addPaymentController.selectedDate.value,
                                     fontSize: screenHeight * 0.020,
@@ -592,7 +592,7 @@ class _CreatePaymentsScreenState extends State<CreatePaymentsScreen> {
                         ),
                       ),
                       SizedBox(height: 10),
-                      KText(
+                      NText(
                         text: languagesController.tr("TRACKING_CODE"),
                         color: Colors.grey.shade600,
                         fontSize: screenHeight * 0.020,
@@ -603,7 +603,7 @@ class _CreatePaymentsScreenState extends State<CreatePaymentsScreen> {
                         controller: addPaymentController.trackingCodeController,
                       ),
                       SizedBox(height: 10),
-                      KText(
+                      NText(
                         text: languagesController.tr("NOTES"),
                         color: Colors.grey.shade600,
                         fontSize: screenHeight * 0.020,
@@ -614,7 +614,7 @@ class _CreatePaymentsScreenState extends State<CreatePaymentsScreen> {
                         controller: addPaymentController.noteController,
                       ),
                       SizedBox(height: 10),
-                      KText(
+                      NText(
                         text: languagesController.tr("PAYMENT_TYPE"),
                         color: Colors.grey.shade600,
                         fontSize: screenHeight * 0.020,
@@ -696,7 +696,7 @@ class _CreatePaymentsScreenState extends State<CreatePaymentsScreen> {
                                                             ),
                                                         child: Row(
                                                           children: [
-                                                            KText(
+                                                            NText(
                                                               text: data.name
                                                                   .toString(),
                                                             ),
@@ -721,7 +721,7 @@ class _CreatePaymentsScreenState extends State<CreatePaymentsScreen> {
                               children: [
                                 Expanded(
                                   child: Obx(
-                                    () => KText(
+                                    () => NText(
                                       text: selectedType.toString(),
                                       fontSize: screenHeight * 0.020,
                                       color: Colors.grey.shade600,
@@ -732,7 +732,7 @@ class _CreatePaymentsScreenState extends State<CreatePaymentsScreen> {
                                   backgroundColor: AppColors.primaryColor
                                       .withOpacity(0.7),
                                   radius: 15,
-                                  child: Icon(
+                                  child: FaIcon(
                                     FontAwesomeIcons.chevronDown,
                                     color: Colors.white,
                                     size: 17,
@@ -744,7 +744,7 @@ class _CreatePaymentsScreenState extends State<CreatePaymentsScreen> {
                         ),
                       ),
                       SizedBox(height: 10),
-                      KText(
+                      NText(
                         text: languagesController.tr("UPLOAD_IMAGES"),
                         color: Colors.grey.shade600,
                         fontSize: screenHeight * 0.020,
@@ -865,7 +865,7 @@ Widget buildImageUploaderBox(
                 : Center(
                     child: Padding(
                       padding: const EdgeInsets.all(8.0),
-                      child: KText(
+                      child: NText(
                         text: label,
                         fontSize: 13,
                         color: Colors.grey.shade500,

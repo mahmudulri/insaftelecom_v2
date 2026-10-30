@@ -166,13 +166,13 @@ class _TransactionsState extends State<Transactions> {
                             borderRadius: BorderRadius.circular(8),
                           ),
                           child: Center(
-                            child: Icon(FontAwesomeIcons.chevronLeft),
+                            child: FaIcon(FontAwesomeIcons.chevronLeft),
                           ),
                         ),
                       ),
                       Spacer(),
                       Obx(
-                        () => KText(
+                        () => NText(
                           text: languagesController.tr("TRANSACTIONS"),
                           fontWeight: FontWeight.bold,
                           fontSize: screenWidth * 0.045,
@@ -229,7 +229,7 @@ class _TransactionsState extends State<Transactions> {
                         },
                         child: CircleAvatar(
                           backgroundColor: Colors.transparent,
-                          child: Icon(
+                          child: FaIcon(
                             isFilterOpen
                                 ? FontAwesomeIcons.chevronUp
                                 : FontAwesomeIcons.chevronDown,
@@ -302,7 +302,7 @@ class _TransactionsState extends State<Transactions> {
                                               ? null
                                               : selectedOrderStatus.value,
                                           isExpanded: true,
-                                          hint: KText(
+                                          hint: NText(
                                             text: languagesController.tr("ALL"),
                                             fontSize: screenWidth * 0.040,
                                           ),
@@ -310,7 +310,7 @@ class _TransactionsState extends State<Transactions> {
                                             // ALL option
                                             DropdownMenuItem<String>(
                                               value: "",
-                                              child: KText(
+                                              child: NText(
                                                 text: languagesController.tr(
                                                   "ALL",
                                                 ),
@@ -324,7 +324,7 @@ class _TransactionsState extends State<Transactions> {
                                             >((data) {
                                               return DropdownMenuItem<String>(
                                                 value: data['value'],
-                                                child: KText(
+                                                child: NText(
                                                   text: languagesController.tr(
                                                     data['titleKey']!,
                                                   ),
@@ -380,7 +380,7 @@ class _TransactionsState extends State<Transactions> {
                                               ? null
                                               : selectedCategoryType.value,
                                           isExpanded: true,
-                                          hint: KText(
+                                          hint: NText(
                                             text: languagesController.tr("ALL"),
                                             fontSize: screenWidth * 0.040,
                                           ),
@@ -388,7 +388,7 @@ class _TransactionsState extends State<Transactions> {
                                             // ALL
                                             DropdownMenuItem<String>(
                                               value: "",
-                                              child: KText(
+                                              child: NText(
                                                 text: languagesController.tr(
                                                   "ALL",
                                                 ),
@@ -402,7 +402,7 @@ class _TransactionsState extends State<Transactions> {
                                             >((data) {
                                               return DropdownMenuItem<String>(
                                                 value: data['value'],
-                                                child: KText(
+                                                child: NText(
                                                   text: languagesController.tr(
                                                     data['titleKey']!,
                                                   ),
@@ -457,7 +457,7 @@ class _TransactionsState extends State<Transactions> {
                                               ? null
                                               : selectedPurposeType.value,
                                           isExpanded: true,
-                                          hint: KText(
+                                          hint: NText(
                                             text: languagesController.tr("ALL"),
                                             fontSize: screenWidth * 0.040,
                                           ),
@@ -465,7 +465,7 @@ class _TransactionsState extends State<Transactions> {
                                             // ALL
                                             DropdownMenuItem<String>(
                                               value: "",
-                                              child: KText(
+                                              child: NText(
                                                 text: languagesController.tr(
                                                   "ALL",
                                                 ),
@@ -479,7 +479,7 @@ class _TransactionsState extends State<Transactions> {
                                             >((data) {
                                               return DropdownMenuItem<String>(
                                                 value: data['value'],
-                                                child: KText(
+                                                child: NText(
                                                   text: languagesController.tr(
                                                     data['titleKey']!,
                                                   ),
@@ -533,7 +533,7 @@ class _TransactionsState extends State<Transactions> {
                                                       .spaceBetween,
                                               children: [
                                                 Obx(
-                                                  () => KText(
+                                                  () => NText(
                                                     text:
                                                         startDate.value == null
                                                         ? languagesController
@@ -593,7 +593,7 @@ class _TransactionsState extends State<Transactions> {
                                                       .spaceBetween,
                                               children: [
                                                 Obx(
-                                                  () => KText(
+                                                  () => NText(
                                                     text: endDate.value == null
                                                         ? languagesController
                                                               .tr("END_DATE")
@@ -707,7 +707,7 @@ class _TransactionsState extends State<Transactions> {
                                                 ),
                                               ),
                                               child: Center(
-                                                child: KText(
+                                                child: NText(
                                                   text: languagesController.tr(
                                                     "APPLY_FILTER",
                                                   ),
@@ -844,7 +844,7 @@ class _TransactionsState extends State<Transactions> {
                                             mainAxisAlignment:
                                                 MainAxisAlignment.spaceBetween,
                                             children: [
-                                              KText(
+                                              NText(
                                                 text: data
                                                     .reseller!
                                                     .resellerName
@@ -853,7 +853,7 @@ class _TransactionsState extends State<Transactions> {
                                                 fontWeight: FontWeight.w400,
                                                 fontSize: screenHeight * 0.020,
                                               ),
-                                              KText(
+                                              NText(
                                                 text: DateFormat("dd-MM-yyyy")
                                                     .format(
                                                       DateTime.parse(
@@ -894,7 +894,7 @@ class _TransactionsState extends State<Transactions> {
                                                     MainAxisAlignment
                                                         .spaceBetween,
                                                 children: [
-                                                  KText(
+                                                  NText(
                                                     text: languagesController
                                                         .tr("TRANSACTION_TYPE"),
                                                     color: Colors.grey.shade700,
@@ -928,7 +928,7 @@ class _TransactionsState extends State<Transactions> {
                                                               horizontal: 10,
                                                               vertical: 6,
                                                             ),
-                                                        child: KText(
+                                                        child: NText(
                                                           text:
                                                               data.status
                                                                       .toString() ==
@@ -969,7 +969,7 @@ class _TransactionsState extends State<Transactions> {
                                                         .spaceBetween,
                                                 children: [
                                                   Obx(
-                                                    () => KText(
+                                                    () => NText(
                                                       text: languagesController
                                                           .tr("AMOUNT"),
                                                       color:
@@ -982,7 +982,7 @@ class _TransactionsState extends State<Transactions> {
                                                   ),
                                                   Row(
                                                     children: [
-                                                      KText(
+                                                      NText(
                                                         text:
                                                             NumberFormat.currency(
                                                               locale: 'en_US',

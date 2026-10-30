@@ -240,7 +240,7 @@ ${languageController.tr("ACCOUNT_TYPE")}: $accountType
           _appBarButton(icon: Icons.arrow_back_rounded, onTap: Get.back),
           const SizedBox(width: 10),
           Expanded(
-            child: KText(
+            child: NText(
               text: languageController.tr('ACCOUNT_DETAILS'),
               color: AppColors.primaryColor,
               fontSize: 15,
@@ -401,7 +401,7 @@ ${languageController.tr("ACCOUNT_TYPE")}: $accountType
                     color: Colors.white.withOpacity(0.12),
                     borderRadius: BorderRadius.circular(13),
                   ),
-                  child: KText(
+                  child: NText(
                     text: currencyCode,
                     color: Colors.white,
                     fontSize: 9.5,
@@ -416,7 +416,7 @@ ${languageController.tr("ACCOUNT_TYPE")}: $accountType
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      KText(
+                      NText(
                         text: accountName,
                         color: Colors.white,
                         fontSize: 13.5,
@@ -425,7 +425,7 @@ ${languageController.tr("ACCOUNT_TYPE")}: $accountType
                         overflow: TextOverflow.ellipsis,
                       ),
                       const SizedBox(height: 3),
-                      KText(
+                      NText(
                         text: counterpartyName,
                         color: Colors.white.withOpacity(0.64),
                         fontSize: 9,
@@ -500,7 +500,7 @@ ${languageController.tr("ACCOUNT_TYPE")}: $accountType
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      KText(
+                      NText(
                         text: balanceRelationText,
                         color: Colors.white.withOpacity(0.70),
                         fontSize: 9.5,
@@ -509,7 +509,7 @@ ${languageController.tr("ACCOUNT_TYPE")}: $accountType
                         overflow: TextOverflow.ellipsis,
                       ),
                       const SizedBox(height: 2),
-                      KText(
+                      NText(
                         text: formattedCurrentBalance,
                         color: Colors.white,
                         fontSize: 19,
@@ -584,7 +584,7 @@ ${languageController.tr("ACCOUNT_TYPE")}: $accountType
               mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                KText(
+                NText(
                   text: label,
                   color: AppColors.fontColor,
                   fontSize: 7.8,
@@ -594,7 +594,7 @@ ${languageController.tr("ACCOUNT_TYPE")}: $accountType
                   height: 1.2,
                 ),
                 const SizedBox(height: 3),
-                KText(
+                NText(
                   text: amount,
                   color: amountColor,
                   fontSize: 10.5,
@@ -637,7 +637,7 @@ ${languageController.tr("ACCOUNT_TYPE")}: $accountType
             ),
           ),
           const SizedBox(height: 11),
-          KText(
+          NText(
             text: languageController.tr('ACCOUNT_INFORMATION_NOT_FOUND'),
             color: AppColors.fontColor,
             fontSize: 11.5,
@@ -682,7 +682,7 @@ ${languageController.tr("ACCOUNT_TYPE")}: $accountType
           ),
           const SizedBox(width: 8),
           Expanded(
-            child: KText(
+            child: NText(
               text: languageController.tr('TRANSACTIONS'),
               color: AppColors.primaryColor,
               fontSize: 12,
@@ -697,7 +697,7 @@ ${languageController.tr("ACCOUNT_TYPE")}: $accountType
               color: AppColors.primaryColor.withOpacity(0.045),
               borderRadius: BorderRadius.circular(9),
             ),
-            child: KText(
+            child: NText(
               text: totalItems.toString(),
               color: AppColors.primaryColor,
               fontSize: 9,
@@ -776,7 +776,7 @@ ${languageController.tr("ACCOUNT_TYPE")}: $accountType
             ),
           ),
           const SizedBox(height: 12),
-          KText(
+          NText(
             text: languageController.tr('NO_TRANSACTIONS_FOUND'),
             color: AppColors.fontColor,
             fontSize: 11.5,
@@ -854,7 +854,7 @@ ${languageController.tr("ACCOUNT_TYPE")}: $accountType
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                KText(
+                NText(
                   text: transactionTitle,
                   color: AppColors.primaryColor,
                   fontSize: 11.8,
@@ -863,7 +863,7 @@ ${languageController.tr("ACCOUNT_TYPE")}: $accountType
                   overflow: TextOverflow.ellipsis,
                 ),
                 const SizedBox(height: 4),
-                KText(
+                NText(
                   text: description,
                   color: AppColors.fontColor,
                   fontSize: 8.8,
@@ -880,7 +880,7 @@ ${languageController.tr("ACCOUNT_TYPE")}: $accountType
                       color: AppColors.fontColor,
                     ),
                     const SizedBox(width: 4),
-                    KText(
+                    NText(
                       text: _formatDate(transaction.transactionDate),
                       color: AppColors.fontColor,
                       fontSize: 8,
@@ -900,7 +900,7 @@ ${languageController.tr("ACCOUNT_TYPE")}: $accountType
                       ),
                       const SizedBox(width: 6),
                       Expanded(
-                        child: KText(
+                        child: NText(
                           text: transaction.reference.toString(),
                           color: AppColors.fontColor,
                           fontSize: 8,
@@ -921,7 +921,7 @@ ${languageController.tr("ACCOUNT_TYPE")}: $accountType
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
-              KText(
+              NText(
                 text:
                     '${isPositive ? '+' : '-'}$currencyCode ${formatMoney(amount.abs())}',
                 color: isPositive ? AppColors.afraPayTurquoise : redColor,
@@ -940,7 +940,7 @@ ${languageController.tr("ACCOUNT_TYPE")}: $accountType
                       : orangeColor.withOpacity(0.09),
                   borderRadius: BorderRadius.circular(8),
                 ),
-                child: KText(
+                child: NText(
                   text: status.toUpperCase(),
                   color: isPosted ? AppColors.afraPayTurquoise : orangeColor,
                   fontSize: 7.5,
@@ -1017,7 +1017,7 @@ ${languageController.tr("ACCOUNT_TYPE")}: $accountType
           children: [
             Icon(icon, color: Colors.white, size: 18),
             const SizedBox(width: 6),
-            KText(
+            NText(
               text: title,
               color: Colors.white,
               fontSize: 11.5,
@@ -1135,7 +1135,7 @@ ${languageController.tr("ACCOUNT_TYPE")}: $accountType
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                KText(
+                                NText(
                                   text: languageController.tr(
                                     'MAKE_TRANSACTION',
                                   ),
@@ -1146,7 +1146,7 @@ ${languageController.tr("ACCOUNT_TYPE")}: $accountType
                                   overflow: TextOverflow.ellipsis,
                                 ),
                                 const SizedBox(height: 2),
-                                KText(
+                                NText(
                                   text: _safeText(
                                     account?.name,
                                     fallback: languageController.tr(
@@ -1232,7 +1232,7 @@ ${languageController.tr("ACCOUNT_TYPE")}: $accountType
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  KText(
+                                  NText(
                                     text: isPayable
                                         ? languageController.tr('I_PAY')
                                         : languageController.tr('I_RECEIVE'),
@@ -1243,7 +1243,7 @@ ${languageController.tr("ACCOUNT_TYPE")}: $accountType
                                     fontWeight: FontWeight.w700,
                                   ),
                                   const SizedBox(height: 2),
-                                  KText(
+                                  NText(
                                     text: isPayable
                                         ? languageController.tr('RECEIVEABLE')
                                         : languageController.tr('PAYABLE'),
@@ -1325,7 +1325,7 @@ ${languageController.tr("ACCOUNT_TYPE")}: $accountType
                               languageController.tr('DESCRIPTION'),
                             ),
                           ),
-                          KText(
+                          NText(
                             text: languageController.tr('OPTIONAL'),
                             color: AppColors.fontColor,
                             fontSize: 8.5,
@@ -1471,7 +1471,7 @@ ${languageController.tr("ACCOUNT_TYPE")}: $accountType
   }
 
   Widget _formLabel(String text) {
-    return KText(
+    return NText(
       text: text,
       color: AppColors.primaryColor,
       fontSize: 10.5,
@@ -1537,7 +1537,7 @@ ${languageController.tr("ACCOUNT_TYPE")}: $accountType
           borderRadius: BorderRadius.circular(13),
           border: Border.all(color: AppColors.primaryColor.withOpacity(0.06)),
         ),
-        child: KText(
+        child: NText(
           text: title,
           color: onTap == null ? AppColors.fontColor : AppColors.primaryColor,
           fontSize: 10.5,
@@ -1578,7 +1578,7 @@ ${languageController.tr("ACCOUNT_TYPE")}: $accountType
                   Icon(icon, color: Colors.white, size: 17),
                   const SizedBox(width: 5),
                   Flexible(
-                    child: KText(
+                    child: NText(
                       text: title,
                       color: Colors.white,
                       fontSize: 10,
@@ -1743,7 +1743,7 @@ ${languageController.tr("ACCOUNT_TYPE")}: $accountType
                     ),
                     const SizedBox(width: 10),
                     Expanded(
-                      child: KText(
+                      child: NText(
                         text: languageController.tr('ACCOUNT_DETAILS'),
                         color: AppColors.primaryColor,
                         fontSize: 14,
@@ -1812,7 +1812,7 @@ ${languageController.tr("ACCOUNT_TYPE")}: $accountType
                             ),
                             const SizedBox(width: 8),
                             Expanded(
-                              child: KText(
+                              child: NText(
                                 text: item['label'].toString(),
                                 color: AppColors.fontColor,
                                 fontSize: 8.8,
@@ -1823,7 +1823,7 @@ ${languageController.tr("ACCOUNT_TYPE")}: $accountType
                             ),
                             const SizedBox(width: 8),
                             Flexible(
-                              child: KText(
+                              child: NText(
                                 text: item['value'].toString(),
                                 color: AppColors.primaryColor,
                                 fontSize: 9.8,
@@ -1889,7 +1889,7 @@ ${languageController.tr("ACCOUNT_TYPE")}: $accountType
                     ),
                     const SizedBox(width: 9),
                     Expanded(
-                      child: KText(
+                      child: NText(
                         text: languageController.tr('SHARE'),
                         color: AppColors.primaryColor,
                         fontSize: 13.5,
@@ -2022,7 +2022,7 @@ ${languageController.tr("ACCOUNT_TYPE")}: $accountType
               ),
               const SizedBox(width: 9),
               Expanded(
-                child: KText(
+                child: NText(
                   text: title,
                   color: AppColors.primaryColor,
                   fontSize: 10.5,

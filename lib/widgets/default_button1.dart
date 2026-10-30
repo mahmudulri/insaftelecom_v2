@@ -38,14 +38,11 @@ class DefaultButton1 extends StatelessWidget {
                   gradient: LinearGradient(
                     begin: Alignment.topCenter,
                     end: Alignment.bottomCenter,
-                    colors: [
-                      Colors.white.withOpacity(0.3),
-                      Colors.transparent,
-                    ],
+                    colors: [Colors.white.withOpacity(0.3), Colors.transparent],
                   ),
                 ),
                 child: Center(
-                  child: KText(
+                  child: NText(
                     text: buttonName.toString(),
                     color: Colors.white,
                     fontSize: 15,
@@ -94,14 +91,11 @@ class DefaultButton2 extends StatelessWidget {
                   gradient: LinearGradient(
                     begin: Alignment.topCenter,
                     end: Alignment.bottomCenter,
-                    colors: [
-                      Colors.white.withOpacity(0.3),
-                      Colors.transparent,
-                    ],
+                    colors: [Colors.white.withOpacity(0.3), Colors.transparent],
                   ),
                 ),
                 child: Center(
-                  child: KText(
+                  child: NText(
                     text: buttonName.toString(),
                     color: Colors.white,
                     fontSize: 15,

@@ -19,6 +19,7 @@ import 'package:insaftelecom/controllers/country_list_controller.dart';
 import 'package:insaftelecom/controllers/dashboard_controller.dart';
 import 'package:insaftelecom/controllers/drawer_controller.dart';
 import 'package:insaftelecom/global_controller/languages_controller.dart';
+import 'package:lottie/lottie.dart';
 import '../controllers/categories_controller.dart';
 import '../controllers/company_controller.dart';
 import '../controllers/conversation_controller.dart';
@@ -40,6 +41,17 @@ class Homepages extends StatefulWidget {
 }
 
 class _HomepagesState extends State<Homepages> {
+  // Local text and currency-selector colors from the reference design.
+  static const _heading = Color(0xFF000021);
+  static const _bodyText = Color(0xFF1E2D50);
+  static const _mutedText = Color(0xFF4B5C7A);
+  static const _primary = Color(0xFF0055F5);
+  static const _green = Color(0xFF149447);
+  static const _red = Color(0xFFE53945);
+  static const _orange = Color(0xFFF39800);
+  static const _softBlue = Color(0xFFE9F3FF);
+  static const _border = Color(0xFFE3EBF5);
+
   List serviceimages = [
     "assets/images/cat1.png",
     "assets/images/cat2.png",
@@ -320,7 +332,7 @@ class _HomepagesState extends State<Homepages> {
                                     crossAxisAlignment:
                                         CrossAxisAlignment.start,
                                     children: [
-                                      KText(
+                                      NText(
                                         text:
                                             dashboardController
                                                 .alldashboardData
@@ -572,7 +584,7 @@ class _HomepagesState extends State<Homepages> {
                                           ),
                                           child: const Icon(
                                             Icons.campaign_rounded,
-                                            color: Color(0xFF0072FF),
+                                            color: Color(0xFF0055F5),
                                             size: 18,
                                           ),
                                         ),
@@ -585,7 +597,7 @@ class _HomepagesState extends State<Homepages> {
                                                     context,
                                                   ).style.merge(
                                                     const TextStyle(
-                                                      color: Color(0xFF171717),
+                                                      color: Color(0xFF000021),
                                                       fontSize: 10,
                                                       fontWeight:
                                                           FontWeight.w700,
@@ -655,7 +667,7 @@ class _HomepagesState extends State<Homepages> {
                                                                 Icons
                                                                     .campaign_rounded,
                                                                 color: Color(
-                                                                  0xFF0072FF,
+                                                                  0xFF0055F5,
                                                                 ),
                                                                 size: 30,
                                                               ),
@@ -664,7 +676,7 @@ class _HomepagesState extends State<Homepages> {
                                                                   title,
                                                                   style: const TextStyle(
                                                                     color: Color(
-                                                                      0xFF171717,
+                                                                      0xFF000021,
                                                                     ),
                                                                     fontSize:
                                                                         14,
@@ -698,7 +710,7 @@ class _HomepagesState extends State<Homepages> {
                                                           "Show more",
                                                           style: TextStyle(
                                                             color: Color(
-                                                              0xFF0072FF,
+                                                              0xFF0055F5,
                                                             ),
                                                             fontSize: 10,
                                                             fontWeight:
@@ -743,21 +755,18 @@ class _HomepagesState extends State<Homepages> {
 
                           /// Wallet selector container
                           Padding(
-                            padding: EdgeInsets.symmetric(horizontal: 13),
+                            padding: const EdgeInsets.symmetric(horizontal: 15),
                             child: Container(
                               width: screenWidth,
-                              padding: EdgeInsets.symmetric(
-                                horizontal: 10,
-                                vertical: 10,
-                              ),
+                              padding: const EdgeInsets.all(14),
                               decoration: BoxDecoration(
                                 color: Colors.white,
-                                borderRadius: BorderRadius.circular(16),
+                                borderRadius: BorderRadius.circular(18),
+                                border: Border.all(color: _border),
                                 boxShadow: [
                                   BoxShadow(
-                                    color: Colors.black.withOpacity(0.08),
-                                    spreadRadius: 3,
-                                    blurRadius: 10,
+                                    color: _heading.withOpacity(0.06),
+                                    blurRadius: 16,
                                     offset: Offset(0, 4),
                                   ),
                                 ],
@@ -766,6 +775,7 @@ class _HomepagesState extends State<Homepages> {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   GestureDetector(
+                                    behavior: HitTestBehavior.opaque,
                                     onTap: () {
                                       mypagecontroller.openSubPage(
                                         WalletScreen(),
@@ -773,35 +783,60 @@ class _HomepagesState extends State<Homepages> {
                                     },
                                     child: Row(
                                       children: [
-                                        Image.asset(
-                                          "assets/icons/money.png",
-                                          height: 60,
-                                        ),
-                                        SizedBox(width: 7),
-                                        KText(
-                                          text: languagesController.tr(
-                                            "VIEW_WALLET",
+                                        Container(
+                                          width: 48,
+                                          height: 48,
+                                          padding: const EdgeInsets.all(6),
+                                          decoration: BoxDecoration(
+                                            color: _softBlue,
+                                            borderRadius: BorderRadius.circular(
+                                              13,
+                                            ),
                                           ),
-                                          fontSize: 16,
-                                          fontWeight: FontWeight.w600,
+                                          child: Image.asset(
+                                            "assets/icons/money.png",
+                                            fit: BoxFit.contain,
+                                          ),
                                         ),
-                                        Spacer(),
-                                        Icon(
-                                          box.read("language").toString() ==
-                                                  "Fa"
-                                              ? FontAwesomeIcons.chevronLeft
-                                              : FontAwesomeIcons.chevronRight,
+                                        const SizedBox(width: 12),
+                                        Expanded(
+                                          child: NText(
+                                            text: languagesController.tr(
+                                              "VIEW_WALLET",
+                                            ),
+                                            fontSize: 15,
+                                            fontWeight: FontWeight.w600,
+                                            color: _heading,
+                                            maxLines: 2,
+                                            overflow: TextOverflow.ellipsis,
+                                          ),
+                                        ),
+                                        const SizedBox(width: 8),
+                                        Container(
+                                          width: 30,
+                                          height: 30,
+                                          decoration: BoxDecoration(
+                                            color: _softBlue,
+                                            borderRadius: BorderRadius.circular(
+                                              9,
+                                            ),
+                                          ),
+                                          child: FaIcon(
+                                            box.read("language").toString() ==
+                                                    "Fa"
+                                                ? FontAwesomeIcons.chevronLeft
+                                                : FontAwesomeIcons.chevronRight,
+                                            color: _primary,
+                                            size: 13,
+                                          ),
                                         ),
                                       ],
                                     ),
                                   ),
 
-                                  SizedBox(height: 8),
+                                  const SizedBox(height: 12),
 
-                                  Divider(
-                                    height: 1,
-                                    color: Colors.grey.shade200,
-                                  ),
+                                  Divider(height: 1, color: _border),
 
                                   SizedBox(height: 12),
 
@@ -809,7 +844,7 @@ class _HomepagesState extends State<Homepages> {
                                     if (dashboardController.isLoading.value) {
                                       return Center(
                                         child: CircularProgressIndicator(
-                                          color: AppColors.primaryColor,
+                                          color: _primary,
                                         ),
                                       );
                                     }
@@ -845,7 +880,7 @@ class _HomepagesState extends State<Homepages> {
                                           style: TextStyle(
                                             fontSize: 14,
                                             fontWeight: FontWeight.w500,
-                                            color: Colors.black87,
+                                            color: _mutedText,
                                           ),
                                         ),
                                       );
@@ -885,33 +920,71 @@ class _HomepagesState extends State<Homepages> {
                                       ),
                                       value: selectedId,
                                       isExpanded: true,
+                                      isDense: true,
+                                      dropdownColor: Colors.white,
+                                      borderRadius: BorderRadius.circular(14),
+                                      menuMaxHeight: 300,
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .bodyMedium
+                                          ?.copyWith(
+                                            color: _heading,
+                                            fontSize: 14,
+                                            fontWeight: FontWeight.w600,
+                                          ),
+                                      icon: Container(
+                                        width: 28,
+                                        height: 28,
+                                        decoration: BoxDecoration(
+                                          color: Colors.white,
+                                          borderRadius: BorderRadius.circular(
+                                            8,
+                                          ),
+                                        ),
+                                        child: const Icon(
+                                          Icons.keyboard_arrow_down_rounded,
+                                          color: _primary,
+                                          size: 22,
+                                        ),
+                                      ),
                                       hint: Text(
                                         languagesController.tr("SELECT_WALLET"),
+                                        style: const TextStyle(
+                                          color: _mutedText,
+                                        ),
                                       ),
                                       decoration: InputDecoration(
+                                        filled: true,
+                                        fillColor: _softBlue,
+                                        prefixIcon: const Icon(
+                                          Icons.account_balance_wallet_outlined,
+                                          color: _primary,
+                                          size: 22,
+                                        ),
                                         contentPadding: EdgeInsets.symmetric(
-                                          horizontal: 12,
-                                          vertical: 10,
+                                          horizontal: 14,
+                                          vertical: 14,
                                         ),
                                         border: OutlineInputBorder(
                                           borderRadius: BorderRadius.circular(
-                                            10,
+                                            14,
                                           ),
                                         ),
                                         enabledBorder: OutlineInputBorder(
                                           borderRadius: BorderRadius.circular(
-                                            10,
+                                            14,
                                           ),
                                           borderSide: BorderSide(
-                                            color: Colors.grey.shade300,
+                                            color: _border,
                                           ),
                                         ),
                                         focusedBorder: OutlineInputBorder(
                                           borderRadius: BorderRadius.circular(
-                                            10,
+                                            14,
                                           ),
                                           borderSide: BorderSide(
-                                            color: AppColors.primaryColor,
+                                            color: _primary,
+                                            width: 1.4,
                                           ),
                                         ),
                                       ),
@@ -924,6 +997,11 @@ class _HomepagesState extends State<Homepages> {
                                           child: Text(
                                             wallet.currency?.code ?? "",
                                             overflow: TextOverflow.ellipsis,
+                                            style: const TextStyle(
+                                              color: _heading,
+                                              fontSize: 14,
+                                              fontWeight: FontWeight.w600,
+                                            ),
                                           ),
                                         );
                                       }).toList(),
@@ -1012,6 +1090,7 @@ class _HomepagesState extends State<Homepages> {
                                         languagesController.tr("BALANCE"),
                                         balanceValue,
                                         symbol: balanceCurrencySymbol,
+                                        amountColor: _primary,
                                       ),
 
                                       dividerLine(screenWidth),
@@ -1021,6 +1100,7 @@ class _HomepagesState extends State<Homepages> {
                                         languagesController.tr("PROFIT"),
                                         report?.totalProfit ?? "0",
                                         symbol: dashboardCurrencySymbol,
+                                        amountColor: _heading,
                                       ),
 
                                       dividerLine(screenWidth),
@@ -1030,6 +1110,7 @@ class _HomepagesState extends State<Homepages> {
                                         languagesController.tr("TODAY_PROFIT"),
                                         report?.todayProfit ?? "0",
                                         symbol: dashboardCurrencySymbol,
+                                        amountColor: _heading,
                                       ),
 
                                       dividerLine(screenWidth),
@@ -1039,6 +1120,7 @@ class _HomepagesState extends State<Homepages> {
                                         languagesController.tr("SALE"),
                                         report?.totalSale ?? "0",
                                         symbol: dashboardCurrencySymbol,
+                                        amountColor: _primary,
                                       ),
 
                                       dividerLine(screenWidth),
@@ -1048,6 +1130,7 @@ class _HomepagesState extends State<Homepages> {
                                         languagesController.tr("TODAY_SALE"),
                                         report?.todaySale ?? "0",
                                         symbol: dashboardCurrencySymbol,
+                                        amountColor: _primary,
                                       ),
 
                                       dividerLine(screenWidth),
@@ -1057,6 +1140,7 @@ class _HomepagesState extends State<Homepages> {
                                         languagesController.tr("LOAN_BALANCE"),
                                         selectedWallet?.outstandingLoan ?? "0",
                                         symbol: balanceCurrencySymbol,
+                                        amountColor: _red,
                                       ),
 
                                       dividerLine(screenWidth),
@@ -1066,6 +1150,7 @@ class _HomepagesState extends State<Homepages> {
                                         languagesController.tr("COMISSION"),
                                         selectedWallet?.earningBalance ?? "0",
                                         symbol: balanceCurrencySymbol,
+                                        amountColor: _green,
                                       ),
                                     ],
                                   );
@@ -1159,7 +1244,7 @@ class _HomepagesState extends State<Homepages> {
                             style: const TextStyle(
                               fontSize: 17,
                               fontWeight: FontWeight.bold,
-                              color: Colors.black,
+                              color: _heading,
                             ),
                           ),
                         ),
@@ -1199,7 +1284,7 @@ class _HomepagesState extends State<Homepages> {
                             languagesController.tr("NO_NOTIFICATIONS"),
                             style: TextStyle(
                               fontSize: 14,
-                              color: Colors.grey.shade600,
+                              color: _mutedText,
                               fontWeight: FontWeight.w500,
                             ),
                           ),
@@ -1311,7 +1396,7 @@ class _HomepagesState extends State<Homepages> {
                                                 notification.isRead == false
                                                 ? FontWeight.bold
                                                 : FontWeight.w600,
-                                            color: Colors.black87,
+                                            color: _heading,
                                           ),
                                         ),
 
@@ -1324,7 +1409,7 @@ class _HomepagesState extends State<Homepages> {
                                           style: TextStyle(
                                             fontSize: 12,
                                             height: 1.4,
-                                            color: Colors.grey.shade600,
+                                            color: _mutedText,
                                           ),
                                         ),
 
@@ -1341,7 +1426,7 @@ class _HomepagesState extends State<Homepages> {
                                                 ),
                                           style: TextStyle(
                                             fontSize: 10,
-                                            color: Colors.grey.shade500,
+                                            color: _mutedText,
                                           ),
                                         ),
                                       ],
@@ -1438,9 +1523,9 @@ class _HomepagesState extends State<Homepages> {
                   ),
                   const SizedBox(width: 10),
                   Expanded(
-                    child: KText(
+                    child: NText(
                       text: languagesController.tr("HISTORY"),
-                      color: AppColors.primaryColor,
+                      color: _heading,
                       fontSize: 16,
                       fontWeight: FontWeight.w700,
                     ),
@@ -1487,7 +1572,7 @@ class _HomepagesState extends State<Homepages> {
                             languagesController.tr("NO_DATA_FOUND"),
                             textAlign: TextAlign.center,
                             style: TextStyle(
-                              color: Colors.grey.shade600,
+                              color: _mutedText,
                               fontSize: 14,
                               fontWeight: FontWeight.w600,
                             ),
@@ -1626,6 +1711,7 @@ class _HomepagesState extends State<Homepages> {
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: const TextStyle(
+                              color: _bodyText,
                               fontWeight: FontWeight.w600,
                               fontSize: 13,
                             ),
@@ -1633,15 +1719,13 @@ class _HomepagesState extends State<Homepages> {
 
                           const SizedBox(height: 3),
 
-                          Text(
-                            data.rechargebleAccount.toString(),
+                          NText(
+                            text: data.rechargebleAccount.toString(),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
-                              fontWeight: FontWeight.w500,
-                              fontSize: 11,
-                              color: Colors.grey.shade600,
-                            ),
+                            fontWeight: FontWeight.w500,
+                            fontSize: 11,
+                            color: _mutedText,
                           ),
                         ],
                       ),
@@ -1663,7 +1747,7 @@ class _HomepagesState extends State<Homepages> {
                               overflow: TextOverflow.ellipsis,
                               fontSize: 11.5,
                               fontWeight: FontWeight.w700,
-                              color: Colors.black87,
+                              color: _heading,
                             ),
                           ),
 
@@ -1692,7 +1776,7 @@ class _HomepagesState extends State<Homepages> {
                                 fontSize: 10,
                                 height: 1,
                                 fontWeight: FontWeight.w700,
-                                color: AppColors.primaryColor,
+                                color: _primary,
                               ),
                             ),
                           ),
@@ -1707,23 +1791,23 @@ class _HomepagesState extends State<Homepages> {
                     // =========================
                     Expanded(
                       flex: 2,
-                      child: Align(
-                        alignment: Alignment.centerRight,
-                        child: Text(
-                          data.status.toString() == "0"
-                              ? languagesController.tr("PENDING")
-                              : data.status.toString() == "1"
-                              ? languagesController.tr("CONFIRMED")
-                              : languagesController.tr("REJECTED"),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          textAlign: TextAlign.right,
-                          style: const TextStyle(
-                            fontSize: 11,
-                            color: Colors.black,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
+                      child: Center(
+                        child: data.status.toString() == "0"
+                            ? Lottie.asset(
+                                "assets/loties/pending.json",
+                                width: 45,
+                                height: 45,
+                                fit: BoxFit.contain,
+                                repeat: true,
+                              )
+                            : Image.asset(
+                                data.status.toString() == "1"
+                                    ? "assets/icons/confirmed.png"
+                                    : "assets/icons/rejected.png",
+                                width: 32,
+                                height: 32,
+                                fit: BoxFit.contain,
+                              ),
                       ),
                     ),
                   ],
@@ -1749,9 +1833,9 @@ class _HomepagesState extends State<Homepages> {
         Image.asset(imagelink, height: 20, width: 20),
         SizedBox(width: 6),
         Expanded(
-          child: KText(
+          child: NText(
             text: name,
-            color: Colors.black,
+            color: _bodyText,
             fontWeight: FontWeight.w500,
             fontSize: 16,
           ),
@@ -1763,13 +1847,13 @@ class _HomepagesState extends State<Homepages> {
             decimalDigits: 2,
           ).format(amount),
           style: TextStyle(
-            color: Colors.black,
+            color: _heading,
             fontWeight: FontWeight.w500,
             fontSize: 16,
           ),
         ),
         SizedBox(width: 4),
-        KText(text: symbol, fontSize: 12, color: Colors.black),
+        NText(text: symbol, fontSize: 12, color: Colors.black),
       ],
     );
   }
@@ -1789,6 +1873,7 @@ class _HomepagesState extends State<Homepages> {
     String name,
     dynamic balance, {
     String? symbol,
+    Color amountColor = _heading,
   }) {
     final String cleanBalance = balance.toString().replaceAll(",", "").trim();
 
@@ -1800,33 +1885,31 @@ class _HomepagesState extends State<Homepages> {
         SizedBox(width: 6),
 
         Expanded(
-          child: KText(
+          child: NText(
             text: name,
-            color: Colors.black,
+            color: _bodyText,
             fontWeight: FontWeight.w500,
             fontSize: 16,
           ),
         ),
 
-        Text(
-          NumberFormat.currency(
+        NText(
+          text: NumberFormat.currency(
             locale: 'en_US',
             symbol: '',
             decimalDigits: 2,
           ).format(amount),
-          style: TextStyle(
-            color: Colors.black,
-            fontWeight: FontWeight.w500,
-            fontSize: 16,
-          ),
+          color: amountColor,
+          fontWeight: FontWeight.w800,
+          fontSize: 16,
         ),
 
         SizedBox(width: 4),
 
-        KText(
+        NText(
           text: symbol ?? box.read("currency_symbol")?.toString() ?? "",
           fontSize: 10,
-          color: Colors.black,
+          color: amountColor,
         ),
       ],
     );

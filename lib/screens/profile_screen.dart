@@ -89,13 +89,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             borderRadius: BorderRadius.circular(8),
                           ),
                           child: Center(
-                            child: Icon(FontAwesomeIcons.chevronLeft),
+                            child: FaIcon(FontAwesomeIcons.chevronLeft),
                           ),
                         ),
                       ),
                       Spacer(),
                       Obx(
-                        () => KText(
+                        () => NText(
                           text: languagesController.tr("PROFILE"),
                           fontWeight: FontWeight.bold,
                           fontSize: screenWidth * 0.045,
@@ -351,8 +351,8 @@ class Profilebox extends StatelessWidget {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            KText(text: boxname.toString()),
-            KText(text: data.toString(), fontSize: screenHeight * 0.0150),
+            NText(text: boxname.toString()),
+            NText(text: data.toString(), fontSize: screenHeight * 0.0150),
           ],
         ),
       ),

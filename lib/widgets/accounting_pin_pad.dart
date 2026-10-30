@@ -188,7 +188,7 @@ class AccountingPinPad {
                               height: 42,
                               width: double.infinity,
                               alignment: Alignment.center,
-                              child: KText(
+                              child: NText(
                                 text: languagesController.tr('CANCEL'),
                                 color: isLoading
                                     ? AppColors.fontColor.withOpacity(0.55)
@@ -241,7 +241,7 @@ class AccountingPinPad {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              KText(
+              NText(
                 text: languagesController.tr('ENTER_PIN'),
                 color: AppColors.primaryColor,
                 fontSize: 14,
@@ -250,7 +250,7 @@ class AccountingPinPad {
                 overflow: TextOverflow.ellipsis,
               ),
               const SizedBox(height: 2),
-              KText(
+              NText(
                 text: languagesController.tr('ENTER_YOUR_ACCOUNTING_PIN'),
                 color: AppColors.fontColor,
                 fontSize: 9,
@@ -329,7 +329,7 @@ class AccountingPinPad {
               ),
               const SizedBox(width: 8),
               Expanded(
-                child: KText(
+                child: NText(
                   text: languagesController.tr('ENTER_YOUR_ACCOUNTING_PIN'),
                   color: Colors.white.withOpacity(0.72),
                   fontSize: 9,
@@ -344,7 +344,7 @@ class AccountingPinPad {
                   color: Colors.white.withOpacity(0.10),
                   borderRadius: BorderRadius.circular(8),
                 ),
-                child: KText(
+                child: NText(
                   text: '${enteredNumber.length}/4',
                   color: Colors.white,
                   fontSize: 8,
@@ -419,7 +419,7 @@ class AccountingPinPad {
           ),
           const SizedBox(width: 7),
           Expanded(
-            child: KText(
+            child: NText(
               text: errorMessage,
               color: const Color(0xFFE05263),
               fontSize: 9.5,
@@ -549,7 +549,7 @@ class AccountingPinPad {
               color: AppColors.primaryColor.withOpacity(0.045),
             ),
           ),
-          child: KText(
+          child: NText(
             text: number,
             color: enabled
                 ? AppColors.primaryColor
@@ -646,7 +646,7 @@ class AccountingPinPad {
                     size: 17,
                   ),
                   const SizedBox(width: 6),
-                  KText(
+                  NText(
                     text: languagesController.tr('SUBMIT'),
                     color: Colors.white,
                     fontSize: 11.5,

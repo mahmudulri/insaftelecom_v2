@@ -42,7 +42,7 @@ class SocialButton extends StatelessWidget {
                         ),
                       ),
                       SizedBox(width: 10),
-                      KText(
+                      NText(
                         text: languagesController.tr("APPLE"),
                         fontSize: screenHeight * 0.020,
                         fontWeight: FontWeight.w500,
@@ -74,7 +74,7 @@ class SocialButton extends StatelessWidget {
                       ),
                     ),
                     SizedBox(width: 10),
-                    KText(
+                    NText(
                       text: languagesController.tr("GOOGLE"),
                       fontSize: screenHeight * 0.020,
                       fontWeight: FontWeight.w500,

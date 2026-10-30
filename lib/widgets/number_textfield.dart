@@ -160,7 +160,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
         ),
         if (errorMessage != null) ...[
           const SizedBox(height: 5),
-          KText(text: errorMessage!, color: Colors.red, fontSize: 12),
+          NText(text: errorMessage!, color: Colors.red, fontSize: 12),
         ],
       ],
     );

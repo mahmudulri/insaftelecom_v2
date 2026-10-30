@@ -127,7 +127,7 @@ class _WalletSettingScreenState extends State<WalletSettingScreen> {
           GestureDetector(
             onTap: mypagecontroller.handleBack,
             child: _headerButton(
-              child: const Icon(
+              child: const FaIcon(
                 FontAwesomeIcons.chevronLeft,
                 size: 18,
                 color: Colors.black,

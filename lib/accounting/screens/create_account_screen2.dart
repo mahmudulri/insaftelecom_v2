@@ -155,7 +155,7 @@ class _CreateAccountScreen2State extends State<CreateAccountScreen2> {
           _appBarButton(icon: Icons.arrow_back_rounded, onTap: Get.back),
           const SizedBox(width: 10),
           Expanded(
-            child: KText(
+            child: NText(
               text: languageController.tr('CREATE_NEW_ACCOUNT'),
               color: AppColors.primaryColor,
               fontSize: 15,
@@ -245,7 +245,7 @@ class _CreateAccountScreen2State extends State<CreateAccountScreen2> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                KText(
+                NText(
                   text: languageController.tr('CREATE_NEW_ACCOUNT'),
                   color: Colors.white,
                   fontSize: 13.5,
@@ -254,7 +254,7 @@ class _CreateAccountScreen2State extends State<CreateAccountScreen2> {
                   overflow: TextOverflow.ellipsis,
                 ),
                 const SizedBox(height: 3),
-                KText(
+                NText(
                   text:
                       '${languageController.tr('OFFICE')} #${widget.officeId}',
                   color: Colors.white.withOpacity(0.68),
@@ -310,7 +310,7 @@ class _CreateAccountScreen2State extends State<CreateAccountScreen2> {
                 size: 15,
               ),
               const SizedBox(width: 4),
-              KText(
+              NText(
                 text: languageController.tr('ADD'),
                 color: Colors.white,
                 fontSize: 9,
@@ -493,7 +493,7 @@ class _CreateAccountScreen2State extends State<CreateAccountScreen2> {
               ),
               const SizedBox(width: 8),
               Expanded(
-                child: KText(
+                child: NText(
                   text: title,
                   color: AppColors.primaryColor,
                   fontSize: 11.5,
@@ -564,7 +564,7 @@ class _CreateAccountScreen2State extends State<CreateAccountScreen2> {
                     color: AppColors.afraPayTurquoise.withOpacity(0.08),
                     borderRadius: BorderRadius.circular(10),
                   ),
-                  child: KText(
+                  child: NText(
                     text: _firstLetter(name),
                     color: AppColors.afraPayTurquoise,
                     fontSize: 11,
@@ -573,7 +573,7 @@ class _CreateAccountScreen2State extends State<CreateAccountScreen2> {
                 ),
                 const SizedBox(width: 9),
                 Expanded(
-                  child: KText(
+                  child: NText(
                     text: name.isEmpty ? '--' : name,
                     color: AppColors.primaryColor,
                     fontSize: 11.5,
@@ -640,7 +640,7 @@ class _CreateAccountScreen2State extends State<CreateAccountScreen2> {
                     color: AppColors.afraPayTurquoise.withOpacity(0.08),
                     borderRadius: BorderRadius.circular(8),
                   ),
-                  child: KText(
+                  child: NText(
                     text: code.isEmpty ? '--' : code,
                     color: AppColors.afraPayTurquoise,
                     fontSize: 9,
@@ -649,7 +649,7 @@ class _CreateAccountScreen2State extends State<CreateAccountScreen2> {
                 ),
                 const SizedBox(width: 9),
                 Expanded(
-                  child: KText(
+                  child: NText(
                     text: name.isEmpty ? '--' : name,
                     color: AppColors.primaryColor,
                     fontSize: 11.5,
@@ -740,7 +740,7 @@ class _CreateAccountScreen2State extends State<CreateAccountScreen2> {
                             : AppColors.afraPayTurquoise,
                       ),
                       const SizedBox(width: 5),
-                      KText(
+                      NText(
                         text: title,
                         color: isSelected
                             ? Colors.white
@@ -820,7 +820,7 @@ class _CreateAccountScreen2State extends State<CreateAccountScreen2> {
       child: Row(
         children: [
           Expanded(
-            child: KText(
+            child: NText(
               text: label,
               color: AppColors.fontColor,
               fontSize: 10.5,
@@ -900,7 +900,7 @@ class _CreateAccountScreen2State extends State<CreateAccountScreen2> {
                           size: 18,
                         ),
                         const SizedBox(width: 7),
-                        KText(
+                        NText(
                           text: languageController.tr('CREATE_NOW'),
                           color: Colors.white,
                           fontSize: 13,

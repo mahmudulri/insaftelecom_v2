@@ -506,13 +506,13 @@ class _RechargeScreenState extends State<RechargeScreen> {
                               borderRadius: BorderRadius.circular(8),
                             ),
                             child: Center(
-                              child: Icon(FontAwesomeIcons.chevronLeft),
+                              child: FaIcon(FontAwesomeIcons.chevronLeft),
                             ),
                           ),
                         ),
                         Spacer(),
                         Obx(
-                          () => KText(
+                          () => NText(
                             text:
                                 " ${box.read("countryName")} ${languagesController.tr("INTERNET_PACKAGE")}",
                             fontWeight: FontWeight.bold,
@@ -868,7 +868,7 @@ class _RechargeScreenState extends State<RechargeScreen> {
                                         horizontal: 15,
                                         vertical: 0,
                                       ),
-                                      child: KText(
+                                      child: NText(
                                         text: languagesController.tr(
                                           duration[index]["Name"]!,
                                         ),
@@ -1790,7 +1790,7 @@ class _RechargeScreenState extends State<RechargeScreen> {
                                                       ),
                                                       const SizedBox(height: 2),
                                                       Obx(
-                                                        () => KText(
+                                                        () => NText(
                                                           text:
                                                               languagesController
                                                                   .tr("SALE"),
@@ -1817,7 +1817,7 @@ class _RechargeScreenState extends State<RechargeScreen> {
                                                           MainAxisAlignment.end,
                                                       children: [
                                                         Obx(
-                                                          () => KText(
+                                                          () => NText(
                                                             text:
                                                                 data.validityType
                                                                         .toString() ==
@@ -2813,7 +2813,7 @@ class _RechargeScreenState extends State<RechargeScreen> {
                                                       ),
                                                       const SizedBox(height: 2),
                                                       Obx(
-                                                        () => KText(
+                                                        () => NText(
                                                           text:
                                                               languagesController
                                                                   .tr("SALE"),
@@ -2840,7 +2840,7 @@ class _RechargeScreenState extends State<RechargeScreen> {
                                                           MainAxisAlignment.end,
                                                       children: [
                                                         Obx(
-                                                          () => KText(
+                                                          () => NText(
                                                             text:
                                                                 data.validityType
                                                                         .toString() ==

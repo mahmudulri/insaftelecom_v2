@@ -199,7 +199,7 @@ class _LanguageSelectorButtonState extends State<LanguageSelectorButton> {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              KText(
+                              NText(
                                 text: languagesController.tr('LANGUAGES'),
                                 color: AppColors.primaryColor,
                                 fontSize: 15,
@@ -208,7 +208,7 @@ class _LanguageSelectorButtonState extends State<LanguageSelectorButton> {
                                 overflow: TextOverflow.ellipsis,
                               ),
                               const SizedBox(height: 2),
-                              KText(
+                              NText(
                                 text: _currentLanguageFullName(),
                                 color: AppColors.fontColor,
                                 fontSize: 9.5,
@@ -339,7 +339,7 @@ class _LanguageSelectorButtonState extends State<LanguageSelectorButton> {
                                         crossAxisAlignment:
                                             CrossAxisAlignment.start,
                                         children: [
-                                          KText(
+                                          NText(
                                             text: fullName,
                                             color: isSelected
                                                 ? Colors.white
@@ -351,7 +351,7 @@ class _LanguageSelectorButtonState extends State<LanguageSelectorButton> {
                                           ),
                                           if (isoCode.isNotEmpty) ...[
                                             const SizedBox(height: 2),
-                                            KText(
+                                            NText(
                                               text: isoCode,
                                               color: isSelected
                                                   ? Colors.white.withOpacity(

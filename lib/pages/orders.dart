@@ -177,7 +177,7 @@ class _OrdersState extends State<Orders> {
                             borderRadius: BorderRadius.circular(8),
                           ),
                           child: Center(
-                            child: Icon(FontAwesomeIcons.chevronLeft),
+                            child: FaIcon(FontAwesomeIcons.chevronLeft),
                           ),
                         ),
                       ),
@@ -253,7 +253,7 @@ class _OrdersState extends State<Orders> {
                           padding: EdgeInsets.symmetric(horizontal: 8),
                           child: DropdownButtonHideUnderline(
                             child: DropdownButton<String>(
-                              icon: Icon(
+                              icon: FaIcon(
                                 FontAwesomeIcons.chevronDown,
                                 color: Colors.grey,
                               ),
@@ -263,7 +263,7 @@ class _OrdersState extends State<Orders> {
                               items: [
                                 DropdownMenuItem(
                                   value: "",
-                                  child: KText(
+                                  child: NText(
                                     text: languagesController.tr("ALL"),
                                     fontSize: screenWidth * 0.040,
                                   ),
@@ -273,7 +273,7 @@ class _OrdersState extends State<Orders> {
                                 ) {
                                   return DropdownMenuItem(
                                     value: data['value'],
-                                    child: KText(text: data['title']),
+                                    child: NText(text: data['title']),
                                   );
                                 }).toList(),
                               ],
@@ -308,7 +308,7 @@ class _OrdersState extends State<Orders> {
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
                               Obx(
-                                () => KText(
+                                () => NText(
                                   text: selectedDate.value == ""
                                       ? languagesController.tr("DATE")
                                       : selectedDate.value.toString(),
@@ -492,7 +492,7 @@ class _OrdersState extends State<Orders> {
                                           "assets/icons/empty.png",
                                           height: 80,
                                         ),
-                                        KText(
+                                        NText(
                                           text: languagesController.tr(
                                             "NO_DATA_FOUND",
                                           ),
@@ -647,7 +647,7 @@ class _OrdersState extends State<Orders> {
                                                         MainAxisAlignment
                                                             .spaceBetween,
                                                     children: [
-                                                      KText(
+                                                      NText(
                                                         text:
                                                             "${languagesController.tr("ORDER_ID")} (# ${data.id})",
                                                         color: Color(
@@ -659,7 +659,7 @@ class _OrdersState extends State<Orders> {
                                                             screenHeight *
                                                             0.018,
                                                       ),
-                                                      KText(
+                                                      NText(
                                                         text:
                                                             DateFormat(
                                                               'dd MMM yyyy',
@@ -711,7 +711,7 @@ class _OrdersState extends State<Orders> {
                                                                 .spaceBetween,
                                                         children: [
                                                           Obx(
-                                                            () => KText(
+                                                            () => NText(
                                                               text: languagesController.tr(
                                                                 "RECHARGEABLE_ACCOUNT",
                                                               ),
@@ -726,7 +726,7 @@ class _OrdersState extends State<Orders> {
                                                                   0.018,
                                                             ),
                                                           ),
-                                                          KText(
+                                                          NText(
                                                             text: data
                                                                 .rechargebleAccount
                                                                 .toString(),
@@ -751,7 +751,7 @@ class _OrdersState extends State<Orders> {
                                                               MainAxisAlignment
                                                                   .spaceBetween,
                                                           children: [
-                                                            KText(
+                                                            NText(
                                                               text: languagesController.tr(
                                                                 "TRANSACTION_STATUS",
                                                               ),
@@ -801,7 +801,7 @@ class _OrdersState extends State<Orders> {
                                                                       vertical:
                                                                           2,
                                                                     ),
-                                                                child: KText(
+                                                                child: NText(
                                                                   text:
                                                                       data.status
                                                                               .toString() ==
@@ -855,7 +855,7 @@ class _OrdersState extends State<Orders> {
                                                         children: [
                                                           Row(
                                                             children: [
-                                                              KText(
+                                                              NText(
                                                                 text:
                                                                     languagesController
                                                                         .tr(
@@ -872,7 +872,7 @@ class _OrdersState extends State<Orders> {
                                                                     0.018,
                                                               ),
                                                               Text(" : "),
-                                                              KText(
+                                                              NText(
                                                                 text:
                                                                     NumberFormat.currency(
                                                                       locale:
@@ -902,7 +902,7 @@ class _OrdersState extends State<Orders> {
                                                               SizedBox(
                                                                 width: 5,
                                                               ),
-                                                              // KText(
+                                                              // NText(
                                                               //   text: box.read(
                                                               //     "currency_code",
                                                               //   ),
@@ -913,7 +913,7 @@ class _OrdersState extends State<Orders> {
                                                               //       FontWeight
                                                               //           .w600,
                                                               // ),
-                                                              KText(
+                                                              NText(
                                                                 text: data
                                                                     .chargedCurrency
                                                                     .code
@@ -923,7 +923,7 @@ class _OrdersState extends State<Orders> {
                                                           ),
                                                           Row(
                                                             children: [
-                                                              KText(
+                                                              NText(
                                                                 text:
                                                                     languagesController
                                                                         .tr(
@@ -940,7 +940,7 @@ class _OrdersState extends State<Orders> {
                                                                     0.018,
                                                               ),
                                                               Text(" : "),
-                                                              KText(
+                                                              NText(
                                                                 text:
                                                                     NumberFormat.currency(
                                                                       locale:
@@ -970,7 +970,7 @@ class _OrdersState extends State<Orders> {
                                                               SizedBox(
                                                                 width: 5,
                                                               ),
-                                                              KText(
+                                                              NText(
                                                                 text: data
                                                                     .chargedCurrency
                                                                     .code
@@ -1134,7 +1134,7 @@ class _OrdersState extends State<Orders> {
                                                         MainAxisAlignment
                                                             .spaceBetween,
                                                     children: [
-                                                      KText(
+                                                      NText(
                                                         text:
                                                             "${languagesController.tr("ORDER_ID")} (# ${data.id})",
                                                         color: Color(
@@ -1146,7 +1146,7 @@ class _OrdersState extends State<Orders> {
                                                             screenHeight *
                                                             0.018,
                                                       ),
-                                                      KText(
+                                                      NText(
                                                         text:
                                                             DateFormat(
                                                               'dd MMM yyyy',
@@ -1198,7 +1198,7 @@ class _OrdersState extends State<Orders> {
                                                                 .spaceBetween,
                                                         children: [
                                                           Obx(
-                                                            () => KText(
+                                                            () => NText(
                                                               text: languagesController.tr(
                                                                 "RECHARGEABLE_ACCOUNT",
                                                               ),
@@ -1213,7 +1213,7 @@ class _OrdersState extends State<Orders> {
                                                                   0.018,
                                                             ),
                                                           ),
-                                                          KText(
+                                                          NText(
                                                             text: data
                                                                 .rechargebleAccount
                                                                 .toString(),
@@ -1238,7 +1238,7 @@ class _OrdersState extends State<Orders> {
                                                               MainAxisAlignment
                                                                   .spaceBetween,
                                                           children: [
-                                                            KText(
+                                                            NText(
                                                               text: languagesController.tr(
                                                                 "TRANSACTION_STATUS",
                                                               ),
@@ -1288,7 +1288,7 @@ class _OrdersState extends State<Orders> {
                                                                       vertical:
                                                                           2,
                                                                     ),
-                                                                child: KText(
+                                                                child: NText(
                                                                   text:
                                                                       data.status
                                                                               .toString() ==
@@ -1342,7 +1342,7 @@ class _OrdersState extends State<Orders> {
                                                         children: [
                                                           Row(
                                                             children: [
-                                                              KText(
+                                                              NText(
                                                                 text:
                                                                     languagesController
                                                                         .tr(
@@ -1359,7 +1359,7 @@ class _OrdersState extends State<Orders> {
                                                                     0.018,
                                                               ),
                                                               Text(" : "),
-                                                              KText(
+                                                              NText(
                                                                 text:
                                                                     NumberFormat.currency(
                                                                       locale:
@@ -1389,7 +1389,7 @@ class _OrdersState extends State<Orders> {
                                                               SizedBox(
                                                                 width: 5,
                                                               ),
-                                                              // KText(
+                                                              // NText(
                                                               //   text: box.read(
                                                               //     "currency_code",
                                                               //   ),
@@ -1400,7 +1400,7 @@ class _OrdersState extends State<Orders> {
                                                               //       FontWeight
                                                               //           .w600,
                                                               // ),
-                                                              KText(
+                                                              NText(
                                                                 text: data
                                                                     .chargedCurrency
                                                                     .code
@@ -1410,7 +1410,7 @@ class _OrdersState extends State<Orders> {
                                                           ),
                                                           Row(
                                                             children: [
-                                                              KText(
+                                                              NText(
                                                                 text:
                                                                     languagesController
                                                                         .tr(
@@ -1427,7 +1427,7 @@ class _OrdersState extends State<Orders> {
                                                                     0.018,
                                                               ),
                                                               Text(" : "),
-                                                              KText(
+                                                              NText(
                                                                 text:
                                                                     NumberFormat.currency(
                                                                       locale:
@@ -1457,7 +1457,7 @@ class _OrdersState extends State<Orders> {
                                                               SizedBox(
                                                                 width: 5,
                                                               ),
-                                                              KText(
+                                                              NText(
                                                                 text: data
                                                                     .chargedCurrency
                                                                     .code

@@ -84,13 +84,13 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                             borderRadius: BorderRadius.circular(8),
                           ),
                           child: Center(
-                            child: Icon(FontAwesomeIcons.chevronLeft),
+                            child: FaIcon(FontAwesomeIcons.chevronLeft),
                           ),
                         ),
                       ),
                       Spacer(),
                       Obx(
-                        () => KText(
+                        () => NText(
                           text: languagesController.tr("CHANGE_PASSWORD"),
                           fontWeight: FontWeight.bold,
                           fontSize: screenWidth * 0.045,
@@ -143,7 +143,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                       Row(
                         children: [
                           Obx(
-                            () => KText(
+                            () => NText(
                               text: languagesController.tr("CURRENT_PASSWORD"),
                               color: Colors.grey.shade600,
                               fontSize: screenHeight * 0.020,
@@ -162,7 +162,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                       Row(
                         children: [
                           Obx(
-                            () => KText(
+                            () => NText(
                               text: languagesController.tr("NEW_PASSWORD"),
                               color: Colors.grey.shade600,
                               fontSize: screenHeight * 0.020,
@@ -180,7 +180,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                       Row(
                         children: [
                           Obx(
-                            () => KText(
+                            () => NText(
                               text: languagesController.tr(
                                 "CONFIRM_NEW_PASSWORD",
                               ),

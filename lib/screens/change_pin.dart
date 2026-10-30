@@ -88,13 +88,13 @@ class _ChangePinScreenState extends State<ChangePinScreen> {
                             borderRadius: BorderRadius.circular(8),
                           ),
                           child: Center(
-                            child: Icon(FontAwesomeIcons.chevronLeft),
+                            child: FaIcon(FontAwesomeIcons.chevronLeft),
                           ),
                         ),
                       ),
                       Spacer(),
                       Obx(
-                        () => KText(
+                        () => NText(
                           text: languagesController.tr("CHANGE_PIN"),
                           fontWeight: FontWeight.bold,
                           fontSize: screenWidth * 0.045,
@@ -147,7 +147,7 @@ class _ChangePinScreenState extends State<ChangePinScreen> {
                       Row(
                         children: [
                           Obx(
-                            () => KText(
+                            () => NText(
                               text: languagesController.tr("OLD_PIN"),
                               color: Colors.grey.shade600,
                               fontSize: screenHeight * 0.020,
@@ -166,7 +166,7 @@ class _ChangePinScreenState extends State<ChangePinScreen> {
                       Row(
                         children: [
                           Obx(
-                            () => KText(
+                            () => NText(
                               text: languagesController.tr("NEW_PIN"),
                               color: Colors.grey.shade600,
                               fontSize: screenHeight * 0.020,

@@ -112,13 +112,13 @@ class _NetworkState extends State<Network> {
                             borderRadius: BorderRadius.circular(8),
                           ),
                           child: Center(
-                            child: Icon(FontAwesomeIcons.chevronLeft),
+                            child: FaIcon(FontAwesomeIcons.chevronLeft),
                           ),
                         ),
                       ),
                       Spacer(),
                       Obx(
-                        () => KText(
+                        () => NText(
                           text: languagesController.tr("NETWORK"),
                           fontWeight: FontWeight.bold,
                           fontSize: screenWidth * 0.045,
@@ -209,7 +209,7 @@ class _NetworkState extends State<Network> {
                                               color: Colors.white,
                                             ),
                                             SizedBox(width: 10),
-                                            KText(
+                                            NText(
                                               text: languagesController.tr(
                                                 "ADD_USER",
                                               ),
@@ -432,13 +432,13 @@ class _NetworkState extends State<Network> {
                                             mainAxisAlignment:
                                                 MainAxisAlignment.center,
                                             children: [
-                                              KText(
+                                              NText(
                                                 text: data.contactName
                                                     .toString(),
                                                 color: Colors.grey.shade800,
                                                 fontSize: screenHeight * 0.020,
                                               ),
-                                              KText(
+                                              NText(
                                                 text: data.phone.toString(),
                                                 color: Colors.grey.shade800,
                                                 fontSize: screenHeight * 0.020,
@@ -510,7 +510,7 @@ class _NetworkState extends State<Network> {
                                                               SizedBox(
                                                                 width: 8,
                                                               ),
-                                                              KText(
+                                                              NText(
                                                                 text: languagesController.tr(
                                                                   "CHANGE_BALANCE",
                                                                 ),
@@ -548,7 +548,7 @@ class _NetworkState extends State<Network> {
                                                               SizedBox(
                                                                 width: 8,
                                                               ),
-                                                              KText(
+                                                              NText(
                                                                 text: languagesController.tr(
                                                                   "SET_PASSWORD",
                                                                 ),
@@ -651,7 +651,7 @@ class _NetworkState extends State<Network> {
                                                               SizedBox(
                                                                 width: 8,
                                                               ),
-                                                              KText(
+                                                              NText(
                                                                 text: languagesController.tr(
                                                                   "SET_COMMISSION_GROUP",
                                                                 ),
@@ -691,7 +691,7 @@ class _NetworkState extends State<Network> {
                                                               SizedBox(
                                                                 width: 8,
                                                               ),
-                                                              KText(
+                                                              NText(
                                                                 text: languagesController
                                                                     .tr(
                                                                       "SET_PIN",
@@ -730,7 +730,7 @@ class _NetworkState extends State<Network> {
                                                               SizedBox(
                                                                 width: 8,
                                                               ),
-                                                              KText(
+                                                              NText(
                                                                 text:
                                                                     data.status
                                                                             .toString() ==
@@ -772,7 +772,7 @@ class _NetworkState extends State<Network> {
                                                               SizedBox(
                                                                 width: 8,
                                                               ),
-                                                              KText(
+                                                              NText(
                                                                 text: languagesController
                                                                     .tr(
                                                                       "DELETE",
@@ -811,7 +811,7 @@ class _NetworkState extends State<Network> {
                                                                   ),
                                                             ),
                                                             child: Center(
-                                                              child: KText(
+                                                              child: NText(
                                                                 text: languagesController
                                                                     .tr(
                                                                       "CLOSE",
@@ -864,7 +864,7 @@ class _NetworkState extends State<Network> {
                                                                   // color: Colors.red,
                                                                   child: Column(
                                                                     children: [
-                                                                      KText(
+                                                                      NText(
                                                                         text: languagesController.tr(
                                                                           "TODAY_ORDER",
                                                                         ),
@@ -884,7 +884,7 @@ class _NetworkState extends State<Network> {
                                                                               horizontal: 8,
                                                                               vertical: 8,
                                                                             ),
-                                                                            child: KText(
+                                                                            child: NText(
                                                                               text:
                                                                                   detailsController.allsubresellerDetailsData.value.data!.reseller!.todayOrders
                                                                                       .toString() +
@@ -901,7 +901,7 @@ class _NetworkState extends State<Network> {
                                                                         height:
                                                                             10,
                                                                       ),
-                                                                      KText(
+                                                                      NText(
                                                                         text: languagesController.tr(
                                                                           "TOTAL_ORDER",
                                                                         ),
@@ -921,7 +921,7 @@ class _NetworkState extends State<Network> {
                                                                               horizontal: 8,
                                                                               vertical: 8,
                                                                             ),
-                                                                            child: KText(
+                                                                            child: NText(
                                                                               text:
                                                                                   detailsController.allsubresellerDetailsData.value.data!.reseller!.totalOrders
                                                                                       .toString() +
@@ -947,7 +947,7 @@ class _NetworkState extends State<Network> {
                                                                   // color: Colors.red,
                                                                   child: Column(
                                                                     children: [
-                                                                      KText(
+                                                                      NText(
                                                                         text: languagesController.tr(
                                                                           "TOTAL_SALE",
                                                                         ),
@@ -967,7 +967,7 @@ class _NetworkState extends State<Network> {
                                                                               horizontal: 8,
                                                                               vertical: 8,
                                                                             ),
-                                                                            child: KText(
+                                                                            child: NText(
                                                                               text:
                                                                                   detailsController.allsubresellerDetailsData.value.data!.reseller!.totalSale
                                                                                       .toString() +
@@ -984,7 +984,7 @@ class _NetworkState extends State<Network> {
                                                                         height:
                                                                             10,
                                                                       ),
-                                                                      KText(
+                                                                      NText(
                                                                         text: languagesController.tr(
                                                                           "TOTAL_PROFIT",
                                                                         ),
@@ -1004,7 +1004,7 @@ class _NetworkState extends State<Network> {
                                                                               horizontal: 8,
                                                                               vertical: 8,
                                                                             ),
-                                                                            child: KText(
+                                                                            child: NText(
                                                                               text:
                                                                                   detailsController.allsubresellerDetailsData.value.data!.reseller!.totalProfit
                                                                                       .toString() +
@@ -1030,7 +1030,7 @@ class _NetworkState extends State<Network> {
                                                                   // color: Colors.red,
                                                                   child: Column(
                                                                     children: [
-                                                                      KText(
+                                                                      NText(
                                                                         text: languagesController.tr(
                                                                           "TODAY_SALE",
                                                                         ),
@@ -1050,7 +1050,7 @@ class _NetworkState extends State<Network> {
                                                                               horizontal: 8,
                                                                               vertical: 8,
                                                                             ),
-                                                                            child: KText(
+                                                                            child: NText(
                                                                               text:
                                                                                   detailsController.allsubresellerDetailsData.value.data!.reseller!.todaySale
                                                                                       .toString() +
@@ -1067,7 +1067,7 @@ class _NetworkState extends State<Network> {
                                                                         height:
                                                                             10,
                                                                       ),
-                                                                      KText(
+                                                                      NText(
                                                                         text: languagesController.tr(
                                                                           "TODAY_PROFIT",
                                                                         ),
@@ -1087,7 +1087,7 @@ class _NetworkState extends State<Network> {
                                                                               horizontal: 8,
                                                                               vertical: 8,
                                                                             ),
-                                                                            child: KText(
+                                                                            child: NText(
                                                                               text:
                                                                                   detailsController.allsubresellerDetailsData.value.data!.reseller!.todayProfit
                                                                                       .toString() +
@@ -1134,7 +1134,7 @@ class _NetworkState extends State<Network> {
                                                                   MainAxisAlignment
                                                                       .spaceBetween,
                                                               children: [
-                                                                KText(
+                                                                NText(
                                                                   text: languagesController.tr(
                                                                     "ACCOUNT_BALANCE",
                                                                   ),
@@ -1142,7 +1142,7 @@ class _NetworkState extends State<Network> {
                                                                       screenHeight *
                                                                       0.020,
                                                                 ),
-                                                                KText(
+                                                                NText(
                                                                   text:
                                                                       detailsController
                                                                           .allsubresellerDetailsData

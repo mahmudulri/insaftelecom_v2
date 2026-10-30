@@ -62,7 +62,7 @@ class PaymentButton extends StatelessWidget {
                             color: Colors.white,
                           ),
                           SizedBox(width: 10),
-                          KText(
+                          NText(
                             text: buttonName.toString(),
                             color: Colors.white,
                             fontSize: 14,

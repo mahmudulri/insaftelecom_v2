@@ -135,7 +135,7 @@ class _AddNewUserState extends State<AddNewUser> {
                               borderRadius: BorderRadius.circular(8),
                             ),
                             child: Center(
-                              child: Icon(FontAwesomeIcons.chevronLeft),
+                              child: FaIcon(FontAwesomeIcons.chevronLeft),
                             ),
                           ),
                         ),
@@ -405,7 +405,7 @@ class _AddNewUserState extends State<AddNewUser> {
                                 backgroundColor: AppColors.primaryColor
                                     .withOpacity(0.7),
                                 radius: 18,
-                                child: const Icon(
+                                child: const FaIcon(
                                   FontAwesomeIcons.chevronDown,
                                   color: Colors.white,
                                   size: 17,
@@ -563,7 +563,7 @@ class _AddNewUserState extends State<AddNewUser> {
                                 backgroundColor: AppColors.primaryColor
                                     .withOpacity(0.7),
                                 radius: 18,
-                                child: const Icon(
+                                child: const FaIcon(
                                   FontAwesomeIcons.chevronDown,
                                   color: Colors.white,
                                   size: 17,
@@ -688,7 +688,7 @@ class _AddNewUserState extends State<AddNewUser> {
                                 backgroundColor: AppColors.primaryColor
                                     .withOpacity(0.7),
                                 radius: 18,
-                                child: const Icon(
+                                child: const FaIcon(
                                   FontAwesomeIcons.chevronDown,
                                   color: Colors.white,
                                   size: 17,
@@ -813,7 +813,7 @@ class _AddNewUserState extends State<AddNewUser> {
                                 backgroundColor: AppColors.primaryColor
                                     .withOpacity(0.7),
                                 radius: 18,
-                                child: const Icon(
+                                child: const FaIcon(
                                   FontAwesomeIcons.chevronDown,
                                   color: Colors.white,
                                   size: 17,
@@ -871,7 +871,7 @@ class _AddNewUserState extends State<AddNewUser> {
                       // -------------------- Identity Attachment (Optional) --------------------
                       Row(
                         children: [
-                          KText(
+                          NText(
                             text: languagesController.tr("IDENTITY_ATTACHMENT"),
                             color: Colors.grey.shade600,
                             fontSize: screenHeight * 0.020,
@@ -962,7 +962,7 @@ class _AddNewUserState extends State<AddNewUser> {
                                             height: 28,
                                           ),
                                           const SizedBox(height: 6),
-                                          KText(
+                                          NText(
                                             text: languagesController.tr(
                                               "TAP_TO_UPLOAD_IDENTITY_IMAGE",
                                             ),
@@ -981,7 +981,7 @@ class _AddNewUserState extends State<AddNewUser> {
                       // -------------------- Extra Optional Proof (Optional) --------------------
                       Row(
                         children: [
-                          KText(
+                          NText(
                             text: languagesController.tr("EXTRA_PROOF"),
                             color: Colors.grey.shade600,
                             fontSize: screenHeight * 0.020,
@@ -1072,7 +1072,7 @@ class _AddNewUserState extends State<AddNewUser> {
                                             height: 28,
                                           ),
                                           const SizedBox(height: 6),
-                                          KText(
+                                          NText(
                                             text: languagesController.tr(
                                               "TAP_TO_UPLOAD_EXTRA_PROOF",
                                             ),

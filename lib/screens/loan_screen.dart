@@ -99,13 +99,13 @@ class _RequestLoanScreenState extends State<RequestLoanScreen> {
                             borderRadius: BorderRadius.circular(8),
                           ),
                           child: Center(
-                            child: Icon(FontAwesomeIcons.chevronLeft),
+                            child: FaIcon(FontAwesomeIcons.chevronLeft),
                           ),
                         ),
                       ),
                       Spacer(),
                       Obx(
-                        () => KText(
+                        () => NText(
                           text: languagesController.tr("LOAN_REQUEST"),
                           fontWeight: FontWeight.bold,
                           fontSize: screenWidth * 0.045,
@@ -173,7 +173,7 @@ class _RequestLoanScreenState extends State<RequestLoanScreen> {
                                     mainAxisAlignment:
                                         MainAxisAlignment.spaceEvenly,
                                     children: [
-                                      KText(
+                                      NText(
                                         text: languagesController.tr(
                                           "ENTER_LOAN_AMOUNT",
                                         ),
@@ -242,7 +242,7 @@ class _RequestLoanScreenState extends State<RequestLoanScreen> {
                                                   ),
                                                 ),
                                               ),
-                                              KText(
+                                              NText(
                                                 text: box.read("currency_code"),
                                                 color: Colors.grey.shade600,
                                                 fontWeight: FontWeight.w500,
@@ -272,7 +272,7 @@ class _RequestLoanScreenState extends State<RequestLoanScreen> {
                                                       BorderRadius.circular(10),
                                                 ),
                                                 child: Center(
-                                                  child: KText(
+                                                  child: NText(
                                                     text: languagesController
                                                         .tr("CANCEL"),
                                                     color: Colors.white,
@@ -316,7 +316,7 @@ class _RequestLoanScreenState extends State<RequestLoanScreen> {
                                                   ),
                                                   child: Center(
                                                     child: Obx(
-                                                      () => KText(
+                                                      () => NText(
                                                         text:
                                                             requestLoanController
                                                                     .isLoading
@@ -383,7 +383,7 @@ class _RequestLoanScreenState extends State<RequestLoanScreen> {
                                               color: Colors.white,
                                             ),
                                             SizedBox(width: 10),
-                                            KText(
+                                            NText(
                                               text: languagesController.tr(
                                                 "ADD_NEW_REQUEST",
                                               ),
@@ -486,19 +486,19 @@ class _RequestLoanScreenState extends State<RequestLoanScreen> {
                                                   MainAxisAlignment
                                                       .spaceBetween,
                                               children: [
-                                                KText(
+                                                NText(
                                                   text: languagesController.tr(
                                                     "AMOUNT",
                                                   ),
                                                   fontWeight: FontWeight.w700,
                                                 ),
                                                 Spacer(),
-                                                KText(
+                                                NText(
                                                   text: data.amount.toString(),
                                                   fontWeight: FontWeight.w700,
                                                 ),
                                                 SizedBox(width: 4),
-                                                KText(
+                                                NText(
                                                   text: data.currency!.symbol
                                                       .toString(),
                                                   fontWeight: FontWeight.w700,
@@ -521,11 +521,11 @@ class _RequestLoanScreenState extends State<RequestLoanScreen> {
                                                     MainAxisAlignment
                                                         .spaceBetween,
                                                 children: [
-                                                  KText(
+                                                  NText(
                                                     text: languagesController
                                                         .tr("TRANSACTION_TYPE"),
                                                   ),
-                                                  KText(
+                                                  NText(
                                                     text: data.transactionType
                                                         .toString(),
                                                   ),
@@ -536,19 +536,19 @@ class _RequestLoanScreenState extends State<RequestLoanScreen> {
                                                     MainAxisAlignment
                                                         .spaceBetween,
                                                 children: [
-                                                  KText(
+                                                  NText(
                                                     text: languagesController
                                                         .tr(
                                                           "REMAINING_BALANCE",
                                                         ),
                                                   ),
                                                   Spacer(),
-                                                  KText(
+                                                  NText(
                                                     text: data.remainingBalance
                                                         .toString(),
                                                   ),
                                                   SizedBox(width: 4),
-                                                  KText(
+                                                  NText(
                                                     text: data.currency!.code
                                                         .toString(),
                                                   ),
@@ -559,7 +559,7 @@ class _RequestLoanScreenState extends State<RequestLoanScreen> {
                                                     MainAxisAlignment
                                                         .spaceBetween,
                                                 children: [
-                                                  KText(
+                                                  NText(
                                                     text: languagesController
                                                         .tr("NOTES"),
                                                   ),
@@ -596,7 +596,7 @@ class _RequestLoanScreenState extends State<RequestLoanScreen> {
                                                     MainAxisAlignment
                                                         .spaceBetween,
                                                 children: [
-                                                  KText(
+                                                  NText(
                                                     text: languagesController
                                                         .tr("STATUS"),
                                                   ),
@@ -625,7 +625,7 @@ class _RequestLoanScreenState extends State<RequestLoanScreen> {
                                                             horizontal: 5,
                                                             vertical: 2,
                                                           ),
-                                                      child: KText(
+                                                      child: NText(
                                                         text:
                                                             data.status
                                                                     .toString() ==
@@ -664,11 +664,11 @@ class _RequestLoanScreenState extends State<RequestLoanScreen> {
                                                     MainAxisAlignment
                                                         .spaceBetween,
                                                 children: [
-                                                  KText(
+                                                  NText(
                                                     text: languagesController
                                                         .tr("DATE"),
                                                   ),
-                                                  KText(
+                                                  NText(
                                                     text:
                                                         DateFormat(
                                                           'dd MMM yyyy',

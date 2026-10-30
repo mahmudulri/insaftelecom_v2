@@ -92,13 +92,13 @@ class _ReceiptsScreenState extends State<ReceiptsScreen> {
                             borderRadius: BorderRadius.circular(8),
                           ),
                           child: Center(
-                            child: Icon(FontAwesomeIcons.chevronLeft),
+                            child: FaIcon(FontAwesomeIcons.chevronLeft),
                           ),
                         ),
                       ),
                       Spacer(),
                       Obx(
-                        () => KText(
+                        () => NText(
                           text: languagesController.tr(
                             "PAYMENT_RECEIPT_REQUEST",
                           ),
@@ -191,7 +191,7 @@ class _ReceiptsScreenState extends State<ReceiptsScreen> {
                                               color: Colors.white,
                                             ),
                                             SizedBox(width: 10),
-                                            KText(
+                                            NText(
                                               text: languagesController.tr(
                                                 "ADD_NEW_RECEIPT",
                                               ),
@@ -225,7 +225,7 @@ class _ReceiptsScreenState extends State<ReceiptsScreen> {
                           padding: EdgeInsets.symmetric(horizontal: 8),
                           child: DropdownButtonHideUnderline(
                             child: DropdownButton<String>(
-                              icon: Icon(
+                              icon: FaIcon(
                                 FontAwesomeIcons.chevronDown,
                                 color: Colors.grey,
                               ),
@@ -235,7 +235,7 @@ class _ReceiptsScreenState extends State<ReceiptsScreen> {
                               items: [
                                 DropdownMenuItem(
                                   value: "",
-                                  child: KText(
+                                  child: NText(
                                     text: languagesController.tr("ALL"),
                                     fontSize: screenWidth * 0.040,
                                   ),
@@ -245,7 +245,7 @@ class _ReceiptsScreenState extends State<ReceiptsScreen> {
                                 ) {
                                   return DropdownMenuItem(
                                     value: data['value'],
-                                    child: KText(text: data['title']),
+                                    child: NText(text: data['title']),
                                   );
                                 }).toList(),
                               ],
@@ -410,19 +410,19 @@ class _ReceiptsScreenState extends State<ReceiptsScreen> {
                                                   MainAxisAlignment
                                                       .spaceBetween,
                                               children: [
-                                                KText(
+                                                NText(
                                                   text: languagesController.tr(
                                                     "AMOUNT",
                                                   ),
                                                   fontWeight: FontWeight.w700,
                                                 ),
                                                 Spacer(),
-                                                KText(
+                                                NText(
                                                   text: data.amount.toString(),
                                                   fontWeight: FontWeight.w700,
                                                 ),
                                                 SizedBox(width: 4),
-                                                KText(
+                                                NText(
                                                   text: data.currency!.symbol
                                                       .toString(),
                                                   fontWeight: FontWeight.w700,
@@ -445,7 +445,7 @@ class _ReceiptsScreenState extends State<ReceiptsScreen> {
                                                     MainAxisAlignment
                                                         .spaceBetween,
                                                 children: [
-                                                  KText(
+                                                  NText(
                                                     text: languagesController
                                                         .tr("PAYMENT_METHOD"),
                                                   ),
@@ -462,11 +462,11 @@ class _ReceiptsScreenState extends State<ReceiptsScreen> {
                                                     MainAxisAlignment
                                                         .spaceBetween,
                                                 children: [
-                                                  KText(
+                                                  NText(
                                                     text: languagesController
                                                         .tr("PERFORMED_BY"),
                                                   ),
-                                                  KText(
+                                                  NText(
                                                     text: data.performedByName
                                                         .toString(),
                                                   ),
@@ -477,7 +477,7 @@ class _ReceiptsScreenState extends State<ReceiptsScreen> {
                                                     MainAxisAlignment
                                                         .spaceBetween,
                                                 children: [
-                                                  KText(
+                                                  NText(
                                                     text: languagesController
                                                         .tr("NOTES"),
                                                   ),
@@ -499,7 +499,7 @@ class _ReceiptsScreenState extends State<ReceiptsScreen> {
                                                     MainAxisAlignment
                                                         .spaceBetween,
                                                 children: [
-                                                  KText(
+                                                  NText(
                                                     text: languagesController
                                                         .tr("STATUS"),
                                                   ),
@@ -528,7 +528,7 @@ class _ReceiptsScreenState extends State<ReceiptsScreen> {
                                                             horizontal: 5,
                                                             vertical: 2,
                                                           ),
-                                                      child: KText(
+                                                      child: NText(
                                                         text: data.status
                                                             .toString(),
                                                         color:
@@ -552,11 +552,11 @@ class _ReceiptsScreenState extends State<ReceiptsScreen> {
                                                     MainAxisAlignment
                                                         .spaceBetween,
                                                 children: [
-                                                  KText(
+                                                  NText(
                                                     text: languagesController
                                                         .tr("DATE"),
                                                   ),
-                                                  KText(
+                                                  NText(
                                                     text:
                                                         DateFormat(
                                                           'dd MMM yyyy',
@@ -823,7 +823,7 @@ class PaymentDialog extends StatelessWidget {
                           height: 60,
                         ),
                       ),
-                      KText(
+                      NText(
                         text: status.toString() == "pending"
                             ? languagesController.tr("PENDING")
                             : status.toString() == "completed"
@@ -937,12 +937,12 @@ class PaymentDialog extends StatelessWidget {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          KText(
+                          NText(
                             text: languagesController.tr("PAYMENT_METHOD"),
                             color: Color(0xff637381),
                             fontSize: 15,
                           ),
-                          KText(
+                          NText(
                             text: paymentmethod.toString(),
                             color: Color(0xff637381),
                             fontSize: 15,
@@ -953,19 +953,19 @@ class PaymentDialog extends StatelessWidget {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          KText(
+                          NText(
                             text: languagesController.tr("AMOUNT"),
                             color: Color(0xff637381),
                             fontSize: 15,
                           ),
                           Spacer(),
-                          KText(
+                          NText(
                             text: amount.toString(),
                             color: Color(0xff637381),
                             fontSize: 15,
                           ),
                           SizedBox(width: 4),
-                          KText(
+                          NText(
                             text: currency.toString(),
                             color: Color(0xff637381),
                             fontSize: 15,
@@ -976,12 +976,12 @@ class PaymentDialog extends StatelessWidget {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          KText(
+                          NText(
                             text: languagesController.tr("PERFORMED_BY"),
                             color: Color(0xff637381),
                             fontSize: 15,
                           ),
-                          KText(
+                          NText(
                             text: performedByName.toString(),
                             color: Color(0xff637381),
                             fontSize: 15,
@@ -992,7 +992,7 @@ class PaymentDialog extends StatelessWidget {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          KText(
+                          NText(
                             text: languagesController.tr("NOTES"),
                             color: Color(0xff637381),
                             fontSize: 15,
@@ -1036,11 +1036,11 @@ class PaymentDialog extends StatelessWidget {
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              KText(
+                              NText(
                                 text: languagesController.tr("DATE"),
                                 fontWeight: FontWeight.w600,
                               ),
-                              KText(
+                              NText(
                                 text: DateFormat(
                                   'dd MMM yyyy',
                                 ).format(DateTime.parse(date.toString())),
@@ -1068,7 +1068,7 @@ class PaymentDialog extends StatelessWidget {
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: Center(
-                  child: KText(
+                  child: NText(
                     text: languagesController.tr("CLOSE"),
                     fontSize: 14,
                     color: Colors.black,

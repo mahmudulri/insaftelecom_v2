@@ -146,7 +146,7 @@ class _AccountingBaseScreenState extends State<AccountingBaseScreen> {
                   ),
                 ),
                 const SizedBox(height: 22),
-                KText(
+                NText(
                   text: languagesController.tr("MY_ACCOUNTING"),
                   color: Colors.white,
                   fontSize: 28,
@@ -296,7 +296,7 @@ class _AccountingBaseScreenState extends State<AccountingBaseScreen> {
               Flexible(
                 child: FittedBox(
                   fit: BoxFit.scaleDown,
-                  child: KText(
+                  child: NText(
                     text: label,
                     color: isActive
                         ? AppColors.primaryColor

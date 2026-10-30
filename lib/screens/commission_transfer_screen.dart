@@ -106,13 +106,13 @@ class _CommissionTransferScreenState extends State<CommissionTransferScreen> {
                             borderRadius: BorderRadius.circular(8),
                           ),
                           child: Center(
-                            child: Icon(FontAwesomeIcons.chevronLeft),
+                            child: FaIcon(FontAwesomeIcons.chevronLeft),
                           ),
                         ),
                       ),
                       Spacer(),
                       Obx(
-                        () => KText(
+                        () => NText(
                           text: languagesController.tr("TRANSFER_COMISSION"),
                           fontWeight: FontWeight.bold,
                           fontSize: screenWidth * 0.045,
@@ -237,24 +237,24 @@ class _CommissionTransferScreenState extends State<CommissionTransferScreen> {
                                         mainAxisAlignment:
                                             MainAxisAlignment.spaceBetween,
                                         children: [
-                                          KText(
+                                          NText(
                                             text: languagesController.tr(
                                               "AMOUNT",
                                             ),
                                           ),
-                                          KText(text: data.amount.toString()),
+                                          NText(text: data.amount.toString()),
                                         ],
                                       ),
                                       Row(
                                         mainAxisAlignment:
                                             MainAxisAlignment.spaceBetween,
                                         children: [
-                                          KText(
+                                          NText(
                                             text: languagesController.tr(
                                               "STATUS",
                                             ),
                                           ),
-                                          KText(text: data.status.toString()),
+                                          NText(text: data.status.toString()),
                                         ],
                                       ),
                                       Visibility(
@@ -265,12 +265,12 @@ class _CommissionTransferScreenState extends State<CommissionTransferScreen> {
                                           mainAxisAlignment:
                                               MainAxisAlignment.spaceBetween,
                                           children: [
-                                            KText(
+                                            NText(
                                               text: languagesController.tr(
                                                 "NOTES",
                                               ),
                                             ),
-                                            KText(
+                                            NText(
                                               text: data.adminNotes.toString(),
                                             ),
                                           ],

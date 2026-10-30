@@ -1,10 +1,10 @@
 import 'dart:convert';
 
-import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:http/http.dart' as http;
 import 'package:insaftelecom/models/orders_list_model.dart';
 
+import '../helpers/api_headers.dart';
 import '../utils/api_endpoints.dart';
 
 class OrderListApi {
@@ -14,12 +14,7 @@ class OrderListApi {
     final url = Uri.parse(
       "${ApiEndPoints.baseUrl}orders?page=$pageNo&${box.read("orderstatus").toString()}&${box.read("date")}",
     );
-    print(url);
-
-    var response = await http.get(
-      url,
-      headers: {'Authorization': 'Bearer ${box.read("userToken")}'},
-    );
+    final response = await http.get(url, headers: ApiHeaders.authenticated());
 
     if (response.statusCode == 200) {
       // print(response.body.toString());

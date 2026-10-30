@@ -141,7 +141,7 @@ class _TransactionsTypeState extends State<TransactionsType> {
                       }),
                       Spacer(),
                       Obx(
-                        () => KText(
+                        () => NText(
                           text: languagesController.tr("TRANSACTIONS_TYPE"),
                           fontWeight: FontWeight.bold,
                           fontSize: screenWidth * 0.045,
@@ -195,7 +195,7 @@ class _TransactionsTypeState extends State<TransactionsType> {
                       Row(
                         children: [
                           Obx(
-                            () => KText(
+                            () => NText(
                               text: languagesController.tr("SELECT"),
                               fontSize: screenWidth * 0.045,
                               fontWeight: FontWeight.w600,

@@ -97,13 +97,13 @@ class _CreateTransferScreenState extends State<CreateTransferScreen> {
                             borderRadius: BorderRadius.circular(8),
                           ),
                           child: Center(
-                            child: Icon(FontAwesomeIcons.chevronLeft),
+                            child: FaIcon(FontAwesomeIcons.chevronLeft),
                           ),
                         ),
                       ),
                       Spacer(),
                       Obx(
-                        () => KText(
+                        () => NText(
                           text: languagesController.tr(
                             "CREATE_TRANSFER_REQUEST",
                           ),
@@ -223,7 +223,7 @@ class _CreateTransferScreenState extends State<CreateTransferScreen> {
                                   child: Center(
                                     child: Row(
                                       children: [
-                                        KText(
+                                        NText(
                                           text: dashboardController
                                               .alldashboardData
                                               .value
@@ -245,7 +245,7 @@ class _CreateTransferScreenState extends State<CreateTransferScreen> {
                                                     .totalearning
                                                     .toString();
                                           },
-                                          child: KText(
+                                          child: NText(
                                             text: "All",
                                             color: Colors.black,
                                             fontSize: 16,

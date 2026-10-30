@@ -134,7 +134,7 @@ class _HawalaScreenState extends State<HawalaScreen> {
                             borderRadius: BorderRadius.circular(8),
                           ),
                           child: Center(
-                            child: Icon(FontAwesomeIcons.chevronLeft),
+                            child: FaIcon(FontAwesomeIcons.chevronLeft),
                           ),
                         ),
                       ),
@@ -144,7 +144,7 @@ class _HawalaScreenState extends State<HawalaScreen> {
                           onTap: () {
                             hawalaCurrencyController.fetchcurrency();
                           },
-                          child: KText(
+                          child: NText(
                             text: languagesController.tr("CREATE_HAWALA"),
                             fontWeight: FontWeight.bold,
                             fontSize: screenWidth * 0.045,
@@ -490,7 +490,7 @@ class _HawalaScreenState extends State<HawalaScreen> {
                                       border: InputBorder.none,
                                       contentPadding: EdgeInsets.zero,
                                     ),
-                                    icon: Icon(
+                                    icon: FaIcon(
                                       FontAwesomeIcons.chevronDown,
                                       color: Colors.grey,
                                       size: 20,
@@ -578,7 +578,7 @@ class _HawalaScreenState extends State<HawalaScreen> {
                             border: InputBorder.none,
                             contentPadding: EdgeInsets.zero,
                           ),
-                          icon: const Icon(
+                          icon: const FaIcon(
                             FontAwesomeIcons.chevronDown,
                             color: Colors.grey,
                             size: 20, // larger like the other dropdowns
@@ -730,7 +730,7 @@ class _HawalaScreenState extends State<HawalaScreen> {
                               contentPadding: EdgeInsets.zero,
                             ),
 
-                            icon: const Icon(
+                            icon: const FaIcon(
                               FontAwesomeIcons.chevronDown,
                               color: Colors.grey,
                               size: 20,

@@ -168,7 +168,7 @@ class _ViewCounterPartyScreenState extends State<ViewCounterPartyScreen> {
           _appBarButton(icon: Icons.arrow_back_rounded, onTap: Get.back),
           const SizedBox(width: 10),
           Expanded(
-            child: KText(
+            child: NText(
               text: languagesController.tr('COUNTER_PARTY_DETAILS'),
               color: AppColors.primaryColor,
               fontSize: 15,
@@ -256,7 +256,7 @@ class _ViewCounterPartyScreenState extends State<ViewCounterPartyScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                KText(
+                NText(
                   text: _displayValue(
                     widget.partyName,
                     fallback: 'Unnamed counterparty',
@@ -284,7 +284,7 @@ class _ViewCounterPartyScreenState extends State<ViewCounterPartyScreen> {
                           color: Colors.white.withOpacity(0.10),
                         ),
                       ),
-                      child: KText(
+                      child: NText(
                         text: _typeLabel(),
                         color: Colors.white,
                         fontSize: 8.5,
@@ -301,7 +301,7 @@ class _ViewCounterPartyScreenState extends State<ViewCounterPartyScreen> {
                           color: Colors.white.withOpacity(0.10),
                           borderRadius: BorderRadius.circular(8),
                         ),
-                        child: KText(
+                        child: NText(
                           text:
                               '${accountslistController.isLoading.value ? '...' : accountslistController.accountlist.length} ${languagesController.tr("TOTAL_ACCOUNTS")}',
                           color: Colors.white,
@@ -431,7 +431,7 @@ class _ViewCounterPartyScreenState extends State<ViewCounterPartyScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                KText(
+                NText(
                   text: label,
                   color: AppColors.fontColor,
                   fontSize: 8.5,
@@ -440,7 +440,7 @@ class _ViewCounterPartyScreenState extends State<ViewCounterPartyScreen> {
                   overflow: TextOverflow.ellipsis,
                 ),
                 const SizedBox(height: 2),
-                KText(
+                NText(
                   text: value,
                   color: AppColors.primaryColor,
                   fontSize: 10.5,
@@ -548,7 +548,7 @@ class _ViewCounterPartyScreenState extends State<ViewCounterPartyScreen> {
           ),
           const SizedBox(width: 8),
           Expanded(
-            child: KText(
+            child: NText(
               text: languagesController.tr('ACCOUNTS'),
               color: AppColors.primaryColor,
               fontSize: 11.5,
@@ -564,7 +564,7 @@ class _ViewCounterPartyScreenState extends State<ViewCounterPartyScreen> {
                 color: AppColors.afraPayBackground,
                 borderRadius: BorderRadius.circular(8),
               ),
-              child: KText(
+              child: NText(
                 text: accountslistController.isLoading.value
                     ? '...'
                     : accountslistController.accountlist.length.toString(),
@@ -599,7 +599,7 @@ class _ViewCounterPartyScreenState extends State<ViewCounterPartyScreen> {
             ),
           ),
           const SizedBox(height: 12),
-          KText(
+          NText(
             text: languagesController.tr('NO_ACCOUNTS_FOUND'),
             color: AppColors.fontColor,
             fontSize: 11.5,
@@ -671,7 +671,7 @@ class _ViewCounterPartyScreenState extends State<ViewCounterPartyScreen> {
                   ),
                   borderRadius: BorderRadius.circular(13),
                 ),
-                child: KText(
+                child: NText(
                   text: currency,
                   color: Colors.white,
                   fontSize: 9.5,
@@ -686,7 +686,7 @@ class _ViewCounterPartyScreenState extends State<ViewCounterPartyScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    KText(
+                    NText(
                       text: accountName,
                       color: AppColors.primaryColor,
                       fontSize: 12.5,
@@ -704,7 +704,7 @@ class _ViewCounterPartyScreenState extends State<ViewCounterPartyScreen> {
                         color: Colors.white,
                         borderRadius: BorderRadius.circular(7),
                       ),
-                      child: KText(
+                      child: NText(
                         text: accountType,
                         color: AppColors.fontColor,
                         fontSize: 8.5,
@@ -725,7 +725,7 @@ class _ViewCounterPartyScreenState extends State<ViewCounterPartyScreen> {
                   children: [
                     SizedBox(
                       width: double.infinity,
-                      child: KText(
+                      child: NText(
                         text: '${formatMoney(data.currentBalance)} $currency',
                         color: balanceColor,
                         fontSize: 12.5,
@@ -748,7 +748,7 @@ class _ViewCounterPartyScreenState extends State<ViewCounterPartyScreen> {
                           ),
                           const SizedBox(width: 4),
                           Flexible(
-                            child: KText(
+                            child: NText(
                               text: balanceRelationText,
                               color: balanceColor,
                               fontSize: 9,

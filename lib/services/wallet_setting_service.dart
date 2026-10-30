@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:get_storage/get_storage.dart';
 import 'package:http/http.dart' as http;
 
+import '../helpers/api_headers.dart';
 import '../models/walletsettings_model.dart';
 import '../utils/api_endpoints.dart';
 
@@ -25,13 +26,7 @@ class WalletSettingsApi {
       ApiEndPoints.baseUrl + ApiEndPoints.otherendpoints.walletsettings,
     );
 
-    final http.Response response = await http.get(
-      url,
-      headers: {
-        'Authorization': 'Bearer $_token',
-        'Accept': 'application/json',
-      },
-    );
+    final response = await http.get(url, headers: ApiHeaders.authenticated());
 
     final Map<String, dynamic> responseData =
         jsonDecode(response.body) as Map<String, dynamic>;

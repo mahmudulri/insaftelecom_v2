@@ -180,7 +180,7 @@ class _CreditTransferState extends State<CreditTransfer> {
                             borderRadius: BorderRadius.circular(8),
                           ),
                           child: Center(
-                            child: Icon(FontAwesomeIcons.chevronLeft),
+                            child: FaIcon(FontAwesomeIcons.chevronLeft),
                           ),
                         ),
                       ),
@@ -368,7 +368,7 @@ class _CreditTransferState extends State<CreditTransfer> {
                                   ),
                                 ),
                               ),
-                              KText(
+                              NText(
                                 text: "AFN",
                                 color: Colors.grey.shade600,
                                 fontWeight: FontWeight.w500,
@@ -860,7 +860,7 @@ class _CreditTransferState extends State<CreditTransfer> {
                                                 mainAxisSize: MainAxisSize.min,
                                                 children: [
                                                   SizedBox(width: 5),
-                                                  Icon(
+                                                  FaIcon(
                                                     FontAwesomeIcons
                                                         .chevronDown,
                                                     size: screenHeight * 0.022,
@@ -1141,7 +1141,7 @@ class _CreditTransferState extends State<CreditTransfer> {
                                               mainAxisSize: MainAxisSize.min,
                                               children: [
                                                 SizedBox(width: 5),
-                                                Icon(
+                                                FaIcon(
                                                   FontAwesomeIcons.chevronDown,
                                                   size: screenHeight * 0.022,
                                                   color: Color(0xff1890FF),

@@ -22,6 +22,20 @@ import '../widgets/wallet_summary_dialog.dart';
 import 'wallet_setting_screen.dart';
 import 'wallet_trans_screen.dart';
 
+// Colors are scoped to this screen and its existing presentation helpers.
+class _WalletColors {
+  static const heading = Color(0xFF000021);
+  static const bodyText = Color(0xFF1E2D50);
+  static const mutedText = Color(0xFF4B5C7A);
+  static const primary = Color(0xFF0055F5);
+  static const green = Color(0xFF149447);
+  static const red = Color(0xFFE53945);
+  static const orange = Color(0xFFF39800);
+  static const purple = Color(0xFF8C15FB);
+  static const softBlue = Color(0xFFE9F3FF);
+  static const border = Color(0xFFE3EBF5);
+}
+
 class WalletScreen extends StatefulWidget {
   WalletScreen({super.key});
 
@@ -116,7 +130,7 @@ class _WalletScreenState extends State<WalletScreen> {
                             borderRadius: BorderRadius.circular(8),
                           ),
                           child: Center(
-                            child: Icon(FontAwesomeIcons.chevronLeft),
+                            child: FaIcon(FontAwesomeIcons.chevronLeft),
                           ),
                         ),
                       ),
@@ -151,7 +165,10 @@ class _WalletScreenState extends State<WalletScreen> {
                           ),
                           child: Padding(
                             padding: EdgeInsets.all(8.0),
-                            child: Icon(Icons.settings, color: Colors.black),
+                            child: Icon(
+                              Icons.settings,
+                              color: _WalletColors.heading,
+                            ),
                           ),
                         ),
                       ),
@@ -193,6 +210,9 @@ class _WalletScreenState extends State<WalletScreen> {
                             ),
                             child: Text(
                               languagesController.tr("NO_WALLET_FOUND"),
+                              style: const TextStyle(
+                                color: _WalletColors.mutedText,
+                              ),
                             ),
                           );
                         }
@@ -259,8 +279,8 @@ class _WalletScreenState extends State<WalletScreen> {
                                           ),
                                           style: const TextStyle(
                                             fontSize: 14,
-                                            fontWeight: FontWeight.w900,
-                                            color: Color(0xff101828),
+                                            fontWeight: FontWeight.w700,
+                                            color: _WalletColors.heading,
                                           ),
                                         ),
                                         const SizedBox(height: 3),
@@ -273,7 +293,7 @@ class _WalletScreenState extends State<WalletScreen> {
                                           style: TextStyle(
                                             fontSize: 11,
                                             fontWeight: FontWeight.w600,
-                                            color: Color(0xff667085),
+                                            color: _WalletColors.mutedText,
                                           ),
                                         ),
                                       ],
@@ -328,7 +348,7 @@ class _WalletScreenState extends State<WalletScreen> {
                                           subtitle: languagesController.tr(
                                             "SWITCH_ACTIVE_WALLET",
                                           ),
-                                          color: const Color(0xff004AAD),
+                                          color: _WalletColors.primary,
                                         ),
                                       ),
                                       PopupMenuItem(
@@ -341,7 +361,7 @@ class _WalletScreenState extends State<WalletScreen> {
                                           subtitle: languagesController.tr(
                                             "TRANSFER_TO_BALANCE",
                                           ),
-                                          color: const Color(0xff7A5AF8),
+                                          color: _WalletColors.purple,
                                         ),
                                       ),
                                       PopupMenuItem(
@@ -354,7 +374,7 @@ class _WalletScreenState extends State<WalletScreen> {
                                           subtitle: languagesController.tr(
                                             "TRANSFER_BETWEEN_WALLET",
                                           ),
-                                          color: const Color(0xff12B76A),
+                                          color: _WalletColors.green,
                                         ),
                                       ),
                                     ],
@@ -416,30 +436,67 @@ class _WalletScreenState extends State<WalletScreen> {
 
                               Container(
                                 decoration: BoxDecoration(
-                                  color: const Color(0xffF7F9FC),
-                                  borderRadius: BorderRadius.circular(17),
-                                  border: Border.all(
-                                    color: const Color(0xffE6EAF0),
-                                    width: 1,
-                                  ),
+                                  color: _WalletColors.softBlue,
+                                  borderRadius: BorderRadius.circular(14),
                                 ),
                                 child: DropdownButtonFormField<int>(
                                   value:
                                       walletsController.selectedWalletId.value,
                                   isExpanded: true,
-                                  icon: const Icon(
-                                    Icons.keyboard_arrow_down_rounded,
-                                    color: Color(0xff011A52),
+                                  isDense: true,
+                                  menuMaxHeight: 300,
+                                  style: Theme.of(context).textTheme.bodyMedium
+                                      ?.copyWith(
+                                        color: _WalletColors.heading,
+                                        fontSize: 14,
+                                        fontWeight: FontWeight.w600,
+                                      ),
+                                  icon: Container(
+                                    width: 28,
+                                    height: 28,
+                                    decoration: BoxDecoration(
+                                      color: Colors.white,
+                                      borderRadius: BorderRadius.circular(8),
+                                    ),
+                                    child: const Icon(
+                                      Icons.keyboard_arrow_down_rounded,
+                                      color: _WalletColors.primary,
+                                      size: 22,
+                                    ),
                                   ),
                                   decoration: const InputDecoration(
-                                    border: InputBorder.none,
+                                    border: OutlineInputBorder(
+                                      borderRadius: BorderRadius.all(
+                                        Radius.circular(14),
+                                      ),
+                                      borderSide: BorderSide(
+                                        color: _WalletColors.border,
+                                      ),
+                                    ),
+                                    enabledBorder: OutlineInputBorder(
+                                      borderRadius: BorderRadius.all(
+                                        Radius.circular(14),
+                                      ),
+                                      borderSide: BorderSide(
+                                        color: _WalletColors.border,
+                                      ),
+                                    ),
+                                    focusedBorder: OutlineInputBorder(
+                                      borderRadius: BorderRadius.all(
+                                        Radius.circular(14),
+                                      ),
+                                      borderSide: BorderSide(
+                                        color: _WalletColors.primary,
+                                        width: 1.4,
+                                      ),
+                                    ),
                                     contentPadding: EdgeInsets.symmetric(
                                       horizontal: 14,
-                                      vertical: 13,
+                                      vertical: 14,
                                     ),
                                     prefixIcon: Icon(
-                                      Icons.payments_rounded,
-                                      color: Color(0xff011A52),
+                                      Icons.account_balance_wallet_outlined,
+                                      color: _WalletColors.primary,
                                       size: 22,
                                     ),
                                   ),
@@ -453,8 +510,8 @@ class _WalletScreenState extends State<WalletScreen> {
                                         overflow: TextOverflow.ellipsis,
                                         style: const TextStyle(
                                           fontSize: 14,
-                                          fontWeight: FontWeight.w800,
-                                          color: Color(0xff101828),
+                                          fontWeight: FontWeight.w600,
+                                          color: _WalletColors.heading,
                                         ),
                                       ),
                                     );
@@ -475,8 +532,8 @@ class _WalletScreenState extends State<WalletScreen> {
                                       icon: Icons.pie_chart_rounded,
                                       title: languagesController.tr("SUMMARY"),
 
-                                      iconColor: const Color(0xff004AAD),
-                                      bgColor: const Color(0xffEEF4FF),
+                                      iconColor: _WalletColors.primary,
+                                      bgColor: _WalletColors.softBlue,
                                       onTap: () {
                                         Get.dialog(WalletSummaryDialog());
                                         walletSummaryController.fetchsummary();
@@ -491,7 +548,7 @@ class _WalletScreenState extends State<WalletScreen> {
                                       icon: Icons.info_outline_rounded,
                                       title: languagesController.tr("DETAILS"),
 
-                                      iconColor: const Color(0xff7A5AF8),
+                                      iconColor: _WalletColors.purple,
                                       bgColor: const Color(0xffF4F3FF),
                                       onTap: () {
                                         walletDetailsController.fetchdetails(
@@ -513,7 +570,7 @@ class _WalletScreenState extends State<WalletScreen> {
                                       icon: Icons.receipt_long_rounded,
                                       title: languagesController.tr("HISTORY"),
 
-                                      iconColor: const Color(0xff12B76A),
+                                      iconColor: _WalletColors.green,
                                       bgColor: const Color(0xffECFDF3),
                                       onTap: () {
                                         walletTransController.fetchtransaction(
@@ -559,7 +616,11 @@ class _WalletScreenState extends State<WalletScreen> {
                           padding: EdgeInsets.all(15.0),
                           child: Obx(() {
                             if (walletsController.isLoading.value) {
-                              return Center(child: CircularProgressIndicator());
+                              return const Center(
+                                child: CircularProgressIndicator(
+                                  color: _WalletColors.primary,
+                                ),
+                              );
                             }
 
                             final selectedWallet =
@@ -569,6 +630,9 @@ class _WalletScreenState extends State<WalletScreen> {
                               return Center(
                                 child: Text(
                                   languagesController.tr("NO_WALLET_SELECTED"),
+                                  style: const TextStyle(
+                                    color: _WalletColors.mutedText,
+                                  ),
                                 ),
                               );
                             }
@@ -583,6 +647,7 @@ class _WalletScreenState extends State<WalletScreen> {
                                   languagesController.tr("BALANCE"),
                                   selectedWallet.balance ?? "0",
                                   symbol,
+                                  amountColor: _WalletColors.primary,
                                 ),
                                 dividerLine(screenWidth),
 
@@ -591,6 +656,7 @@ class _WalletScreenState extends State<WalletScreen> {
                                   languagesController.tr("PAYMENT"),
                                   selectedWallet.payment ?? "0",
                                   symbol,
+                                  amountColor: _WalletColors.green,
                                 ),
                                 dividerLine(screenWidth),
 
@@ -599,6 +665,7 @@ class _WalletScreenState extends State<WalletScreen> {
                                   languagesController.tr("AVAILABLE_BALANCE"),
                                   selectedWallet.availableBalance ?? "0",
                                   symbol,
+                                  amountColor: _WalletColors.primary,
                                 ),
                                 dividerLine(screenWidth),
 
@@ -607,6 +674,7 @@ class _WalletScreenState extends State<WalletScreen> {
                                   languagesController.tr("LOAN_BALANCE"),
                                   selectedWallet.loanBalance ?? "0",
                                   symbol,
+                                  amountColor: _WalletColors.red,
                                 ),
                                 dividerLine(screenWidth),
 
@@ -615,6 +683,7 @@ class _WalletScreenState extends State<WalletScreen> {
                                   languagesController.tr("TOTAL_AVAILABLE"),
                                   selectedWallet.totalAvailable ?? "0",
                                   symbol,
+                                  amountColor: _WalletColors.primary,
                                 ),
                                 dividerLine(screenWidth),
 
@@ -623,6 +692,7 @@ class _WalletScreenState extends State<WalletScreen> {
                                   languagesController.tr("TOTAL_EARNING"),
                                   selectedWallet.totalEarnings ?? "0",
                                   symbol,
+                                  amountColor: _WalletColors.green,
                                 ),
                                 dividerLine(screenWidth),
 
@@ -631,6 +701,7 @@ class _WalletScreenState extends State<WalletScreen> {
                                   languagesController.tr("TOTAL_HAWALA_SENT"),
                                   selectedWallet.totalHawalaSent ?? "0",
                                   symbol,
+                                  amountColor: _WalletColors.orange,
                                 ),
                                 dividerLine(screenWidth),
 
@@ -641,6 +712,7 @@ class _WalletScreenState extends State<WalletScreen> {
                                   ),
                                   selectedWallet.totalHawalaReceived ?? "0",
                                   symbol,
+                                  amountColor: _WalletColors.green,
                                 ),
                               ],
                             );
@@ -662,8 +734,9 @@ class _WalletScreenState extends State<WalletScreen> {
     String imagelink,
     String name,
     String balance,
-    String symbol,
-  ) {
+    String symbol, {
+    Color amountColor = _WalletColors.heading,
+  }) {
     final amount = double.tryParse(balance.replaceAll(",", "")) ?? 0.0;
 
     return Row(
@@ -671,27 +744,25 @@ class _WalletScreenState extends State<WalletScreen> {
         Image.asset(imagelink, height: 20, width: 20),
         SizedBox(width: 6),
         Expanded(
-          child: KText(
+          child: NText(
             text: name,
-            color: Colors.black,
+            color: _WalletColors.bodyText,
             fontWeight: FontWeight.w500,
             fontSize: 16,
           ),
         ),
-        Text(
-          NumberFormat.currency(
+        NText(
+          text: NumberFormat.currency(
             locale: 'en_US',
             symbol: '',
             decimalDigits: 2,
           ).format(amount),
-          style: TextStyle(
-            color: Colors.black,
-            fontWeight: FontWeight.w500,
-            fontSize: 16,
-          ),
+          color: amountColor,
+          fontWeight: FontWeight.w600,
+          fontSize: 16,
         ),
         SizedBox(width: 4),
-        KText(text: symbol, fontSize: 12, color: Colors.black),
+        NText(text: symbol, fontSize: 12, color: amountColor),
       ],
     );
   }
@@ -701,31 +772,29 @@ class _WalletScreenState extends State<WalletScreen> {
       children: [
         Image.asset(imagelink.toString(), height: 20, width: 20),
         SizedBox(width: 6),
-        KText(
+        NText(
           text: name.toString(),
-          color: Colors.black,
+          color: _WalletColors.bodyText,
           fontWeight: FontWeight.w500,
           fontSize: 16,
         ),
         Spacer(),
-        Text(
-          NumberFormat.currency(
+        NText(
+          text: NumberFormat.currency(
             locale: 'en_US',
             symbol: '',
             decimalDigits: 2,
           ).format(double.parse(balance.toString())),
 
-          style: TextStyle(
-            color: Colors.black,
-            fontWeight: FontWeight.w500,
-            fontSize: 16,
-          ),
+          color: _WalletColors.heading,
+          fontWeight: FontWeight.w500,
+          fontSize: 16,
         ),
         SizedBox(width: 4),
-        KText(
+        NText(
           text: box.read("currencyName"),
           fontSize: 10,
-          color: Colors.black,
+          color: _WalletColors.heading,
         ),
       ],
     );
@@ -758,7 +827,7 @@ Widget _walletActionCard({
       decoration: BoxDecoration(
         color: const Color(0xffF8FAFC),
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: const Color(0xffE5E7EB), width: 1),
+        border: Border.all(color: _WalletColors.border, width: 1),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withOpacity(0.035),
@@ -786,8 +855,8 @@ Widget _walletActionCard({
             overflow: TextOverflow.ellipsis,
             style: const TextStyle(
               fontSize: 11,
-              fontWeight: FontWeight.w900,
-              color: Color(0xff101828),
+              fontWeight: FontWeight.w700,
+              color: _WalletColors.primary,
             ),
           ),
         ],
@@ -823,17 +892,15 @@ Widget _walletOptionMenuItem({
               style: const TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w800,
-                color: Color(0xff101828),
+                color: _WalletColors.heading,
               ),
             ),
             const SizedBox(height: 2),
-            Text(
-              subtitle,
-              style: const TextStyle(
-                fontSize: 10,
-                fontWeight: FontWeight.w600,
-                color: Color(0xff667085),
-              ),
+            NText(
+              text: subtitle,
+              fontSize: 10,
+              fontWeight: FontWeight.w600,
+              color: _WalletColors.mutedText,
             ),
           ],
         ),

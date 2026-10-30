@@ -380,7 +380,7 @@ class _ViewOfficeScreenState extends State<ViewOfficeScreen> {
           _appBarButton(icon: Icons.arrow_back_rounded, onTap: Get.back),
           const SizedBox(width: 10),
           Expanded(
-            child: KText(
+            child: NText(
               text: widget.officeName?.trim().isNotEmpty == true
                   ? widget.officeName!
                   : languagesController.tr('OFFICE_DETAILS'),
@@ -483,7 +483,7 @@ class _ViewOfficeScreenState extends State<ViewOfficeScreen> {
               ),
               const SizedBox(height: 9),
               Center(
-                child: KText(
+                child: NText(
                   text: languagesController.tr('NO_BALANCE_SUMMARY_FOUND'),
                   color: Colors.white.withOpacity(0.55),
                   fontSize: 9,
@@ -640,7 +640,7 @@ class _ViewOfficeScreenState extends State<ViewOfficeScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              KText(
+              NText(
                 text: relationText,
                 color: Colors.white.withOpacity(0.70),
                 fontSize: 9.5,
@@ -649,7 +649,7 @@ class _ViewOfficeScreenState extends State<ViewOfficeScreen> {
                 overflow: TextOverflow.ellipsis,
               ),
               const SizedBox(height: 2),
-              KText(
+              NText(
                 text: amountText,
                 color: Colors.white,
                 fontSize: 19,
@@ -727,7 +727,7 @@ class _ViewOfficeScreenState extends State<ViewOfficeScreen> {
         color: Colors.white.withOpacity(0.10),
         borderRadius: BorderRadius.circular(8),
       ),
-      child: KText(
+      child: NText(
         text: text,
         color: Colors.white.withOpacity(0.75),
         fontSize: 8.5,
@@ -766,7 +766,7 @@ class _ViewOfficeScreenState extends State<ViewOfficeScreen> {
               mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                KText(
+                NText(
                   text: label,
                   color: AppColors.fontColor,
                   fontSize: 8,
@@ -775,7 +775,7 @@ class _ViewOfficeScreenState extends State<ViewOfficeScreen> {
                   overflow: TextOverflow.ellipsis,
                 ),
                 const SizedBox(height: 3),
-                KText(
+                NText(
                   text: amount,
                   color: AppColors.primaryColor,
                   fontSize: 11.5,
@@ -826,7 +826,7 @@ class _ViewOfficeScreenState extends State<ViewOfficeScreen> {
                       : Colors.white.withOpacity(0.08),
                 ),
               ),
-              child: KText(
+              child: NText(
                 text: _text(balance.currencyCode, fallback: '--'),
                 color: Colors.white,
                 fontSize: 9,
@@ -861,7 +861,7 @@ class _ViewOfficeScreenState extends State<ViewOfficeScreen> {
         ),
         tabs: [
           Tab(
-            child: KText(
+            child: NText(
               text: languagesController.tr('ACCOUNTS'),
               color: AppColors.primaryColor,
               fontSize: 10.5,
@@ -869,7 +869,7 @@ class _ViewOfficeScreenState extends State<ViewOfficeScreen> {
             ),
           ),
           Tab(
-            child: KText(
+            child: NText(
               text: languagesController.tr('TRANSACTIONS'),
               color: AppColors.primaryColor,
               fontSize: 10.5,
@@ -995,7 +995,7 @@ class _ViewOfficeScreenState extends State<ViewOfficeScreen> {
                       ),
                       borderRadius: BorderRadius.circular(13),
                     ),
-                    child: KText(
+                    child: NText(
                       text: currencyCode,
                       color: Colors.white,
                       fontSize: 9.5,
@@ -1010,7 +1010,7 @@ class _ViewOfficeScreenState extends State<ViewOfficeScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        KText(
+                        NText(
                           text: accountName,
                           color: AppColors.primaryColor,
                           fontSize: 12.5,
@@ -1022,7 +1022,7 @@ class _ViewOfficeScreenState extends State<ViewOfficeScreen> {
                         Row(
                           children: [
                             Flexible(
-                              child: KText(
+                              child: NText(
                                 text: counterpartyName,
                                 color: AppColors.fontColor,
                                 fontSize: 8.5,
@@ -1041,7 +1041,7 @@ class _ViewOfficeScreenState extends State<ViewOfficeScreen> {
                                 color: AppColors.afraPayBackground,
                                 borderRadius: BorderRadius.circular(7),
                               ),
-                              child: KText(
+                              child: NText(
                                 text: accountType,
                                 color: AppColors.fontColor,
                                 fontSize: 7.5,
@@ -1064,7 +1064,7 @@ class _ViewOfficeScreenState extends State<ViewOfficeScreen> {
                       children: [
                         SizedBox(
                           width: double.infinity,
-                          child: KText(
+                          child: NText(
                             text: _money(account.currentBalance, currencyCode),
                             color: balanceColor,
                             fontSize: 12.5,
@@ -1089,7 +1089,7 @@ class _ViewOfficeScreenState extends State<ViewOfficeScreen> {
                             ),
                             const SizedBox(width: 4),
                             Flexible(
-                              child: KText(
+                              child: NText(
                                 text: _balanceText(account.currentBalance),
                                 color: balanceColor,
                                 fontSize: 9,
@@ -1205,7 +1205,7 @@ class _ViewOfficeScreenState extends State<ViewOfficeScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    KText(
+                    NText(
                       text: _transactionTitle(transaction.transactionType),
                       color: AppColors.primaryColor,
                       fontSize: 12.5,
@@ -1214,7 +1214,7 @@ class _ViewOfficeScreenState extends State<ViewOfficeScreen> {
                       overflow: TextOverflow.ellipsis,
                     ),
                     const SizedBox(height: 5),
-                    KText(
+                    NText(
                       text: _text(
                         transaction.counterparty?.name,
                         fallback: 'Unknown Counterparty',
@@ -1226,7 +1226,7 @@ class _ViewOfficeScreenState extends State<ViewOfficeScreen> {
                       overflow: TextOverflow.ellipsis,
                     ),
                     const SizedBox(height: 3),
-                    KText(
+                    NText(
                       text: _formatDate(transaction.transactionDate),
                       color: AppColors.fontColor,
                       fontSize: 8,
@@ -1242,7 +1242,7 @@ class _ViewOfficeScreenState extends State<ViewOfficeScreen> {
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
-                  KText(
+                  NText(
                     text: _money(transaction.amount, currencyCode),
                     color: transactionColor,
                     fontSize: 12.5,
@@ -1263,7 +1263,7 @@ class _ViewOfficeScreenState extends State<ViewOfficeScreen> {
                           : orangeColor.withOpacity(0.09),
                       borderRadius: BorderRadius.circular(8),
                     ),
-                    child: KText(
+                    child: NText(
                       text: status.toUpperCase(),
                       color: isPosted
                           ? AppColors.afraPayTurquoise
@@ -1303,7 +1303,7 @@ class _ViewOfficeScreenState extends State<ViewOfficeScreen> {
             child: Icon(icon, size: 28, color: AppColors.afraPayTurquoise),
           ),
           const SizedBox(height: 12),
-          KText(
+          NText(
             text: text,
             color: AppColors.fontColor,
             fontSize: 11.5,
@@ -1352,7 +1352,7 @@ class _ViewOfficeScreenState extends State<ViewOfficeScreen> {
               children: [
                 const Icon(Icons.add_rounded, color: Colors.white, size: 19),
                 const SizedBox(width: 6),
-                KText(
+                NText(
                   text: languagesController.tr('ADD_NEW_ACCOUNT'),
                   color: Colors.white,
                   fontSize: 13,
@@ -1440,7 +1440,7 @@ class _ViewOfficeScreenState extends State<ViewOfficeScreen> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          KText(
+                          NText(
                             text: officeName,
                             color: AppColors.primaryColor,
                             fontSize: 13.5,
@@ -1449,7 +1449,7 @@ class _ViewOfficeScreenState extends State<ViewOfficeScreen> {
                             overflow: TextOverflow.ellipsis,
                           ),
                           const SizedBox(height: 3),
-                          KText(
+                          NText(
                             text: officeCode,
                             color: AppColors.fontColor,
                             fontSize: 9,
@@ -1527,14 +1527,14 @@ class _ViewOfficeScreenState extends State<ViewOfficeScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        KText(
+                        NText(
                           text: languagesController.tr('NOTES'),
                           color: AppColors.fontColor,
                           fontSize: 8.5,
                           fontWeight: FontWeight.w600,
                         ),
                         const SizedBox(height: 4),
-                        KText(
+                        NText(
                           text: notes,
                           color: AppColors.primaryColor,
                           fontSize: 10,
@@ -1582,7 +1582,7 @@ class _ViewOfficeScreenState extends State<ViewOfficeScreen> {
           ),
           const SizedBox(width: 8),
           Expanded(
-            child: KText(
+            child: NText(
               text: label,
               color: AppColors.fontColor,
               fontSize: 9,
@@ -1593,7 +1593,7 @@ class _ViewOfficeScreenState extends State<ViewOfficeScreen> {
           ),
           const SizedBox(width: 8),
           Flexible(
-            child: KText(
+            child: NText(
               text: value,
               color: valueColor ?? AppColors.primaryColor,
               fontSize: 10,
@@ -1636,7 +1636,7 @@ class _ViewOfficeScreenState extends State<ViewOfficeScreen> {
                   ),
                 ),
                 const SizedBox(height: 14),
-                KText(
+                NText(
                   text: languagesController.tr('NO_OFFICE_DETAILS_FOUND'),
                   color: AppColors.primaryColor,
                   fontSize: 13,
@@ -1667,7 +1667,7 @@ class _ViewOfficeScreenState extends State<ViewOfficeScreen> {
                           size: 17,
                         ),
                         const SizedBox(width: 6),
-                        KText(
+                        NText(
                           text: languagesController.tr('TRY_AGAIN'),
                           color: Colors.white,
                           fontSize: 11,

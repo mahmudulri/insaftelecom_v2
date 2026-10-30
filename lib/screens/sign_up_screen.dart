@@ -364,7 +364,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                       backgroundColor: AppColors.primaryColor
                                           .withOpacity(0.7),
                                       radius: 18,
-                                      child: const Icon(
+                                      child: const FaIcon(
                                         FontAwesomeIcons.chevronDown,
                                         color: Colors.white,
                                         size: 17,
@@ -536,7 +536,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                       backgroundColor: AppColors.primaryColor
                                           .withOpacity(0.7),
                                       radius: 18,
-                                      child: const Icon(
+                                      child: const FaIcon(
                                         FontAwesomeIcons.chevronDown,
                                         color: Colors.white,
                                         size: 17,
@@ -684,7 +684,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                       backgroundColor: AppColors.primaryColor
                                           .withOpacity(0.7),
                                       radius: 18,
-                                      child: const Icon(
+                                      child: const FaIcon(
                                         FontAwesomeIcons.chevronDown,
                                         color: Colors.white,
                                         size: 17,
@@ -831,7 +831,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                       backgroundColor: AppColors.primaryColor
                                           .withOpacity(0.7),
                                       radius: 18,
-                                      child: const Icon(
+                                      child: const FaIcon(
                                         FontAwesomeIcons.chevronDown,
                                         color: Colors.white,
                                         size: 17,
@@ -907,7 +907,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                             SizedBox(height: 20),
                             Row(
                               children: [
-                                KText(
+                                NText(
                                   text: languagesController.tr(
                                     "IDENTITY_ATTACHMENT",
                                   ),
@@ -1000,7 +1000,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                                   height: 28,
                                                 ),
                                                 const SizedBox(height: 6),
-                                                KText(
+                                                NText(
                                                   text: languagesController.tr(
                                                     "TAP_TO_UPLOAD_IDENTITY_IMAGE",
                                                   ),
@@ -1020,7 +1020,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                             // -------------------- Extra Optional Proof (Optional) --------------------
                             Row(
                               children: [
-                                KText(
+                                NText(
                                   text: languagesController.tr("EXTRA_PROOF"),
                                   color: Colors.grey.shade600,
                                   fontSize: screenHeight * 0.020,
@@ -1111,7 +1111,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                                   height: 28,
                                                 ),
                                                 const SizedBox(height: 6),
-                                                KText(
+                                                NText(
                                                   text: languagesController.tr(
                                                     "TAP_TO_UPLOAD_EXTRA_PROOF",
                                                   ),

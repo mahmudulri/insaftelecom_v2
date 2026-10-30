@@ -372,7 +372,7 @@ class _SocialBundlesState extends State<SocialBundles> {
                           borderRadius: BorderRadius.circular(8),
                         ),
                         child: const Center(
-                          child: Icon(FontAwesomeIcons.chevronLeft),
+                          child: FaIcon(FontAwesomeIcons.chevronLeft),
                         ),
                       ),
                     ),

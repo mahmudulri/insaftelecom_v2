@@ -260,7 +260,7 @@ class TransactionDetailsScreen extends StatelessWidget {
           _appBarButton(icon: Icons.arrow_back_rounded, onTap: Get.back),
           const SizedBox(width: 10),
           Expanded(
-            child: KText(
+            child: NText(
               text: languageController.tr('TRANSACTION_DETAILS'),
               color: AppColors.primaryColor,
               fontSize: 15,
@@ -336,7 +336,7 @@ class TransactionDetailsScreen extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    KText(
+                    NText(
                       text: _transactionTitle(),
                       color: Colors.white,
                       fontSize: 13.5,
@@ -345,7 +345,7 @@ class TransactionDetailsScreen extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                     ),
                     const SizedBox(height: 3),
-                    KText(
+                    NText(
                       text: _text(
                         transaction?.counterparty?.name,
                         fallback: _language(
@@ -369,7 +369,7 @@ class TransactionDetailsScreen extends StatelessWidget {
                   borderRadius: BorderRadius.circular(9),
                   border: Border.all(color: Colors.white.withOpacity(0.08)),
                 ),
-                child: KText(
+                child: NText(
                   text: _translateEnum(status),
                   color: Colors.white,
                   fontSize: 8,
@@ -390,7 +390,7 @@ class TransactionDetailsScreen extends StatelessWidget {
             ),
             child: Column(
               children: [
-                KText(
+                NText(
                   text: languageController.tr('TRANSACTION_AMOUNT'),
                   color: AppColors.fontColor,
                   fontSize: 8.5,
@@ -398,7 +398,7 @@ class TransactionDetailsScreen extends StatelessWidget {
                   textAlign: TextAlign.center,
                 ),
                 const SizedBox(height: 4),
-                KText(
+                NText(
                   text: _money(transaction?.amount, currencyCode),
                   color: amountColor,
                   fontSize: 21,
@@ -452,7 +452,7 @@ class TransactionDetailsScreen extends StatelessWidget {
               ),
               const SizedBox(width: 8),
               Expanded(
-                child: KText(
+                child: NText(
                   text: title,
                   color: AppColors.primaryColor,
                   fontSize: 11.5,
@@ -495,7 +495,7 @@ class TransactionDetailsScreen extends StatelessWidget {
               ),
               const SizedBox(width: 9),
               Expanded(
-                child: KText(
+                child: NText(
                   text: title,
                   color: AppColors.fontColor,
                   fontSize: 9,
@@ -506,7 +506,7 @@ class TransactionDetailsScreen extends StatelessWidget {
               ),
               const SizedBox(width: 10),
               Flexible(
-                child: KText(
+                child: NText(
                   text: value,
                   color: valueColor ?? AppColors.primaryColor,
                   fontSize: 10,
@@ -639,7 +639,7 @@ class TransactionDetailsScreen extends StatelessWidget {
           borderRadius: BorderRadius.circular(12),
           border: Border.all(color: AppColors.primaryColor.withOpacity(0.05)),
         ),
-        child: KText(
+        child: NText(
           text: value,
           color: AppColors.primaryColor,
           fontSize: 10.5,

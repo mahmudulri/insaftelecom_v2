@@ -37,6 +37,7 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await EasyLocalization.ensureInitialized();
   await Firebase.initializeApp();
+  await GetStorage.init();
 
   FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
 
@@ -44,7 +45,7 @@ void main() async {
   Get.put(RechargeConfigController(), permanent: true);
   Get.put(AfghanRechargeController(), permanent: true);
   Get.put(LanguagesController(), permanent: true);
-  await GetStorage.init();
+
   DependencyInjection.init();
 
   FirebaseNotificationService.instance.configure(

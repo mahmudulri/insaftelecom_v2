@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 
 import '../controllers/wallet_summary_controller.dart';
 import '../global_controller/languages_controller.dart';
+import 'custom_text.dart';
 
 class WalletSummaryDialog extends StatelessWidget {
   WalletSummaryDialog({super.key});
@@ -160,13 +161,11 @@ class WalletSummaryDialog extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(height: 6),
-                      Text(
-                        "${summary.netWorth ?? "0.00"} $symbol",
-                        style: const TextStyle(
-                          fontSize: 26,
-                          fontWeight: FontWeight.w900,
-                          color: Colors.white,
-                        ),
+                      NText(
+                        text: "${summary.netWorth ?? "0.00"} $symbol",
+                        fontSize: 26,
+                        fontWeight: FontWeight.w900,
+                        color: Colors.white,
                       ),
                       const SizedBox(height: 12),
                       Container(
@@ -178,13 +177,12 @@ class WalletSummaryDialog extends StatelessWidget {
                           color: Colors.white.withOpacity(0.14),
                           borderRadius: BorderRadius.circular(20),
                         ),
-                        child: Text(
-                          "${languagesController.tr("AVAILABLE")}: ${summary.availableBalance ?? "0.00"} $symbol",
-                          style: const TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w700,
-                            color: Colors.white,
-                          ),
+                        child: NText(
+                          text:
+                              "${languagesController.tr("AVAILABLE")}: ${summary.availableBalance ?? "0.00"} $symbol",
+                          fontSize: 12,
+                          fontWeight: FontWeight.w700,
+                          color: Colors.white,
                         ),
                       ),
                     ],
@@ -299,15 +297,13 @@ class WalletSummaryDialog extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 4),
-          Text(
-            value,
+          NText(
+            text: value,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: const TextStyle(
-              fontSize: 13,
-              fontWeight: FontWeight.w800,
-              color: Color(0xff101828),
-            ),
+            fontSize: 13,
+            fontWeight: FontWeight.w800,
+            color: Color(0xff101828),
           ),
         ],
       ),

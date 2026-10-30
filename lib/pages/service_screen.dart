@@ -229,7 +229,7 @@ class _ServiceScreenState extends State<ServiceScreen> {
                       }),
                       Spacer(),
                       Obx(
-                        () => KText(
+                        () => NText(
                           text: languagesController.tr("PRODUCTS"),
                           fontWeight: FontWeight.bold,
                           fontSize: screenWidth * 0.045,
@@ -447,7 +447,7 @@ class _ServiceScreenState extends State<ServiceScreen> {
 
                                 // Title
                                 Flexible(
-                                  child: KText(
+                                  child: NText(
                                     text: data.categoryName.toString(),
                                     color: Colors.grey.shade800,
                                     fontWeight: FontWeight.bold,

@@ -112,7 +112,7 @@ class _UpdateOfficeScreenState extends State<UpdateOfficeScreen> {
           _appBarButton(icon: Icons.arrow_back_rounded, onTap: Get.back),
           const SizedBox(width: 10),
           Expanded(
-            child: KText(
+            child: NText(
               text: languagesController.tr('UPDATE_OFFICE'),
               color: AppColors.primaryColor,
               fontSize: 15,
@@ -205,7 +205,7 @@ class _UpdateOfficeScreenState extends State<UpdateOfficeScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                KText(
+                NText(
                   text: officeName.isNotEmpty
                       ? officeName
                       : languagesController.tr('OFFICE'),
@@ -217,7 +217,7 @@ class _UpdateOfficeScreenState extends State<UpdateOfficeScreen> {
                 ),
                 if (officeCode.isNotEmpty) ...[
                   const SizedBox(height: 3),
-                  KText(
+                  NText(
                     text: officeCode,
                     color: Colors.white.withOpacity(0.66),
                     fontSize: 9,
@@ -239,7 +239,7 @@ class _UpdateOfficeScreenState extends State<UpdateOfficeScreen> {
                 borderRadius: BorderRadius.circular(9),
                 border: Border.all(color: Colors.white.withOpacity(0.08)),
               ),
-              child: KText(
+              child: NText(
                 text: isActive
                     ? languagesController.tr('ACTIVE')
                     : languagesController.tr('IN_ACTIVE'),
@@ -345,7 +345,7 @@ class _UpdateOfficeScreenState extends State<UpdateOfficeScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    KText(
+                    NText(
                       text: isActive
                           ? languagesController.tr('ACTIVE')
                           : languagesController.tr('IN_ACTIVE'),
@@ -354,7 +354,7 @@ class _UpdateOfficeScreenState extends State<UpdateOfficeScreen> {
                       fontWeight: FontWeight.w700,
                     ),
                     const SizedBox(height: 2),
-                    KText(
+                    NText(
                       text: isActive
                           ? languagesController.tr('ACTIVE')
                           : languagesController.tr('IN_ACTIVE'),
@@ -418,7 +418,7 @@ class _UpdateOfficeScreenState extends State<UpdateOfficeScreen> {
               color: AppColors.afraPayBackground,
               borderRadius: BorderRadius.circular(13),
             ),
-            child: KText(
+            child: NText(
               text: languagesController.tr('NO_DATA_FOUND'),
               color: AppColors.fontColor,
               fontSize: 10,
@@ -465,7 +465,7 @@ class _UpdateOfficeScreenState extends State<UpdateOfficeScreen> {
                           : AppColors.primaryColor.withOpacity(0.07),
                     ),
                   ),
-                  child: KText(
+                  child: NText(
                     text: data.code?.toString() ?? '--',
                     color: isSelected ? Colors.white : AppColors.primaryColor,
                     fontSize: 10,
@@ -531,7 +531,7 @@ class _UpdateOfficeScreenState extends State<UpdateOfficeScreen> {
               ),
               const SizedBox(width: 8),
               Expanded(
-                child: KText(
+                child: NText(
                   text: title,
                   color: AppColors.primaryColor,
                   fontSize: 11.5,
@@ -608,7 +608,7 @@ class _UpdateOfficeScreenState extends State<UpdateOfficeScreen> {
                           size: 18,
                         ),
                         const SizedBox(width: 6),
-                        KText(
+                        NText(
                           text: languagesController.tr('UPDATE_OFFICE_NOW'),
                           color: Colors.white,
                           fontSize: 12.5,

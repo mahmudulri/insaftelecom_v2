@@ -120,7 +120,7 @@ class _ResultScreenState extends State<ResultScreen> {
                                         ),
                                       ],
                                     ),
-                                    KText(
+                                    NText(
                                       text: languagesController.tr(
                                         "ORDER_CREATED_SUSSESSFULLY",
                                       ),
@@ -173,7 +173,7 @@ class _ResultScreenState extends State<ResultScreen> {
                                             ),
                                           ),
                                           Spacer(),
-                                          KText(
+                                          NText(
                                             text:
                                                 order.bundle!.validityType
                                                         .toString() ==
@@ -229,7 +229,7 @@ class _ResultScreenState extends State<ResultScreen> {
                                         mainAxisAlignment:
                                             MainAxisAlignment.spaceBetween,
                                         children: [
-                                          KText(
+                                          NText(
                                             text: languagesController.tr(
                                               "ORDER_ID",
                                             ),
@@ -237,7 +237,7 @@ class _ResultScreenState extends State<ResultScreen> {
                                             color: Color(0xff637381),
                                             fontWeight: FontWeight.w400,
                                           ),
-                                          KText(
+                                          NText(
                                             text: "WT#- " + order.id.toString(),
                                             fontSize: 14,
                                             color: Color(0xff212B36),
@@ -248,7 +248,7 @@ class _ResultScreenState extends State<ResultScreen> {
                                         mainAxisAlignment:
                                             MainAxisAlignment.spaceBetween,
                                         children: [
-                                          KText(
+                                          NText(
                                             text: languagesController.tr(
                                               "DATE",
                                             ),
@@ -268,7 +268,7 @@ class _ResultScreenState extends State<ResultScreen> {
                                         mainAxisAlignment:
                                             MainAxisAlignment.spaceBetween,
                                         children: [
-                                          KText(
+                                          NText(
                                             text: languagesController.tr(
                                               "TIME",
                                             ),
@@ -312,7 +312,7 @@ class _ResultScreenState extends State<ResultScreen> {
                                         mainAxisAlignment:
                                             MainAxisAlignment.spaceBetween,
                                         children: [
-                                          KText(
+                                          NText(
                                             text: languagesController.tr(
                                               "PHONE_NUMBER",
                                             ),
@@ -322,7 +322,7 @@ class _ResultScreenState extends State<ResultScreen> {
                                           ),
                                           SizedBox(width: 10),
                                           Flexible(
-                                            child: KText(
+                                            child: NText(
                                               text: order.rechargebleAccount
                                                   .toString(),
                                               fontSize: 14,
@@ -335,7 +335,7 @@ class _ResultScreenState extends State<ResultScreen> {
                                         mainAxisAlignment:
                                             MainAxisAlignment.spaceBetween,
                                         children: [
-                                          KText(
+                                          NText(
                                             text: languagesController.tr(
                                               "SENDER",
                                             ),
@@ -345,7 +345,7 @@ class _ResultScreenState extends State<ResultScreen> {
                                           ),
                                           SizedBox(width: 10),
                                           Flexible(
-                                            child: KText(
+                                            child: NText(
                                               text: order.reseller!.resellerName
                                                   .toString(),
                                               fontSize: 14,
@@ -358,7 +358,7 @@ class _ResultScreenState extends State<ResultScreen> {
                                         mainAxisAlignment:
                                             MainAxisAlignment.spaceBetween,
                                         children: [
-                                          KText(
+                                          NText(
                                             text: languagesController.tr(
                                               "PRICE",
                                             ),
@@ -368,14 +368,14 @@ class _ResultScreenState extends State<ResultScreen> {
                                           ),
                                           Row(
                                             children: [
-                                              KText(
+                                              NText(
                                                 text: box.read("currency_code"),
                                                 fontSize: 14,
                                                 color: Colors.grey,
                                                 fontWeight: FontWeight.w600,
                                               ),
                                               SizedBox(width: 8),
-                                              KText(
+                                              NText(
                                                 text:
                                                     NumberFormat.currency(
                                                       locale: 'en_US',
@@ -445,7 +445,7 @@ class _ResultScreenState extends State<ResultScreen> {
                                         borderRadius: BorderRadius.circular(10),
                                       ),
                                       child: Center(
-                                        child: KText(
+                                        child: NText(
                                           text: languagesController.tr(
                                             "SAVE_TO_GALLERY",
                                           ),
@@ -470,7 +470,7 @@ class _ResultScreenState extends State<ResultScreen> {
                                         borderRadius: BorderRadius.circular(10),
                                       ),
                                       child: Center(
-                                        child: KText(
+                                        child: NText(
                                           text: languagesController.tr("SHARE"),
                                           fontSize: 12,
                                           color: Colors.white,
@@ -502,7 +502,7 @@ class _ResultScreenState extends State<ResultScreen> {
                                 borderRadius: BorderRadius.circular(10),
                               ),
                               child: Center(
-                                child: KText(
+                                child: NText(
                                   text: languagesController.tr("CLOSE"),
                                   fontSize: 14,
                                   color: Colors.black,

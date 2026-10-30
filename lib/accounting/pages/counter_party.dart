@@ -297,7 +297,7 @@ class _CounterPartyState extends State<CounterParty> {
           // _appBarButton(icon: Icons.arrow_back_rounded, onTap: Get.back),
           // const SizedBox(width: 10),
           Expanded(
-            child: KText(
+            child: NText(
               text: languagesController.tr("COUNTER_PARTY"),
               color: AppColors.primaryColor,
               fontSize: 15,
@@ -519,7 +519,7 @@ class _CounterPartyState extends State<CounterParty> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    KText(
+                    NText(
                       text: name,
                       color: AppColors.primaryColor,
                       fontSize: 13.5,
@@ -531,7 +531,7 @@ class _CounterPartyState extends State<CounterParty> {
                     Row(
                       children: [
                         Flexible(
-                          child: KText(
+                          child: NText(
                             text: phone,
                             color: AppColors.fontColor,
                             fontSize: 9.5,
@@ -550,7 +550,7 @@ class _CounterPartyState extends State<CounterParty> {
                             color: typeColor.withOpacity(0.08),
                             borderRadius: BorderRadius.circular(7),
                           ),
-                          child: KText(
+                          child: NText(
                             text: _translateApiValue(type, fallback: type),
                             color: typeColor,
                             fontSize: 8,
@@ -579,7 +579,7 @@ class _CounterPartyState extends State<CounterParty> {
                       color: AppColors.afraPayBackground,
                       borderRadius: BorderRadius.circular(9),
                     ),
-                    child: KText(
+                    child: NText(
                       text: totalAccounts,
                       color: AppColors.primaryColor,
                       fontSize: 10,
@@ -689,7 +689,7 @@ class _CounterPartyState extends State<CounterParty> {
               ),
             ),
             const SizedBox(height: 14),
-            KText(
+            NText(
               text: languagesController.tr("NO_DATA_FOUND"),
               color: AppColors.fontColor,
               fontSize: 13,
@@ -737,7 +737,7 @@ class _CounterPartyState extends State<CounterParty> {
                   size: 18,
                 ),
                 const SizedBox(width: 7),
-                KText(
+                NText(
                   text: languagesController.tr("ADD_COUNTER_PARTY"),
                   color: Colors.white,
                   fontSize: 13,
@@ -799,7 +799,7 @@ class _CounterPartyState extends State<CounterParty> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          KText(
+                          NText(
                             text: getDisplayValue(data.name),
                             color: AppColors.primaryColor,
                             fontSize: 13.5,
@@ -808,7 +808,7 @@ class _CounterPartyState extends State<CounterParty> {
                             overflow: TextOverflow.ellipsis,
                           ),
                           const SizedBox(height: 3),
-                          KText(
+                          NText(
                             text: getDisplayValue(data.phone),
                             color: AppColors.fontColor,
                             fontSize: 9.5,
@@ -892,7 +892,7 @@ class _CounterPartyState extends State<CounterParty> {
               ),
               const SizedBox(width: 10),
               Expanded(
-                child: KText(
+                child: NText(
                   text: title,
                   color: color,
                   fontSize: 12,
@@ -1080,7 +1080,7 @@ class _CounterPartyState extends State<CounterParty> {
                     mainAxisSize: MainAxisSize.min,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      KText(
+                      NText(
                         text: _translatedOrFallback(
                           "CALCULATING",
                           "Calculating...",
@@ -1090,7 +1090,7 @@ class _CounterPartyState extends State<CounterParty> {
                         fontWeight: FontWeight.w800,
                       ),
                       const SizedBox(height: 4),
-                      KText(
+                      NText(
                         text: _translatedOrFallback(
                           "PLEASE_WAIT",
                           "Please wait while we prepare the account summary.",
@@ -1337,7 +1337,7 @@ class _CounterPartyState extends State<CounterParty> {
               ),
               const SizedBox(width: 10),
               Expanded(
-                child: KText(
+                child: NText(
                   text: title,
                   color: AppColors.primaryColor,
                   fontSize: 11.5,

@@ -187,7 +187,7 @@ class _AlltransactionsState extends State<Alltransactions> {
           ),
           const SizedBox(width: 9),
           Expanded(
-            child: KText(
+            child: NText(
               text: languagesController.tr("TRANSACTIONS"),
               color: AppColors.primaryColor,
               fontSize: 15,
@@ -432,14 +432,14 @@ class _AlltransactionsState extends State<Alltransactions> {
                   size: 14,
                 ),
                 const SizedBox(width: 5),
-                KText(
+                NText(
                   text: totalItems,
                   color: AppColors.primaryColor,
                   fontSize: 10.5,
                   fontWeight: FontWeight.w800,
                 ),
                 const SizedBox(width: 4),
-                KText(
+                NText(
                   text: languagesController.tr("TRANSACTIONS"),
                   color: AppColors.fontColor,
                   fontSize: 9.5,
@@ -520,7 +520,7 @@ class _AlltransactionsState extends State<Alltransactions> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                KText(
+                NText(
                   text: accountName,
                   color: AppColors.primaryColor,
                   fontSize: 13,
@@ -540,7 +540,7 @@ class _AlltransactionsState extends State<Alltransactions> {
                         color: transactionColor.withOpacity(0.08),
                         borderRadius: BorderRadius.circular(7),
                       ),
-                      child: KText(
+                      child: NText(
                         text: transactionTitle,
                         color: transactionColor,
                         fontSize: 8.5,
@@ -557,7 +557,7 @@ class _AlltransactionsState extends State<Alltransactions> {
                     ),
                     const SizedBox(width: 4),
                     Expanded(
-                      child: KText(
+                      child: NText(
                         text: convertToDate(data.createdAt.toString()),
                         color: AppColors.fontColor,
                         fontSize: 9,
@@ -576,7 +576,7 @@ class _AlltransactionsState extends State<Alltransactions> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
-              KText(
+              NText(
                 text: formatMoney(data.amount),
                 color: transactionColor,
                 fontSize: 13,
@@ -625,7 +625,7 @@ class _AlltransactionsState extends State<Alltransactions> {
               ),
             ),
             const SizedBox(height: 14),
-            KText(
+            NText(
               text: languagesController.tr("NO_TRANSACTIONS_FOUND"),
               color: AppColors.fontColor,
               fontSize: 13,

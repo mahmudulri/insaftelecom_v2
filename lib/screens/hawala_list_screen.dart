@@ -127,13 +127,13 @@ class _HawalaListScreenState extends State<HawalaListScreen> {
                             borderRadius: BorderRadius.circular(8),
                           ),
                           child: Center(
-                            child: Icon(FontAwesomeIcons.chevronLeft),
+                            child: FaIcon(FontAwesomeIcons.chevronLeft),
                           ),
                         ),
                       ),
                       Spacer(),
                       Obx(
-                        () => KText(
+                        () => NText(
                           text: languagesController.tr("HAWALA_ORDER_LIST"),
                           fontWeight: FontWeight.bold,
                           fontSize: screenWidth * 0.045,
@@ -748,11 +748,11 @@ class HawalaDetailsDialog extends StatelessWidget {
                           Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              KText(
+                              NText(
                                 text: languagesController.tr("HAWALA_NUMBER"),
                                 fontSize: 14,
                               ),
-                              KText(
+                              NText(
                                 text: hawalaCustomNumber == null
                                     ? hawalaNumber.toString()
                                     : hawalaCustomNumber.toString(),

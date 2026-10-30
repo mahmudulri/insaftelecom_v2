@@ -63,13 +63,13 @@ void showSocialPopup(BuildContext context) {
                   ),
 
                   // ✅ WhatsApp button uses custom function
-                  _socialButton(
-                    icon: FontAwesomeIcons.whatsapp,
-                    label: "WhatsApp",
-                    color: Colors.green,
-                    url: "", // not used
-                    isWhatsApp: true,
-                  ),
+                  // _socialButton(
+                  //   icon: FontAwesomeIcons.whatsapp,
+                  //   label: "WhatsApp",
+                  //   color: Colors.green,
+                  //   url: "", // not used
+                  //   isWhatsApp: true,
+                  // ),
                 ],
               ),
 

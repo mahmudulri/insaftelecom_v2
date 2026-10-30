@@ -88,13 +88,13 @@ class _SetPasswordState extends State<SetPassword> {
                             borderRadius: BorderRadius.circular(8),
                           ),
                           child: Center(
-                            child: Icon(FontAwesomeIcons.chevronLeft),
+                            child: FaIcon(FontAwesomeIcons.chevronLeft),
                           ),
                         ),
                       ),
                       Spacer(),
                       Obx(
-                        () => KText(
+                        () => NText(
                           text: languagesController.tr("SET_PASSWORD"),
                           fontWeight: FontWeight.bold,
                           fontSize: screenWidth * 0.045,
@@ -146,7 +146,7 @@ class _SetPasswordState extends State<SetPassword> {
                     children: [
                       Row(
                         children: [
-                          KText(
+                          NText(
                             text: languagesController.tr("NEW_PASSWORD"),
                             color: Colors.grey.shade600,
                             fontSize: screenHeight * 0.022,

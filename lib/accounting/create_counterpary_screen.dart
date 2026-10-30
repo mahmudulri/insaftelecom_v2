@@ -196,7 +196,7 @@ class _CreateCounterparyScreenState extends State<CreateCounterparyScreen> {
           _appBarButton(icon: Icons.arrow_back_rounded, onTap: Get.back),
           const SizedBox(width: 10),
           Expanded(
-            child: KText(
+            child: NText(
               text: languageController.tr('CREATE_COUNTER_PARTY'),
               color: AppColors.primaryColor,
               fontSize: 15,
@@ -293,7 +293,7 @@ class _CreateCounterparyScreenState extends State<CreateCounterparyScreen> {
                 ),
                 const SizedBox(width: 9),
                 Expanded(
-                  child: KText(
+                  child: NText(
                     text: languageController.tr('CREATE_COUNTER_PARTY'),
                     color: AppColors.primaryColor,
                     fontSize: 14,
@@ -403,7 +403,7 @@ class _CreateCounterparyScreenState extends State<CreateCounterparyScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                KText(
+                NText(
                   text: languageController.tr('CREATE_COUNTER_PARTY'),
                   color: Colors.white,
                   fontSize: 13.5,
@@ -412,7 +412,7 @@ class _CreateCounterparyScreenState extends State<CreateCounterparyScreen> {
                   overflow: TextOverflow.ellipsis,
                 ),
                 const SizedBox(height: 3),
-                KText(
+                NText(
                   text: languageController.tr('COUNTER_PARTY'),
                   color: Colors.white.withOpacity(0.68),
                   fontSize: 9.5,
@@ -494,7 +494,7 @@ class _CreateCounterparyScreenState extends State<CreateCounterparyScreen> {
                   .map(
                     (item) => DropdownMenuItem<String>(
                       value: item['value'],
-                      child: KText(
+                      child: NText(
                         text: item['title'] ?? '',
                         color: AppColors.primaryColor,
                         fontSize: 12,
@@ -528,7 +528,7 @@ class _CreateCounterparyScreenState extends State<CreateCounterparyScreen> {
                   .map(
                     (item) => DropdownMenuItem<String>(
                       value: item['value'],
-                      child: KText(
+                      child: NText(
                         text: item['title'] ?? '',
                         color: AppColors.primaryColor,
                         fontSize: 12,
@@ -608,7 +608,7 @@ class _CreateCounterparyScreenState extends State<CreateCounterparyScreen> {
                     ),
                     const SizedBox(width: 10),
                     Expanded(
-                      child: KText(
+                      child: NText(
                         text: languageController.tr('CREATE_DEFAULT_ACCOUNT'),
                         color: enabled
                             ? AppColors.afraPayTurquoise
@@ -703,7 +703,7 @@ class _CreateCounterparyScreenState extends State<CreateCounterparyScreen> {
                 color: AppColors.primaryColor.withOpacity(0.055),
               ),
             ),
-            child: KText(
+            child: NText(
               text: languageController.tr('NO_CURRENCY_FOUND'),
               color: AppColors.fontColor,
               fontSize: 10.5,
@@ -764,7 +764,7 @@ class _CreateCounterparyScreenState extends State<CreateCounterparyScreen> {
                         ),
                         const SizedBox(width: 4),
                       ],
-                      KText(
+                      NText(
                         text: code.isEmpty ? '--' : code,
                         color: isSelected
                             ? Colors.white
@@ -838,7 +838,7 @@ class _CreateCounterparyScreenState extends State<CreateCounterparyScreen> {
               ),
               const SizedBox(width: 8),
               Expanded(
-                child: KText(
+                child: NText(
                   text: title,
                   color: AppColors.primaryColor,
                   fontSize: 11.5,
@@ -900,7 +900,7 @@ class _CreateCounterparyScreenState extends State<CreateCounterparyScreen> {
           child: Row(
             children: [
               Expanded(
-                child: KText(
+                child: NText(
                   text: languageController.tr('NO_OFFICE_FOUND'),
                   color: AppColors.fontColor,
                   fontSize: 10.5,
@@ -947,7 +947,7 @@ class _CreateCounterparyScreenState extends State<CreateCounterparyScreen> {
           color: AppColors.fontColor,
         ),
         decoration: _dropdownDecoration(languageController.tr('SELECT_OFFICE')),
-        hint: KText(
+        hint: NText(
           text: languageController.tr('PLEASE_SELECT_AN_OFFICE'),
           color: AppColors.fontColor,
           fontSize: 11.5,
@@ -964,7 +964,7 @@ class _CreateCounterparyScreenState extends State<CreateCounterparyScreen> {
 
           return DropdownMenuItem<int>(
             value: office.id,
-            child: KText(
+            child: NText(
               text: code.isEmpty ? name : '$name ($code)',
               color: AppColors.primaryColor,
               fontSize: 11.5,
@@ -1065,7 +1065,7 @@ class _CreateCounterparyScreenState extends State<CreateCounterparyScreen> {
                           size: 18,
                         ),
                         const SizedBox(width: 7),
-                        KText(
+                        NText(
                           text: languageController.tr('CREATE_NOW'),
                           color: Colors.white,
                           fontSize: 13,

@@ -170,7 +170,7 @@ class _WalletTransScreenState extends State<WalletTransScreen> {
                           ],
                         ),
                         child: const Center(
-                          child: Icon(FontAwesomeIcons.chevronLeft, size: 18),
+                          child: FaIcon(FontAwesomeIcons.chevronLeft, size: 18),
                         ),
                       ),
                     ),

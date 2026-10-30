@@ -127,7 +127,7 @@ class _HawalaPageState extends State<HawalaPage> {
                       }),
                       Spacer(),
                       Obx(
-                        () => KText(
+                        () => NText(
                           text: languagesController.tr("HAWALA"),
                           fontWeight: FontWeight.bold,
                           fontSize: screenWidth * 0.045,
@@ -181,7 +181,7 @@ class _HawalaPageState extends State<HawalaPage> {
                       Row(
                         children: [
                           Obx(
-                            () => KText(
+                            () => NText(
                               text: languagesController.tr("SELECT"),
                               fontSize: screenWidth * 0.045,
                               fontWeight: FontWeight.w600,

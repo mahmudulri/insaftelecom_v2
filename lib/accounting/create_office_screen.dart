@@ -117,7 +117,7 @@ class _CreateOfficeScreenState extends State<CreateOfficeScreen> {
           _appBarButton(icon: Icons.arrow_back_rounded, onTap: Get.back),
           const SizedBox(width: 10),
           Expanded(
-            child: KText(
+            child: NText(
               text: languagesController.tr("ADD_NEW_OFFICE"),
               color: AppColors.primaryColor,
               fontSize: 15,
@@ -207,7 +207,7 @@ class _CreateOfficeScreenState extends State<CreateOfficeScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                KText(
+                NText(
                   text: languagesController.tr("ADD_NEW_OFFICE"),
                   color: Colors.white,
                   fontSize: 13.5,
@@ -216,7 +216,7 @@ class _CreateOfficeScreenState extends State<CreateOfficeScreen> {
                   overflow: TextOverflow.ellipsis,
                 ),
                 const SizedBox(height: 3),
-                KText(
+                NText(
                   text: languagesController.tr("OFFICE"),
                   color: Colors.white.withOpacity(0.68),
                   fontSize: 9.5,
@@ -349,7 +349,7 @@ class _CreateOfficeScreenState extends State<CreateOfficeScreen> {
                 ),
                 const SizedBox(width: 10),
                 Expanded(
-                  child: KText(
+                  child: NText(
                     text: isActive
                         ? languagesController.tr("ACTIVE")
                         : languagesController.tr("IN_ACTIVE"),
@@ -437,7 +437,7 @@ class _CreateOfficeScreenState extends State<CreateOfficeScreen> {
                 color: AppColors.primaryColor.withOpacity(0.055),
               ),
             ),
-            child: KText(
+            child: NText(
               text: languagesController.tr("NO_CURRENCIES_FOUND"),
               color: AppColors.fontColor,
               fontSize: 10.5,
@@ -500,7 +500,7 @@ class _CreateOfficeScreenState extends State<CreateOfficeScreen> {
                         ),
                         const SizedBox(width: 4),
                       ],
-                      KText(
+                      NText(
                         text: code,
                         color: isSelected
                             ? Colors.white
@@ -588,7 +588,7 @@ class _CreateOfficeScreenState extends State<CreateOfficeScreen> {
               ),
               const SizedBox(width: 8),
               Expanded(
-                child: KText(
+                child: NText(
                   text: title,
                   color: AppColors.primaryColor,
                   fontSize: 11.5,
@@ -666,7 +666,7 @@ class _CreateOfficeScreenState extends State<CreateOfficeScreen> {
                           size: 18,
                         ),
                         const SizedBox(width: 7),
-                        KText(
+                        NText(
                           text: languagesController.tr("CREATE_OFFICE_NOW"),
                           color: Colors.white,
                           fontSize: 13,

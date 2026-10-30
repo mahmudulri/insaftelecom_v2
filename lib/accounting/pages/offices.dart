@@ -175,7 +175,7 @@ class _OfficesState extends State<Offices> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  KText(
+                  NText(
                     text: languagesController.tr("OFFICES"),
                     color: AppColors.primaryColor,
                     fontSize: 15,
@@ -185,7 +185,7 @@ class _OfficesState extends State<Offices> {
                   ),
                   if (resellerName.isNotEmpty) ...[
                     const SizedBox(height: 1),
-                    KText(
+                    NText(
                       text: resellerName,
                       color: AppColors.fontColor,
                       fontSize: 9.5,
@@ -364,7 +364,7 @@ class _OfficesState extends State<Offices> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        KText(
+                        NText(
                           text: relationText,
                           color: Colors.white.withOpacity(0.72),
                           fontSize: 10,
@@ -373,7 +373,7 @@ class _OfficesState extends State<Offices> {
                           overflow: TextOverflow.ellipsis,
                         ),
                         const SizedBox(height: 2),
-                        KText(
+                        NText(
                           text: formattedNetBalance,
                           color: Colors.white,
                           fontSize: 21,
@@ -403,7 +403,7 @@ class _OfficesState extends State<Offices> {
                           size: 14,
                         ),
                         const SizedBox(width: 4),
-                        KText(
+                        NText(
                           text: accountsCount.toString(),
                           color: Colors.white,
                           fontSize: 10.5,
@@ -492,7 +492,7 @@ class _OfficesState extends State<Offices> {
               mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                KText(
+                NText(
                   text: label,
                   color: AppColors.fontColor,
                   fontSize: 8.5,
@@ -501,7 +501,7 @@ class _OfficesState extends State<Offices> {
                   overflow: TextOverflow.ellipsis,
                 ),
                 const SizedBox(height: 3),
-                KText(
+                NText(
                   text: amount,
                   color: accent,
                   fontSize: 11.5,
@@ -534,7 +534,7 @@ class _OfficesState extends State<Offices> {
         children: [
           Icon(icon, size: 14, color: Colors.white),
           const SizedBox(width: 5),
-          KText(
+          NText(
             text: value,
             color: Colors.white,
             fontSize: 10,
@@ -542,7 +542,7 @@ class _OfficesState extends State<Offices> {
           ),
           const SizedBox(width: 4),
           Expanded(
-            child: KText(
+            child: NText(
               text: label,
               color: Colors.white.withOpacity(0.72),
               fontSize: 8.5,
@@ -619,7 +619,7 @@ class _OfficesState extends State<Offices> {
                       : Colors.white.withOpacity(0.10),
                 ),
               ),
-              child: KText(
+              child: NText(
                 text: currency.currencyCode?.toString() ?? "--",
                 color: isSelected ? Colors.white : Colors.white,
                 fontSize: 9.5,
@@ -729,7 +729,7 @@ class _OfficesState extends State<Offices> {
                 child: Icon(icon, color: AppColors.afraPayTurquoise, size: 14),
               ),
               const SizedBox(height: 3),
-              KText(
+              NText(
                 text: title,
                 color: AppColors.primaryColor,
                 fontSize: 8.2,
@@ -783,7 +783,7 @@ class _OfficesState extends State<Offices> {
                       ),
                     ),
                     const SizedBox(height: 14),
-                    KText(
+                    NText(
                       text: languagesController.tr("NO_DATA_FOUND"),
                       color: AppColors.fontColor,
                       fontSize: 13,
@@ -905,7 +905,7 @@ class _OfficesState extends State<Offices> {
                   Row(
                     children: [
                       Expanded(
-                        child: KText(
+                        child: NText(
                           text: data.name?.toString() ?? "",
                           color: AppColors.primaryColor,
                           fontSize: 13.5,
@@ -924,7 +924,7 @@ class _OfficesState extends State<Offices> {
                             color: AppColors.afraPayBackground,
                             borderRadius: BorderRadius.circular(8),
                           ),
-                          child: KText(
+                          child: NText(
                             text: data.code.toString(),
                             color: AppColors.fontColor,
                             fontSize: 8.5,
@@ -964,7 +964,7 @@ class _OfficesState extends State<Offices> {
                         ),
                         const SizedBox(width: 4),
                         Expanded(
-                          child: KText(
+                          child: NText(
                             text: location,
                             color: AppColors.fontColor,
                             fontSize: 9.5,
@@ -1022,7 +1022,7 @@ class _OfficesState extends State<Offices> {
         children: [
           Icon(icon, size: 13, color: AppColors.afraPayTurquoise),
           const SizedBox(width: 4),
-          KText(
+          NText(
             text: value,
             color: AppColors.primaryColor,
             fontSize: 9.5,
@@ -1030,7 +1030,7 @@ class _OfficesState extends State<Offices> {
           ),
           const SizedBox(width: 3),
           Expanded(
-            child: KText(
+            child: NText(
               text: label,
               color: AppColors.fontColor,
               fontSize: 8.5,
@@ -1071,7 +1071,7 @@ class _OfficesState extends State<Offices> {
                   ),
                 ),
                 const SizedBox(height: 14),
-                KText(
+                NText(
                   text: data.name?.toString() ?? "",
                   color: AppColors.primaryColor,
                   fontSize: 14,
@@ -1152,7 +1152,7 @@ class _OfficesState extends State<Offices> {
               ),
               const SizedBox(width: 10),
               Expanded(
-                child: KText(
+                child: NText(
                   text: title,
                   color: color,
                   fontSize: 12,
@@ -1270,7 +1270,7 @@ class _OfficesState extends State<Offices> {
               ),
               const SizedBox(width: 10),
               Expanded(
-                child: KText(
+                child: NText(
                   text: title,
                   color: AppColors.primaryColor,
                   fontSize: 11.5,

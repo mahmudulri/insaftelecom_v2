@@ -247,7 +247,7 @@ Widget _buildFullStack(Color color, String menuname, String image) {
           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
           children: [
             Image.asset(image.toString(), color: Colors.white, height: 30),
-            KText(
+            NText(
               text: menuname,
               color: Colors.white,
               fontWeight: FontWeight.bold,
@@ -280,7 +280,7 @@ Widget _buildSimpleStack(Color color, String image, String name) {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Image.asset(image.toString(), color: Colors.white, height: 20),
-              KText(
+              NText(
                 text: name,
                 fontSize: 8,
                 color: Colors.white,
