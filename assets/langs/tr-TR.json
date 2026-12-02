@@ -551,5 +551,21 @@
     "VIEW_ALL": "Tümünü Gör",
     "NOTIFICATIONS": "Bildirimler",
     "NOTIFICATIONS_DETAILS": "Bildirim Detayları",
-    "NEW": "Yeni"
+    "NEW": "Yeni",
+    "SUPPORT_CONTACT_BAD_NUMBER": "Geçersiz telefon numarası",
+    "SUPPORT_CONTACT_OPEN_FAILED": "İletişim bağlantısı açılamadı",
+    "CONTACT_SUPPORT": "Destek ile İletişime Geç",
+    "SUPPORT_CONTACT_CLOSE": "Kapat",
+    "SUPPORT_CONTACT_ERROR": "Destek iletişim bilgileri yüklenemedi",
+    "SUPPORT_CONTACT_RETRY": "Tekrar Dene",
+    "SUPPORT_CONTACT_EMPTY": "Destek iletişim bilgisi bulunamadı",
+    "SUPPORT_CONTACT_GENERIC": "Destek ile İletişime Geç",
+    "SUPPORT_CONTACT_WHATSAPP": "WhatsApp",
+    "SUPPORT_CONTACT_CALL": "Ara",
+    "SOCIAL_LINKS_EMPTY": "Sosyal medya bağlantısı bulunamadı",
+    "LOGOUT_FAILED": "Çıkış yapılamadı",
+    "ACCOUNT_DEACTIVATED_MESSAGE": "Hesabınız devre dışı bırakıldı. Lütfen müşteri desteği ile iletişime geçin.",
+    "ACCOUNT_DEACTIVATED": "Hesap Devre Dışı",
+    "ACCOUNT_ACCESS_RESTRICTED": "Hesap Erişimi Kısıtlandı",
+    "CUSTOMER_SUPPORT": "Müşteri Desteği"
 }

@@ -5,11 +5,22 @@ class ApiEndPoints {
   // static String publicUrl =
   //     "https://app-api-vpro-wl-waslat.milliekit.com/api/public/";
 
+  // static String baseUrl =
+  //     "https://app-api-vpro-tn-teknur.milliekit.com/api/reseller/";
+  // static String publicUrl =
+  //     "https://app-api-vpro-tn-teknur.milliekit.com/api/public/";
+
   static String baseUrl =
-      "https://app-api-vpro-as-afghanstore.milliekit.com/api/reseller/";
+      "https://app-api-vpro-is-insaftelecom.milliekit.com/api/reseller/";
 
   static String publicUrl =
-      "https://app-api-vpro-as-afghanstore.milliekit.com/api/public/";
+      "https://app-api-vpro-is-insaftelecom.milliekit.com/api/public/";
+
+  // static String baseUrl =
+  //     "https://app-api-vpro-as-afghanstore.milliekit.com/api/reseller/";
+
+  // static String publicUrl =
+  //     "https://app-api-vpro-as-afghanstore.milliekit.com/api/public/";
 
   static OtherendPoints otherendpoints = OtherendPoints();
 }

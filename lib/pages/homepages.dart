@@ -292,31 +292,37 @@ class _HomepagesState extends State<Homepages> {
                             );
                           }
 
-                          return Container(
-                            height: 42,
-                            width: 42,
-                            decoration: BoxDecoration(
-                              shape: BoxShape.circle,
-                              color: Colors.white,
-                            ),
-                            child: ClipRRect(
-                              child: Image.network(
-                                profileImageUrl,
-                                fit: BoxFit.cover,
-                                errorBuilder: (context, error, stackTrace) {
-                                  // fallback if 404 or failed to load
-                                  return Container(
-                                    decoration: BoxDecoration(
-                                      shape: BoxShape.circle,
-                                    ),
-                                    alignment: Alignment.center,
-                                    child: Icon(
-                                      Icons.person,
-                                      color: Colors.grey,
-                                      size: 30,
-                                    ),
-                                  );
-                                },
+                          return GestureDetector(
+                            onTap: () {
+                              // print(box.read("userToken"));
+                              // historyController.fetchHistory();
+                            },
+                            child: Container(
+                              height: 42,
+                              width: 42,
+                              decoration: BoxDecoration(
+                                shape: BoxShape.circle,
+                                color: Colors.white,
+                              ),
+                              child: ClipRRect(
+                                child: Image.network(
+                                  profileImageUrl,
+                                  fit: BoxFit.cover,
+                                  errorBuilder: (context, error, stackTrace) {
+                                    // fallback if 404 or failed to load
+                                    return Container(
+                                      decoration: BoxDecoration(
+                                        shape: BoxShape.circle,
+                                      ),
+                                      alignment: Alignment.center,
+                                      child: Icon(
+                                        Icons.person,
+                                        color: Colors.grey,
+                                        size: 30,
+                                      ),
+                                    );
+                                  },
+                                ),
                               ),
                             ),
                           );

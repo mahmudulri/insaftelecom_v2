@@ -1,5 +1,4 @@
 import 'dart:io';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:insaftelecom/widgets/custom_text.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -16,12 +15,11 @@ import 'package:insaftelecom/routes/routes.dart';
 import 'package:insaftelecom/screens/sign_up_screen.dart';
 import 'package:insaftelecom/utils/colors.dart';
 import 'package:insaftelecom/widgets/authtextfield.dart';
-import 'package:insaftelecom/widgets/social_button.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../global_controller/font_controller.dart';
-import '../widgets/bottomsheet.dart';
-import '../widgets/socialbuttonbox.dart';
+import '../widgets/app_social_links_sheet.dart';
+import '../widgets/support_contacts_sheet.dart';
 
 class SignInScreen extends StatefulWidget {
   SignInScreen({super.key});
@@ -92,7 +90,7 @@ class _SignInScreenState extends State<SignInScreen> {
     var screenWidth = MediaQuery.of(context).size.width;
     // ignore: deprecated_member_use
     return Scaffold(
-      resizeToAvoidBottomInset: false,
+      resizeToAvoidBottomInset: true,
       backgroundColor: Colors.white,
       body: Padding(
         padding: const EdgeInsets.only(top: 40),
@@ -107,7 +105,9 @@ class _SignInScreenState extends State<SignInScreen> {
           ),
           child: Padding(
             padding: EdgeInsets.only(top: 220, left: 20, right: 20),
-            child: Container(
+            child: SingleChildScrollView(
+              keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+              physics: const BouncingScrollPhysics(),
               child: Column(
                 children: [
                   GestureDetector(
@@ -270,63 +270,15 @@ class _SignInScreenState extends State<SignInScreen> {
                     () => SinInbutton(
                       width: screenWidth,
                       height: 50,
-                      buttonName: signInController.isLoading.value == false
-                          ? languagesController.tr("LOGIN")
-                          : languagesController.tr("PLEASE_WAIT"),
+                      buttonName: signInController.isLoading.value
+                          ? languagesController.tr("PLEASE_WAIT")
+                          : languagesController.tr("LOGIN"),
                       onpressed: () async {
-                        if (signInController.usernameController.text
-                                .trim()
-                                .isEmpty ||
-                            signInController.passwordController.text
-                                .trim()
-                                .isEmpty) {
-                          Get.snackbar("Oops!", "Fill the text fields");
-                          return;
-                        }
+                        if (signInController.isLoading.value) return;
 
+                        FocusScope.of(context).unfocus();
                         await signInController.signIn();
                       },
-                    ),
-                  ),
-                  SizedBox(height: 20),
-                  Container(
-                    height: 60,
-                    width: screenWidth,
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        GestureDetector(
-                          onTap: () {
-                            whatsapp();
-                          },
-                          child: FaIcon(
-                            FontAwesomeIcons.whatsapp,
-                            size: 40,
-                            color: Colors.white,
-                          ),
-                        ),
-                        SizedBox(width: 50),
-                        GestureDetector(
-                          onTap: () {
-                            showSocialPopup(context);
-                          },
-                          child: Image.asset(
-                            "assets/icons/social-media.png",
-                            height: 40,
-                          ),
-                        ),
-                        SizedBox(width: 50),
-                        GestureDetector(
-                          onTap: () {
-                            _makePhoneCall(phoneNumber);
-                          },
-                          child: FaIcon(
-                            FontAwesomeIcons.phone,
-                            size: 28,
-                            color: Colors.white,
-                          ),
-                        ),
-                      ],
                     ),
                   ),
                   SizedBox(height: 20),
@@ -354,40 +306,101 @@ class _SignInScreenState extends State<SignInScreen> {
                   ),
                   SizedBox(height: 20),
 
-                  // Row(
-                  //   mainAxisAlignment: MainAxisAlignment.center,
-                  //   children: [
-                  //     GestureDetector(
-                  //       onTap: () {
-                  //         signInController.usernameController.text =
-                  //             "01986072587";
-                  //         signInController.passwordController.text = "00000000";
-                  //       },
-                  //       child: Text(
-                  //         "01986",
-                  //         style: TextStyle(color: Colors.white),
-                  //       ),
-                  //     ),
-                  //     SizedBox(width: 10),
-                  //     GestureDetector(
-                  //       onTap: () {
-                  //         signInController.usernameController.text =
-                  //             "0796321768";
-                  //         signInController.passwordController.text = "00000000";
-                  //       },
-                  //       child: Text(
-                  //         "0796321",
-                  //         style: TextStyle(color: Colors.white),
-                  //       ),
-                  //     ),
-                  //   ],
-                  // ),
+                  _buildSupportArea(screenWidth < 370),
+                  const SizedBox(height: 24),
                 ],
               ),
             ),
           ),
         ),
       ),
+    );
+  }
+
+  void _openSupport() {
+    SupportContactsSheet.show(
+      context,
+      languageCode: languagesController.selectedlan.value,
+    );
+  }
+
+  Widget _buildSupportArea(bool compact) {
+    const surface = Colors.white;
+    final border = const Color(0xFFE4EAF2);
+
+    return Row(
+      children: [
+        Expanded(
+          child: SizedBox(
+            height: 50,
+            child: OutlinedButton(
+              onPressed: _openSupport,
+              style: OutlinedButton.styleFrom(
+                foregroundColor: Color(0xffFF6A60),
+                backgroundColor: surface,
+                side: BorderSide(color: border),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(15),
+                ),
+                padding: EdgeInsets.symmetric(horizontal: compact ? 12 : 16),
+              ),
+              child: Row(
+                children: [
+                  const Icon(Icons.support_agent_rounded, size: 21),
+                  const SizedBox(width: 9),
+                  Expanded(
+                    child: Text(
+                      languagesController.tr('CONTACT_SUPPORT'),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        color: Color(0xFF31445D),
+                        fontSize: 13.5,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ),
+                  if (!compact) ...[
+                    const SizedBox(width: 4),
+                    const Icon(Icons.arrow_forward_ios_rounded, size: 13),
+                  ],
+                ],
+              ),
+            ),
+          ),
+        ),
+        const SizedBox(width: 10),
+        Tooltip(
+          message: languagesController.tr('FIND_US_ON'),
+          child: Material(
+            color: surface,
+            borderRadius: BorderRadius.circular(15),
+            child: InkWell(
+              onTap: () => AppSocialLinksSheet.show(context),
+              borderRadius: BorderRadius.circular(15),
+              child: Container(
+                width: 50,
+                height: 50,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(15),
+                  border: Border.all(color: border),
+                ),
+                child: Image.asset(
+                  'assets/icons/social-media.png',
+
+                  width: 23,
+                  height: 23,
+                  errorBuilder: (_, __, ___) => const Icon(
+                    Icons.public_rounded,
+                    color: Color(0xffFF6A60),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ],
     );
   }
 }
@@ -482,31 +495,6 @@ class SinInbutton extends StatelessWidget {
   }
 }
 
-Future<void> _makePhoneCall(String number) async {
-  final Uri url = Uri(scheme: 'tel', path: number);
-  if (await canLaunchUrl(url)) {
-    await launchUrl(url);
-  } else {
-    throw 'Could not launch $url';
-  }
-}
-
-whatsapp() async {
-  var contact = "+930777005805";
-  var androidUrl = "whatsapp://send?phone=$contact&text=Hi, I need some help";
-  var iosUrl = "https://wa.me/$contact?text=${Uri.parse('')}";
-
-  try {
-    if (Platform.isIOS) {
-      await launchUrl(Uri.parse(iosUrl));
-    } else {
-      await launchUrl(Uri.parse(androidUrl));
-    }
-  } on Exception {
-    print("not found");
-  }
-}
-
 class PasswordField extends StatefulWidget {
   PasswordField({required this.hinttext, this.controller, super.key});
 
@@ -520,7 +508,7 @@ class PasswordField extends StatefulWidget {
 class _PasswordFieldState extends State<PasswordField> {
   final box = GetStorage();
 
-  bool isvisible = false;
+  bool isvisible = true;
 
   @override
   Widget build(BuildContext context) {

@@ -549,5 +549,21 @@
     "VIEW_ALL": "مشاهده همه",
     "NOTIFICATIONS": "اعلان‌ها",
     "NOTIFICATIONS_DETAILS": "جزئیات اعلان",
-    "NEW": "جدید"
+    "NEW": "جدید",
+    "SUPPORT_CONTACT_BAD_NUMBER": "شماره تماس نامعتبر است",
+    "SUPPORT_CONTACT_OPEN_FAILED": "لینک تماس باز نشد",
+    "CONTACT_SUPPORT": "تماس با پشتیبانی",
+    "SUPPORT_CONTACT_CLOSE": "بستن",
+    "SUPPORT_CONTACT_ERROR": "بارگذاری اطلاعات تماس پشتیبانی ناموفق بود",
+    "SUPPORT_CONTACT_RETRY": "تلاش مجدد",
+    "SUPPORT_CONTACT_EMPTY": "اطلاعات تماس پشتیبانی موجود نیست",
+    "SUPPORT_CONTACT_GENERIC": "تماس با پشتیبانی",
+    "SUPPORT_CONTACT_WHATSAPP": "واتساپ",
+    "SUPPORT_CONTACT_CALL": "تماس",
+    "SOCIAL_LINKS_EMPTY": "لینک شبکه‌های اجتماعی موجود نیست",
+    "LOGOUT_FAILED": "خروج از حساب ناموفق بود",
+    "ACCOUNT_DEACTIVATED_MESSAGE": "حساب شما غیرفعال شده است. لطفاً با پشتیبانی مشتریان تماس بگیرید.",
+    "ACCOUNT_DEACTIVATED": "حساب غیرفعال شده است",
+    "ACCOUNT_ACCESS_RESTRICTED": "دسترسی به حساب محدود شده است",
+    "CUSTOMER_SUPPORT": "پشتیبانی مشتریان"
 }

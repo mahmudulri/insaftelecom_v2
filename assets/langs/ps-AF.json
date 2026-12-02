@@ -551,5 +551,21 @@
     "VIEW_ALL": "ټول وګورئ",
     "NOTIFICATIONS": "خبرتیاوې",
     "NOTIFICATIONS_DETAILS": "د خبرتیا جزئیات",
-    "NEW": "نوی"
+    "NEW": "نوی",
+    "SUPPORT_CONTACT_BAD_NUMBER": "د تماس شمېره ناسمه ده",
+    "SUPPORT_CONTACT_OPEN_FAILED": "د اړیکې لینک خلاص نه شو",
+    "CONTACT_SUPPORT": "له ملاتړ سره اړیکه ونیسئ",
+    "SUPPORT_CONTACT_CLOSE": "بندول",
+    "SUPPORT_CONTACT_ERROR": "د ملاتړ د اړیکو معلومات ترلاسه نه شول",
+    "SUPPORT_CONTACT_RETRY": "بیا هڅه وکړئ",
+    "SUPPORT_CONTACT_EMPTY": "د ملاتړ د اړیکو معلومات نشته",
+    "SUPPORT_CONTACT_GENERIC": "له ملاتړ سره اړیکه ونیسئ",
+    "SUPPORT_CONTACT_WHATSAPP": "واټساپ",
+    "SUPPORT_CONTACT_CALL": "زنګ وهل",
+    "SOCIAL_LINKS_EMPTY": "د ټولنیزو رسنیو لینکونه نشته",
+    "LOGOUT_FAILED": "له حساب څخه وتل ناکام شول",
+    "ACCOUNT_DEACTIVATED_MESSAGE": "ستاسو حساب غیرفعال شوی دی. مهرباني وکړئ د پېرودونکو له ملاتړ سره اړیکه ونیسئ.",
+    "ACCOUNT_DEACTIVATED": "حساب غیرفعال شوی",
+    "ACCOUNT_ACCESS_RESTRICTED": "حساب ته لاسرسی محدود شوی",
+    "CUSTOMER_SUPPORT": "د پېرودونکو ملاتړ"
 }

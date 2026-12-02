@@ -1,58 +1,101 @@
 import 'dart:convert';
-import 'package:flutter/material.dart';
-import 'package:get/get.dart';
-import 'package:get_storage/get_storage.dart';
+
+import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
-import '../controllers/dashboard_controller.dart';
+
 import '../helpers/api_headers.dart';
 import '../models/dashboard_data_model.dart';
 import '../utils/api_endpoints.dart';
 
-final dashboardController = Get.find<DashboardController>();
+/// ============================================================
+/// ACCOUNT DEACTIVATED EXCEPTION
+/// ============================================================
+
+class AccountDeactivatedException implements Exception {
+  final String status;
+  final String message;
+
+  const AccountDeactivatedException({
+    required this.status,
+    required this.message,
+  });
+
+  @override
+  String toString() => message;
+}
+
+/// ============================================================
+/// DASHBOARD API
+/// ============================================================
 
 class DashboardApi {
-  final box = GetStorage();
-
   Future<DashboardDataModel> fetchDashboard() async {
     final url = Uri.parse(
       ApiEndPoints.baseUrl + ApiEndPoints.otherendpoints.dashboard,
     );
 
-    final response = await http.get(url, headers: ApiHeaders.authenticated());
+    final response = await http
+        .get(url, headers: ApiHeaders.authenticated())
+        .timeout(const Duration(seconds: 30));
 
-    final decoded = json.decode(response.body);
-    // print("STATUS: ${response.statusCode}");
-    // print("BODY: ${response.body}");
+    debugPrint("========== DASHBOARD API ==========");
+    debugPrint("URL: $url");
+    debugPrint("STATUS: ${response.statusCode}");
+    debugPrint("===================================");
 
-    if (response.statusCode == 403) {
-      dashboardController.setDeactivated(
-        decoded['errors'] ?? '',
-        decoded['message'] ?? '',
-      );
-      Get.snackbar(
-        decoded['errors'],
-        decoded['message'],
-        snackPosition: SnackPosition.TOP,
-        backgroundColor: Colors.redAccent,
-        colorText: Colors.white,
-        margin: const EdgeInsets.all(12),
-        duration: const Duration(seconds: 1),
-        icon: const Icon(Icons.block, color: Colors.white),
-      );
+    final decoded = jsonDecode(response.body);
 
-      return DashboardDataModel(
-        success: false,
-        message: decoded['message'],
-        data: null,
+    if (decoded is! Map<String, dynamic>) {
+      throw Exception("Invalid dashboard response");
+    }
+
+    final String errorStatus = decoded["errors"]?.toString().trim() ?? '';
+
+    final String message = decoded["message"]?.toString() ?? '';
+
+    final int responseCode =
+        int.tryParse(decoded["code"]?.toString() ?? '') ?? response.statusCode;
+
+    /// ========================================================
+    /// ACCOUNT DEACTIVATED
+    /// ========================================================
+
+    if ((response.statusCode == 403 || responseCode == 403) &&
+        errorStatus.toLowerCase() == "deactivated") {
+      throw AccountDeactivatedException(
+        status: errorStatus,
+        message: message.isNotEmpty
+            ? message
+            : "Your account has been deactivated. "
+                  "Please contact our support team.",
       );
     }
 
-    if (response.statusCode == 200) {
-      dashboardController.setDeactivated('', '');
+    /// ========================================================
+    /// SUCCESS
+    /// ========================================================
 
+    if (response.statusCode == 200 && decoded["success"] != false) {
       return DashboardDataModel.fromJson(decoded);
     }
 
-    throw Exception('Failed to fetch dashboard');
+    /// ========================================================
+    /// UNAUTHORIZED
+    /// ========================================================
+
+    if (response.statusCode == 401) {
+      throw Exception(message.isNotEmpty ? message : "Unauthorized request");
+    }
+
+    /// ========================================================
+    /// OTHER ERRORS
+    /// ========================================================
+
+    throw Exception(
+      message.isNotEmpty
+          ? message
+          : "Failed to fetch dashboard "
+                "(${response.statusCode})",
+    );
   }
 }

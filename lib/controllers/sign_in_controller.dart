@@ -15,170 +15,179 @@ final dashboardController = Get.find<DashboardController>();
 class SignInController extends GetxController {
   final box = GetStorage();
 
-  /// ============================================================
-  /// FCM DEVICE TOKEN CONTROLLER
-  /// ============================================================
   final FcmDeviceTokenController fcmDeviceTokenController =
       Get.find<FcmDeviceTokenController>();
 
-  TextEditingController usernameController = TextEditingController();
-  TextEditingController passwordController = TextEditingController();
+  final TextEditingController usernameController = TextEditingController();
 
-  // final CountryListController countryListController =
-  //     Get.put(CountryListController());
+  final TextEditingController passwordController = TextEditingController();
 
   RxBool isLoading = false.obs;
   RxBool loginsuccess = false.obs;
 
   Future<void> signIn() async {
+    if (isLoading.value) return;
+
+    if (usernameController.text.trim().isEmpty ||
+        passwordController.text.trim().isEmpty) {
+      _showToast("Please enter your username and password", isSuccess: false);
+      return;
+    }
+
     try {
       isLoading.value = true;
-      loginsuccess.value = true; // Reset to false before starting login
+      loginsuccess.value = true;
 
-      var headers = {
+      final headers = {
         'Content-Type': 'application/json',
         'Accept': 'application/json',
       };
 
-      var url = Uri.parse(
+      final url = Uri.parse(
         ApiEndPoints.baseUrl + ApiEndPoints.otherendpoints.loginIink,
       );
 
-      print("API URL: $url");
-
-      Map body = {
-        'username': usernameController.text,
+      final body = {
+        'username': usernameController.text.trim(),
         'password': passwordController.text,
       };
 
-      // Map body = {
-      //   'username': "0700930683",
-      //   'password': "test@2024",
-      // };
+      debugPrint("Login API URL: $url");
 
-      print("Request Body: $body");
+      final http.Response response = await http
+          .post(url, body: jsonEncode(body), headers: headers)
+          .timeout(const Duration(seconds: 30));
 
-      http.Response response = await http.post(
-        url,
-        body: jsonEncode(body),
-        headers: headers,
-      );
+      debugPrint("Login response status: ${response.statusCode}");
 
       final results = jsonDecode(response.body);
 
-      // print("Response Status Code: ${response.statusCode}");
-      // print("Response Body: ${response.body}");
+      if (response.statusCode == 200 &&
+          results is Map &&
+          results["success"] == true) {
+        final data = results["data"];
+        final userInfo = data["user_info"];
+        final currency = userInfo["currency"];
+        final reseller = userInfo["reseller"];
 
-      if (response.statusCode == 200) {
-        box.write("userToken", results["data"]["api_token"]);
+        final String token = data["api_token"]?.toString() ?? '';
 
-        box.write(
-          "currency_code",
-          results["data"]["user_info"]["currency"]["code"],
-        );
+        if (token.isEmpty) {
+          _showToast("Invalid login response", isSuccess: false);
+          return;
+        }
 
-        box.write(
-          "currency_symbol",
-          results["data"]["user_info"]["currency"]["symbol"],
-        );
+        /// SAVE USER INFORMATION
 
-        box.write(
-          "countryID",
-          results["data"]["user_info"]["reseller"]["country_id"],
-        );
+        await box.write("userToken", token);
 
-        box.write(
+        await box.write("currency_code", currency?["code"]);
+
+        await box.write("currency_symbol", currency?["symbol"]);
+
+        await box.write("countryID", reseller?["country_id"]);
+
+        await box.write(
           "currencypreferenceID",
-          results["data"]["user_info"]["currency_preference_id"],
+          userInfo["currency_preference_id"],
         );
 
-        box.write(
-          "currencyName",
-          results["data"]["user_info"]["currency"]["name"],
-        );
+        await box.write("currencyName", currency?["name"]);
 
-        box.write(
-          "resellerrate",
-          results["data"]["user_info"]["currency"]["exchange_rate_per_usd"],
-        );
+        await box.write("resellerrate", currency?["exchange_rate_per_usd"]);
 
-        /// ============================================================
-        /// SEND CURRENT FCM DEVICE TOKEN TO SERVER
-        /// ============================================================
-        ///
-        /// Login token save হওয়ার পরে current FCM token
-        /// server-এ register/update করা হবে।
-        ///
-        /// FCM token send fail হলেও login বন্ধ হবে না।
-        ///
+        /// REGISTER CURRENT FCM TOKEN
+
         try {
           final bool fcmTokenSaved = await fcmDeviceTokenController
               .sendCurrentTokenToServer();
 
-          print("FCM device token saved: $fcmTokenSaved");
+          debugPrint("FCM device token saved: $fcmTokenSaved");
         } catch (error, stackTrace) {
-          print("Unable to register FCM token: $error");
+          debugPrint("Unable to register FCM token: $error");
 
           debugPrintStack(stackTrace: stackTrace);
         }
 
+        /// FETCH DASHBOARD DATA
+
         dashboardController.fetchDashboardData();
 
+        /// SUCCESS MESSAGE
+
+        loginsuccess.value = false;
+
+        _showToast(
+          results["message"]?.toString() ?? "Login successful",
+          isSuccess: true,
+        );
+
+        /// NAVIGATE TO HOME
+
         Get.toNamed(basescreen);
-
-        if (results["success"] == true) {
-          loginsuccess.value = false;
-
-          print(loginsuccess.value);
-
-          Fluttertoast.showToast(
-            msg: results["message"],
-            toastLength: Toast.LENGTH_SHORT,
-            gravity: ToastGravity.BOTTOM,
-            timeInSecForIosWeb: 1,
-            backgroundColor: Colors.green,
-            textColor: Colors.white,
-            fontSize: 16.0,
-          );
-
-          // Fetch country data only if login is successful
-        } else {
-          _showError(results);
-        }
       } else {
         _showError(results);
       }
-    } catch (e) {
-      print("Error during sign in: $e");
+    } catch (error, stackTrace) {
+      debugPrint("Error during sign in: $error");
+
+      debugPrintStack(stackTrace: stackTrace);
+
+      _showToast("Unable to sign in. Please try again.", isSuccess: false);
     } finally {
       isLoading.value = false;
+      loginsuccess.value = false;
     }
   }
-}
 
-/// ✅ Handles both String and Map error formats
-void _showError(dynamic results) {
-  String errorMessage = "Login failed";
+  /// HANDLE API ERROR MESSAGE
 
-  if (results["errors"] is String) {
-    errorMessage = results["errors"];
-  } else if (results["errors"] is Map) {
-    // Extract first validation message
-    final errorsMap = results["errors"] as Map;
+  void _showError(dynamic results) {
+    String errorMessage = "Login failed";
 
-    if (errorsMap.isNotEmpty) {
-      final firstError = errorsMap.values.first;
+    if (results is Map) {
+      errorMessage = results["message"]?.toString() ?? errorMessage;
 
-      if (firstError is List && firstError.isNotEmpty) {
-        errorMessage = firstError.first.toString();
+      final errors = results["errors"];
+
+      if (errors is String && errors.trim().isNotEmpty) {
+        errorMessage = errors;
+      } else if (errors is Map && errors.isNotEmpty) {
+        final firstError = errors.values.first;
+
+        if (firstError is List && firstError.isNotEmpty) {
+          errorMessage = firstError.first.toString();
+        } else if (firstError is String) {
+          errorMessage = firstError;
+        }
+      } else if (errors is List && errors.isNotEmpty) {
+        errorMessage = errors.first.toString();
       }
+    } else if (results is String && results.trim().isNotEmpty) {
+      errorMessage = results;
     }
+
+    _showToast(errorMessage, isSuccess: false);
   }
 
-  Get.snackbar(
-    results["message"] ?? "Error",
-    errorMessage,
-    backgroundColor: Colors.red,
-    colorText: Colors.white,
-  );
+  /// SHOW TOAST WITHOUT GETX OVERLAY
+
+  void _showToast(String message, {required bool isSuccess}) {
+    Fluttertoast.showToast(
+      msg: message,
+      toastLength: Toast.LENGTH_LONG,
+      gravity: ToastGravity.BOTTOM,
+      timeInSecForIosWeb: 3,
+      backgroundColor: isSuccess ? Colors.green : Colors.red,
+      textColor: Colors.white,
+      fontSize: 15.0,
+    );
+  }
+
+  @override
+  void onClose() {
+    usernameController.dispose();
+    passwordController.dispose();
+    super.onClose();
+  }
 }

@@ -26,6 +26,7 @@ import '../screens/sign_in_screen.dart';
 import '../utils/colors.dart';
 
 import 'custom_text.dart';
+import 'support_contacts_sheet.dart';
 
 class DrawerWidget extends StatefulWidget {
   DrawerWidget({super.key});
@@ -192,24 +193,17 @@ class _DrawerWidgetState extends State<DrawerWidget> {
                   },
                 ),
                 SizedBox(height: screenHeight * 0.015),
-                drawermenu(
-                  imagelink: "assets/icons/whatsapp.png",
-                  menuname: languagesController.tr("CONTACTUS"),
-                  onpressed: () {
-                    Navigator.pop(context);
-                    showDialog(
-                      context: context,
-                      builder: (context) {
-                        return AlertDialog(
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(17),
-                          ),
-                          contentPadding: EdgeInsets.all(0),
-                          content: ContactDialogBox(),
-                        );
-                      },
-                    );
-                  },
+                Obx(
+                  () => drawermenu(
+                    icon: Icons.support_agent_rounded,
+                    menuname: languagesController.tr("CONTACT_SUPPORT"),
+                    onpressed: () {
+                      SupportContactsSheet.show(
+                        context,
+                        languageCode: languagesController.selectedlan.value,
+                      );
+                    },
+                  ),
                 ),
                 SizedBox(height: screenHeight * 0.015),
                 drawermenu(
@@ -256,11 +250,18 @@ class _DrawerWidgetState extends State<DrawerWidget> {
 }
 
 class drawermenu extends StatelessWidget {
-  drawermenu({super.key, this.menuname, this.imagelink, this.onpressed});
+  drawermenu({
+    super.key,
+    this.menuname,
+    this.imagelink,
+    this.onpressed,
+    this.icon,
+  });
   final LanguagesController languagesController =
       Get.find<LanguagesController>();
   String? menuname;
   String? imagelink;
+  final IconData? icon;
   VoidCallback? onpressed;
 
   final box = GetStorage();
@@ -274,13 +275,16 @@ class drawermenu extends StatelessWidget {
       child: Row(
         children: [
           SizedBox(width: 20),
-          Image.asset(
-            imagelink.toString(),
-            height: 26,
-            color: menuname.toString() == languagesController.tr("ACCOUNTING")
-                ? null
-                : AppColors.primaryColor,
-          ),
+          if (icon != null)
+            Icon(icon, size: 26, color: AppColors.primaryColor)
+          else
+            Image.asset(
+              imagelink.toString(),
+              height: 26,
+              color: menuname.toString() == languagesController.tr("ACCOUNTING")
+                  ? null
+                  : AppColors.primaryColor,
+            ),
           SizedBox(width: 10),
           Text(
             menuname.toString(),
@@ -397,122 +401,6 @@ class LogoutDialogBox extends StatelessWidget {
                               color: Colors.black,
                               fontSize: 15,
                               fontWeight: FontWeight.w600,
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-whatsapp() async {
-  var contact = "+930777005805";
-  var androidUrl = "whatsapp://send?phone=$contact&text=Hi, I need some help";
-  var iosUrl = "https://wa.me/$contact?text=${Uri.parse('')}";
-
-  try {
-    if (Platform.isIOS) {
-      await launchUrl(Uri.parse(iosUrl));
-    } else {
-      await launchUrl(Uri.parse(androidUrl));
-    }
-  } on Exception {
-    print("not found");
-  }
-}
-
-class ContactDialogBox extends StatelessWidget {
-  ContactDialogBox({super.key});
-
-  LanguagesController languagesController = Get.put(LanguagesController());
-
-  @override
-  Widget build(BuildContext context) {
-    var screenWidth = MediaQuery.of(context).size.width;
-    return Container(
-      height: 300,
-      width: screenWidth,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(17),
-        color: Colors.white,
-      ),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-        children: [
-          Image.asset("assets/icons/whatsapp2.png", height: 80),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 20),
-            child: Obx(
-              () => Text(
-                languagesController.tr("WHATSAPP_TITLE"),
-                style: TextStyle(
-                  color: Colors.black,
-                  fontWeight: FontWeight.bold,
-                ),
-                textAlign: TextAlign.center,
-              ),
-            ),
-          ),
-          Padding(
-            padding: EdgeInsets.symmetric(horizontal: 20),
-            child: Container(
-              height: 50,
-              width: screenWidth,
-              child: Row(
-                children: [
-                  Expanded(
-                    flex: 1,
-                    child: GestureDetector(
-                      onTap: () {
-                        whatsapp();
-                      },
-                      child: Container(
-                        decoration: BoxDecoration(
-                          color: Colors.green,
-                          borderRadius: BorderRadius.circular(10),
-                        ),
-                        child: Center(
-                          child: Obx(
-                            () => Text(
-                              languagesController.tr("YES"),
-                              style: TextStyle(
-                                color: Colors.white,
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                  SizedBox(width: 10),
-                  Expanded(
-                    flex: 1,
-                    child: GestureDetector(
-                      onTap: () {
-                        Navigator.pop(context);
-                      },
-                      child: Container(
-                        decoration: BoxDecoration(
-                          border: Border.all(width: 1, color: Colors.grey),
-                          borderRadius: BorderRadius.circular(10),
-                        ),
-                        child: Center(
-                          child: Obx(
-                            () => Text(
-                              languagesController.tr("CANCEL"),
-                              style: TextStyle(
-                                color: Colors.black,
-                                fontWeight: FontWeight.bold,
-                              ),
                             ),
                           ),
                         ),

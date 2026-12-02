@@ -28,7 +28,8 @@ import '../controllers/sign_up_controller.dart';
 import '../models/currency_model.dart';
 import '../widgets/bottomsheet.dart';
 import '../widgets/button_one.dart';
-import '../widgets/socialbuttonbox.dart';
+import '../widgets/app_social_links_sheet.dart';
+import '../widgets/support_contacts_sheet.dart';
 
 class SignUpScreen extends StatefulWidget {
   SignUpScreen({super.key});
@@ -1243,38 +1244,37 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                 },
                               ),
                             ),
-
-                            SizedBox(height: 200),
-                          ],
-                        ),
-                      ),
-                    ),
-                    Expanded(
-                      flex: 1,
-                      child: Container(
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Text(
-                              languagesController.tr("ALREADY_REGISTERED"),
-                              style: TextStyle(
-                                color: Color(0xffA3A3A3),
-                                fontSize: 18,
-                              ),
-                            ),
-                            SizedBox(width: 5),
-                            GestureDetector(
-                              onTap: () {
-                                Get.back();
-                              },
-                              child: Text(
-                                languagesController.tr("LOGIN"),
-                                style: TextStyle(
-                                  color: AppColors.primaryColor,
-                                  fontSize: 18,
+                            const SizedBox(height: 10),
+                            Wrap(
+                              alignment: WrapAlignment.center,
+                              crossAxisAlignment: WrapCrossAlignment.center,
+                              spacing: 5,
+                              children: [
+                                Text(
+                                  languagesController.tr("ALREADY_REGISTERED"),
+                                  style: const TextStyle(
+                                    color: Color(0xffA3A3A3),
+                                    fontSize: 16,
+                                  ),
                                 ),
-                              ),
+                                GestureDetector(
+                                  onTap: () => Get.back(),
+                                  child: Text(
+                                    languagesController.tr("LOGIN"),
+                                    style: TextStyle(
+                                      color: AppColors.primaryColor,
+                                      fontSize: 16,
+                                      fontWeight: FontWeight.w700,
+                                    ),
+                                  ),
+                                ),
+                              ],
                             ),
+                            const SizedBox(height: 14),
+                            _buildSupportArea(screenWidth < 370),
+                            const SizedBox(height: 12),
+
+                            const SizedBox(height: 20),
                           ],
                         ),
                       ),
@@ -1286,6 +1286,92 @@ class _SignUpScreenState extends State<SignUpScreen> {
           ),
         ),
       ),
+    );
+  }
+
+  void _openSupport() {
+    SupportContactsSheet.show(
+      context,
+      languageCode: languagesController.selectedlan.value,
+    );
+  }
+
+  Widget _buildSupportArea(bool compact) {
+    const accent = Color(0xFFFF6A60);
+    const surface = Colors.white;
+    const border = Color(0xFFE4EAF2);
+
+    return Row(
+      children: [
+        Expanded(
+          child: SizedBox(
+            height: 50,
+            child: OutlinedButton(
+              onPressed: _openSupport,
+              style: OutlinedButton.styleFrom(
+                foregroundColor: accent,
+                backgroundColor: surface,
+                side: const BorderSide(color: border),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(15),
+                ),
+                padding: EdgeInsets.symmetric(horizontal: compact ? 12 : 16),
+              ),
+              child: Row(
+                children: [
+                  const Icon(Icons.support_agent_rounded, size: 21),
+                  const SizedBox(width: 9),
+                  Expanded(
+                    child: Text(
+                      languagesController.tr('CONTACT_SUPPORT'),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        color: Color(0xFF31445D),
+                        fontSize: 13.5,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ),
+                  if (!compact) ...[
+                    const SizedBox(width: 4),
+                    const Icon(Icons.arrow_forward_ios_rounded, size: 13),
+                  ],
+                ],
+              ),
+            ),
+          ),
+        ),
+        const SizedBox(width: 10),
+        Tooltip(
+          message: languagesController.tr('FIND_US_ON'),
+          child: Material(
+            color: surface,
+            borderRadius: BorderRadius.circular(15),
+            child: InkWell(
+              onTap: () => AppSocialLinksSheet.show(context),
+              borderRadius: BorderRadius.circular(15),
+              child: Container(
+                width: 50,
+                height: 50,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(15),
+                  border: Border.all(color: border),
+                ),
+                child: Image.asset(
+                  'assets/icons/social-media.png',
+                  color: accent,
+                  width: 23,
+                  height: 23,
+                  errorBuilder: (_, __, ___) =>
+                      const Icon(Icons.public_rounded, color: accent),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ],
     );
   }
 }
