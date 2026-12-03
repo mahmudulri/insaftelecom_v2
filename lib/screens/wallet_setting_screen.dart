@@ -9,6 +9,7 @@ import '../global_controller/languages_controller.dart';
 import '../global_controller/page_controller.dart';
 import '../widgets/drawer.dart';
 import '../widgets/switch_active_wallet_dialog.dart';
+import '../helpers/currency_flag_helper.dart';
 
 class WalletSettingScreen extends StatefulWidget {
   const WalletSettingScreen({super.key});
@@ -351,22 +352,16 @@ class _WalletSettingScreenState extends State<WalletSettingScreen> {
                     value: currency.id,
                     child: Row(
                       children: [
-                        Container(
-                          height: 32,
-                          width: 42,
-                          alignment: Alignment.center,
-                          decoration: BoxDecoration(
-                            color: const Color(0xffEEF4FF),
-                            borderRadius: BorderRadius.circular(7),
+                        CurrencyFlagImage(
+                          code: currencyCode,
+                          flagUrl: resolveCurrencyFlag(
+                            code: currencyCode,
+                            flagImageUrl: currency.flagImageUrl,
+                            countryFlagImageUrl: currency.countryFlagImageUrl,
                           ),
-                          child: Text(
-                            currencyCode,
-                            style: const TextStyle(
-                              color: Color(0xff175CD3),
-                              fontSize: 11,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
+                          width: 34,
+                          height: 24,
+                          borderRadius: 5,
                         ),
                         const SizedBox(width: 10),
                         Expanded(

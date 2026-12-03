@@ -567,5 +567,14 @@
     "ACCOUNT_DEACTIVATED_MESSAGE": "Hesabınız devre dışı bırakıldı. Lütfen müşteri desteği ile iletişime geçin.",
     "ACCOUNT_DEACTIVATED": "Hesap Devre Dışı",
     "ACCOUNT_ACCESS_RESTRICTED": "Hesap Erişimi Kısıtlandı",
-    "CUSTOMER_SUPPORT": "Müşteri Desteği"
+    "CUSTOMER_SUPPORT": "Müşteri Desteği",
+    "AMOUNT_CHARGED": "Kesilen tutar",
+    "BUNDLE_LIST_PRICE": "Paket fiyatı",
+    "TRANSACTION_DESCRIPTION": "Açıklama",
+    "WALLETS": "Cüzdanlar",
+    "TRANSFER_BETWEEN_WALLETS": "Cüzdanlar arası transfer",
+    "WHATSAPP_CARD_FIRST_TEXT": "WhatsApp üzerinden hızlı ve kolay destek",
+    "WHATSAPP_CARD_SECOND_TEXT": "Sorularınızı yanıtlamak ve sorunlarınızı çözmek için buradayız. WhatsApp üzerinden destek ekibimizle doğrudan sohbet etmek için aşağıdaki düğmeye tıklayın.",
+    "PACKAGE_INQUIRY_NOTICE": "Paket sorgu bildirimi",
+    "PLEASE_TRY_ANOTHER_NUMBER": "Lütfen başka bir numara deneyin veya daha sonra tekrar kontrol edin."
 }

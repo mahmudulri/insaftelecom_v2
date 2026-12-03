@@ -567,5 +567,21 @@
     "ACCOUNT_DEACTIVATED_MESSAGE": "Your account has been deactivated. Please contact customer support.",
     "ACCOUNT_DEACTIVATED": "Account Deactivated",
     "ACCOUNT_ACCESS_RESTRICTED": "Account Access Restricted",
-    "CUSTOMER_SUPPORT": "Customer Support"
+    "CUSTOMER_SUPPORT": "Customer Support",
+    "AMOUNT_CHARGED": "Amount charged",
+    "BUNDLE_LIST_PRICE": "Bundle price",
+    "TRANSACTION_DESCRIPTION": "Description",
+    "WALLETS": "Wallets",
+    "TRANSFER_BETWEEN_WALLETS": "Transfer between wallets",
+    "WHATSAPP_CARD_FIRST_TEXT": "Fast and Easy support via WhatsApp",
+    "WHATSAPP_CARD_SECOND_TEXT": "We are here to answer your questions and resolve your issues. Simply click the button below to chat directly with our support team on WhatsApp.",
+    "WHATSAPP_CARD_MESSAGE": "Hello, I need help with your services",
+    "CHOOSE_SUPPORT_CONTACT": "Support contacts",
+    "CHOOSE_SUPPORT_CONTACT_HINT": "Choose the right desk — finance, technical, and more",
+    "SUPPORT_CONTACTS_AVAILABLE": "{{count}} support desks",
+    "OPEN_WHATSAPP": "Open WhatsApp",
+    "CONTACT_US_VIA_WHATSAPP": "Contact us via WhatsApp",
+    "SUPPORT_24_7": "24/7 support",
+    "PACKAGE_INQUIRY_NOTICE": "Package inquiry notice",
+    "PLEASE_TRY_ANOTHER_NUMBER": "Please try another number or check again later."
 }

@@ -189,14 +189,27 @@ class Currency {
   final String? code;
   final String? symbol;
   final String? exchangeRate;
+  final String? flagImageUrl;
+  final String? countryFlagImageUrl;
 
-  Currency({this.id, this.code, this.symbol, this.exchangeRate});
+  Currency({
+    this.id,
+    this.code,
+    this.symbol,
+    this.exchangeRate,
+    this.flagImageUrl,
+    this.countryFlagImageUrl,
+  });
 
   factory Currency.fromJson(Map<String, dynamic> json) => Currency(
     id: json["id"] == null ? null : json["id"],
     code: json["code"] == null ? null : json["code"],
     symbol: json["symbol"] == null ? null : json["symbol"],
     exchangeRate: json["exchange_rate"] == null ? null : json["exchange_rate"],
+    flagImageUrl: json["flag_image_url"]?.toString(),
+    countryFlagImageUrl: json["country"] is Map
+        ? json["country"]["country_flag_image_url"]?.toString()
+        : json["country_flag_image_url"]?.toString(),
   );
 
   Map<String, dynamic> toJson() => {
@@ -204,5 +217,7 @@ class Currency {
     "code": code,
     "symbol": symbol,
     "exchange_rate": exchangeRate,
+    "flag_image_url": flagImageUrl,
+    "country_flag_image_url": countryFlagImageUrl,
   };
 }

@@ -31,6 +31,7 @@ import '../global_controller/page_controller.dart';
 import '../screens/order_details_screen.dart';
 import '../utils/colors.dart';
 import '../widgets/drawer.dart';
+import '../helpers/currency_flag_helper.dart';
 import 'all_notifications_page.dart';
 
 class Homepages extends StatefulWidget {
@@ -998,19 +999,67 @@ class _HomepagesState extends State<Homepages> {
                                         entry,
                                       ) {
                                         final wallet = entry.value;
+                                        final code = wallet.currency?.code ?? "";
                                         return DropdownMenuItem<int>(
                                           value: entry.key,
-                                          child: Text(
-                                            wallet.currency?.code ?? "",
-                                            overflow: TextOverflow.ellipsis,
-                                            style: const TextStyle(
-                                              color: _heading,
-                                              fontSize: 14,
-                                              fontWeight: FontWeight.w600,
-                                            ),
+                                          child: Row(
+                                            children: [
+                                              CurrencyFlagImage(
+                                                code: code,
+                                                flagUrl: resolveCurrencyFlagFromDynamic(
+                                                  wallet.currency,
+                                                ),
+                                                width: 26,
+                                                height: 18,
+                                              ),
+                                              const SizedBox(width: 10),
+                                              Expanded(
+                                                child: Text(
+                                                  code,
+                                                  overflow: TextOverflow.ellipsis,
+                                                  style: const TextStyle(
+                                                    color: _heading,
+                                                    fontSize: 14,
+                                                    fontWeight: FontWeight.w600,
+                                                  ),
+                                                ),
+                                              ),
+                                            ],
                                           ),
                                         );
                                       }).toList(),
+                                      selectedItemBuilder: (context) {
+                                        return wallets.map((wallet) {
+                                          final code = wallet.currency?.code ?? "";
+                                          return Align(
+                                            alignment: AlignmentDirectional.centerStart,
+                                            child: Row(
+                                              children: [
+                                                CurrencyFlagImage(
+                                                  code: code,
+                                                  flagUrl: resolveCurrencyFlagFromDynamic(
+                                                    wallet.currency,
+                                                  ),
+                                                  width: 26,
+                                                  height: 18,
+                                                ),
+                                                const SizedBox(width: 10),
+                                                Flexible(
+                                                  child: Text(
+                                                    code,
+                                                    overflow: TextOverflow.ellipsis,
+                                                    style: const TextStyle(
+                                                      color: _heading,
+                                                      fontSize: 14,
+                                                      fontWeight: FontWeight.w600,
+                                                    ),
+                                                  ),
+                                                ),
+                                              ],
+                                            ),
+                                          );
+                                        }).toList();
+                                      },
                                       onChanged: (value) {
                                         if (value != null) {
                                           final wallet = wallets[value];

@@ -56,6 +56,10 @@ class _RechargeScreenState extends State<RechargeScreen> {
 
   Timer? _lookupDebounce;
 
+  String? _noticeNumber;
+  Object? _noticeResponse;
+  int _noticeRequest = 0;
+
   String? originalCompanyId;
   String? detectedCompanyId;
   bool get isOperatorLookupEnabled {
@@ -305,6 +309,8 @@ class _RechargeScreenState extends State<RechargeScreen> {
         setState(() {
           detectedCompanyId = lookupCompanyId;
           isOperatorLookupConfirmed = lookupCompanyId != null;
+          _noticeNumber = requestedNumber;
+          _noticeResponse = bundleController.allbundleslist.value;
         });
 
         final bool isPorted =
@@ -918,8 +924,21 @@ class _RechargeScreenState extends State<RechargeScreen> {
                                   padding: EdgeInsets.all(0),
                                   physics: AlwaysScrollableScrollPhysics(),
                                   controller: scrollController,
-                                  itemCount: bundleController.finalList.length,
+                                  itemCount: bundleController.finalList.length +
+                                      (_currentPackageInquiryMessages()
+                                              .isNotEmpty
+                                          ? 1
+                                          : 0),
                                   itemBuilder: (context, index) {
+                                    final inquiryMessages =
+                                        _currentPackageInquiryMessages();
+                                    if (inquiryMessages.isNotEmpty &&
+                                        index ==
+                                            bundleController.finalList.length) {
+                                      return _buildPackageInquiryNoticeCard(
+                                        inquiryMessages,
+                                      );
+                                    }
                                     final data =
                                         bundleController.finalList[index];
                                     return GestureDetector(
@@ -1934,15 +1953,54 @@ class _RechargeScreenState extends State<RechargeScreen> {
                                 ),
                               )
                             : bundleController.finalList.isEmpty
-                            ? Center(child: CircularProgressIndicator())
+                            ? (_currentPackageInquiryMessages(
+                                      includeResponseFallback: true,
+                                    ).isNotEmpty
+                                  ? ListView(
+                                      padding: const EdgeInsets.all(12),
+                                      children: [
+                                        _buildPackageInquiryNoticeCard(
+                                          _currentPackageInquiryMessages(
+                                            includeResponseFallback: true,
+                                          ),
+                                        ),
+                                        const SizedBox(height: 12),
+                                        Center(
+                                          child: Text(
+                                            languagesController.tr(
+                                              'PLEASE_TRY_ANOTHER_NUMBER',
+                                            ),
+                                            textAlign: TextAlign.center,
+                                            style: TextStyle(
+                                              color: Colors.grey.shade600,
+                                              fontSize: 12,
+                                            ),
+                                          ),
+                                        ),
+                                      ],
+                                    )
+                                  : Center(child: CircularProgressIndicator()))
                             : RefreshIndicator(
                                 onRefresh: refresh,
                                 child: ListView.builder(
                                   padding: EdgeInsets.all(0),
                                   physics: AlwaysScrollableScrollPhysics(),
                                   controller: scrollController,
-                                  itemCount: bundleController.finalList.length,
+                                  itemCount: bundleController.finalList.length +
+                                      (_currentPackageInquiryMessages()
+                                              .isNotEmpty
+                                          ? 1
+                                          : 0),
                                   itemBuilder: (context, index) {
+                                    final inquiryMessages =
+                                        _currentPackageInquiryMessages();
+                                    if (inquiryMessages.isNotEmpty &&
+                                        index ==
+                                            bundleController.finalList.length) {
+                                      return _buildPackageInquiryNoticeCard(
+                                        inquiryMessages,
+                                      );
+                                    }
                                     final data =
                                         bundleController.finalList[index];
                                     return GestureDetector(
@@ -2964,4 +3022,195 @@ class _RechargeScreenState extends State<RechargeScreen> {
       ),
     );
   }
+
+  dynamic _getPackageInquiry(dynamic response) {
+    try {
+      final dynamic payload = response.payload;
+      if (payload is Map) {
+        return payload['packageInquiry'] ?? payload['package_inquiry'];
+      }
+      return payload?.packageInquiry;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  String? _inquiryMessage(dynamic inquiry, String name) {
+    if (inquiry == null) return null;
+    try {
+      dynamic value;
+      if (inquiry is Map) {
+        String snakeKey = name;
+        if (name == 'messageEn') {
+          snakeKey = 'message_en';
+        } else if (name == 'messageFa') {
+          snakeKey = 'message_fa';
+        } else if (name == 'messageTr') {
+          snakeKey = 'message_tr';
+        }
+        value = inquiry[name] ?? inquiry[snakeKey];
+      } else {
+        switch (name) {
+          case 'messageEn':
+            value = inquiry.messageEn;
+            break;
+          case 'messageFa':
+            value = inquiry.messageFa;
+            break;
+          case 'messageTr':
+            value = inquiry.messageTr;
+            break;
+          case 'message':
+            value = inquiry.message;
+            break;
+        }
+      }
+      final text = value?.toString().trim();
+      return text == null || text.isEmpty ? null : text;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  String? _topLevelMessage(dynamic response) {
+    try {
+      final dynamic value =
+          response is Map ? response['message'] : response.message;
+      final text = value?.toString().trim();
+      return text == null || text.isEmpty ? null : text;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  Map<String, String> _currentPackageInquiryMessages({
+    bool includeResponseFallback = false,
+  }) {
+    final dynamic response = bundleController.allbundleslist.value;
+    final currentLookup = _noticeNumber != null &&
+        _noticeNumber == confirmPinController.numberController.text.trim() &&
+        identical(_noticeResponse, response);
+    if (!currentLookup) return {};
+
+    final inquiry = _getPackageInquiry(response);
+    if (inquiry == null && !includeResponseFallback) return {};
+
+    final english = _inquiryMessage(inquiry, 'messageEn') ??
+        _inquiryMessage(inquiry, 'message') ??
+        _topLevelMessage(response);
+
+    final rawMessages = <String, String?>{
+      'EN': english,
+      'FA': _inquiryMessage(inquiry, 'messageFa'),
+      'TR': _inquiryMessage(inquiry, 'messageTr'),
+    };
+
+    final messages = <String, String>{};
+    for (final entry in rawMessages.entries) {
+      final value = entry.value;
+      if (value != null && value.isNotEmpty) {
+        messages[entry.key] = value;
+      }
+    }
+    return messages;
+  }
+
+  Widget _buildInquiryLanguageRow(String code, String message) {
+    return Container(
+      margin: const EdgeInsets.only(top: 10),
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: const Color(0xFFF4F9FF),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: const Color(0xFFE4EFFA)),
+      ),
+      child: Row(
+        textDirection: TextDirection.ltr,
+        children: [
+          Container(
+            width: 35,
+            alignment: Alignment.center,
+            padding: const EdgeInsets.symmetric(vertical: 5),
+            decoration: BoxDecoration(
+              color: AppColors.secondaryColor,
+              borderRadius: BorderRadius.circular(8),
+            ),
+            child: Text(
+              code,
+              style: const TextStyle(
+                color: AppColors.primaryColor,
+                fontSize: 11,
+                fontWeight: FontWeight.w800,
+              ),
+            ),
+          ),
+          const SizedBox(width: 10),
+          Container(width: 1, height: 24, color: const Color(0xFFDDE8F5)),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Text(
+              message,
+              textDirection:
+                  code == 'FA' ? TextDirection.rtl : TextDirection.ltr,
+              textAlign: code == 'FA' ? TextAlign.right : TextAlign.left,
+              style: const TextStyle(
+                color: Color(0xFF172D49),
+                fontSize: 12,
+                height: 1.5,
+                fontWeight: FontWeight.w500,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildPackageInquiryNoticeCard(Map<String, String> messages) {
+    return Container(
+      margin: const EdgeInsets.fromLTRB(5, 8, 5, 4),
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(color: const Color(0xFFE9EEF5)),
+        boxShadow: [
+          BoxShadow(
+            color: const Color(0xFF153C68).withOpacity(0.045),
+            blurRadius: 14,
+            offset: const Offset(0, 5),
+          ),
+        ],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              const Icon(
+                Icons.info_outline_rounded,
+                color: AppColors.primaryColor,
+                size: 20,
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  languagesController.tr('PACKAGE_INQUIRY_NOTICE'),
+                  style: const TextStyle(
+                    color: Color(0xFF172D49),
+                    fontSize: 13,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          for (final entry in messages.entries)
+            _buildInquiryLanguageRow(entry.key, entry.value),
+        ],
+      ),
+    );
+  }
+
+
 }

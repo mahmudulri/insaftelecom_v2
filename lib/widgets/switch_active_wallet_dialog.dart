@@ -6,6 +6,7 @@ import 'package:intl/intl.dart';
 import '../controllers/switch_active_wallet_controller.dart';
 import '../controllers/wallets_controller.dart';
 import '../global_controller/languages_controller.dart';
+import '../helpers/currency_flag_helper.dart';
 
 class SwitchActiveWalletDialog extends StatefulWidget {
   const SwitchActiveWalletDialog({super.key});
@@ -106,6 +107,7 @@ class _SwitchActiveWalletDialogState extends State<SwitchActiveWalletDialog> {
                         code: code,
                         symbol: symbol,
                         balance: balance,
+                        currency: wallet.currency,
                         isSelected: isSelected,
                         isCurrent: isCurrent,
                         onTap: () {
@@ -204,6 +206,7 @@ class _SwitchActiveWalletDialogState extends State<SwitchActiveWalletDialog> {
     required String code,
     required String symbol,
     required String balance,
+    dynamic currency,
     required bool isSelected,
     required bool isCurrent,
     required VoidCallback onTap,
@@ -247,6 +250,7 @@ class _SwitchActiveWalletDialogState extends State<SwitchActiveWalletDialog> {
             Container(
               height: 46,
               width: 46,
+              padding: const EdgeInsets.all(8),
               decoration: BoxDecoration(
                 gradient: LinearGradient(
                   colors: isSelected
@@ -257,10 +261,13 @@ class _SwitchActiveWalletDialogState extends State<SwitchActiveWalletDialog> {
                 ),
                 borderRadius: BorderRadius.circular(16),
               ),
-              child: Icon(
-                Icons.account_balance_wallet_rounded,
-                color: isSelected ? Colors.white : const Color(0xff667085),
-                size: 23,
+              alignment: Alignment.center,
+              child: CurrencyFlagImage(
+                code: code,
+                flagUrl: resolveCurrencyFlagFromDynamic(currency),
+                width: 30,
+                height: 22,
+                borderRadius: 4,
               ),
             ),
             const SizedBox(width: 12),

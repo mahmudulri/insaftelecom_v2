@@ -567,5 +567,21 @@
     "ACCOUNT_DEACTIVATED_MESSAGE": "ستاسو حساب غیرفعال شوی دی. مهرباني وکړئ د پېرودونکو له ملاتړ سره اړیکه ونیسئ.",
     "ACCOUNT_DEACTIVATED": "حساب غیرفعال شوی",
     "ACCOUNT_ACCESS_RESTRICTED": "حساب ته لاسرسی محدود شوی",
-    "CUSTOMER_SUPPORT": "د پېرودونکو ملاتړ"
+    "CUSTOMER_SUPPORT": "د پېرودونکو ملاتړ",
+    "AMOUNT_CHARGED": "اخیستل شوی مبلغ",
+    "BUNDLE_LIST_PRICE": "د بستې قیمت",
+    "TRANSACTION_DESCRIPTION": "تشریح",
+    "WALLETS": "والټونه",
+    "TRANSFER_BETWEEN_WALLETS": "د والټونو ترمنځ انتقال",
+    "WHATSAPP_CARD_FIRST_TEXT": "د WhatsApp له لارې چټک او اسانه ملاتړ",
+    "WHATSAPP_CARD_SECOND_TEXT": "موږ دلته یو چې ستاسو پوښتنې ته ځواب ووایو او ستاسو ستونزې حل کړو. د WhatsApp له لارې زموږ د ملاتړ ټیم سره مستقیم چټ کولو لپاره لاندې تڼۍ کلیک وکړئ.",
+    "WHATSAPP_CARD_MESSAGE": "سلام، زه ستاسو د خدماتو په اړه مرسته ته اړتیا لرم",
+    "CHOOSE_SUPPORT_CONTACT": "د ملاتړ اړیکې",
+    "CHOOSE_SUPPORT_CONTACT_HINT": "سمه برخه وټاکئ — مالي، تخنیکي او نور",
+    "SUPPORT_CONTACTS_AVAILABLE": "{{count}} د ملاتړ برخې",
+    "OPEN_WHATSAPP": "WhatsApp پرانیستل",
+    "CONTACT_US_VIA_WHATSAPP": "د واټس اپ له لارې موږ سره اړیکه ونیسئ",
+    "SUPPORT_24_7": "۲۴/۷ ملاتړ",
+    "PACKAGE_INQUIRY_NOTICE": "د بسته پوښتنې خبرتیا",
+    "PLEASE_TRY_ANOTHER_NUMBER": "مهرباني وکړئ بل شمېره وازموئ یا وروسته بیا وګورئ."
 }

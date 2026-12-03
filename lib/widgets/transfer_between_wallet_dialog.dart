@@ -6,6 +6,7 @@ import 'package:intl/intl.dart';
 import '../controllers/transfer_between_wallet_controller.dart';
 import '../controllers/wallets_controller.dart';
 import '../global_controller/languages_controller.dart';
+import '../helpers/currency_flag_helper.dart';
 
 class TransferBetweenWalletDialog extends StatefulWidget {
   const TransferBetweenWalletDialog({super.key});
@@ -370,14 +371,27 @@ class _TransferBetweenWalletDialogState
 
             return DropdownMenuItem<int>(
               value: wallet.walletId,
-              child: Text(
-                "$code ($symbol)",
-                overflow: TextOverflow.ellipsis,
-                style: const TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w800,
-                  color: Color(0xff101828),
-                ),
+              child: Row(
+                children: [
+                  CurrencyFlagImage(
+                    code: code,
+                    flagUrl: resolveCurrencyFlagFromDynamic(wallet.currency),
+                    width: 28,
+                    height: 20,
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      "$code ($symbol)",
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w800,
+                        color: Color(0xff101828),
+                      ),
+                    ),
+                  ),
+                ],
               ),
             );
           }).toList(),

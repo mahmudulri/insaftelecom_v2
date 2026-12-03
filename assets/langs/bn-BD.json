@@ -567,5 +567,14 @@
     "ACCOUNT_DEACTIVATED_MESSAGE": "আপনার অ্যাকাউন্ট নিষ্ক্রিয় করা হয়েছে। অনুগ্রহ করে কাস্টমার সাপোর্টে যোগাযোগ করুন।",
     "ACCOUNT_DEACTIVATED": "অ্যাকাউন্ট নিষ্ক্রিয়",
     "ACCOUNT_ACCESS_RESTRICTED": "অ্যাকাউন্টে প্রবেশ সীমাবদ্ধ",
-    "CUSTOMER_SUPPORT": "কাস্টমার সাপোর্ট"
+    "CUSTOMER_SUPPORT": "কাস্টমার সাপোর্ট",
+    "AMOUNT_CHARGED": "কাটা হয়েছে",
+    "BUNDLE_LIST_PRICE": "প্যাকেজ মূল্য",
+    "TRANSACTION_DESCRIPTION": "বিবরণ",
+    "WALLETS": "ওয়ালেটসমূহ",
+    "TRANSFER_BETWEEN_WALLETS": "ওয়ালেটের মধ্যে স্থানান্তর",
+    "WHATSAPP_CARD_FIRST_TEXT": "WhatsApp এর মাধ্যমে দ্রুত এবং সহজ সমর্থন",
+    "WHATSAPP_CARD_SECOND_TEXT": "আমরা আপনার প্রশ্নের উত্তর এবং সমস্যা সমাধানের জন্য এখানে আছি। সরাসরি WhatsApp এ আমাদের সাপোর্ট টিমের সাথে চ্যাট করতে নিচের বাটনে ক্লিক করুন।",
+    "PACKAGE_INQUIRY_NOTICE": "প্যাকেজ অনুসন্ধান নোটিশ",
+    "PLEASE_TRY_ANOTHER_NUMBER": "অন্য নম্বর চেষ্টা করুন অথবা পরে আবার দেখুন।"
 }

@@ -101,7 +101,12 @@ class _SupportContactsSheetState extends State<SupportContactsSheet> {
       return;
     }
     try {
-      final uri = Uri.https('wa.me', '/$digits');
+      final preset = languagesController.tr('WHATSAPP_CARD_MESSAGE').trim();
+      final uri = Uri.https(
+        'wa.me',
+        '/$digits',
+        preset.isEmpty ? null : {'text': preset},
+      );
       final launched = await launchUrl(
         uri,
         mode: LaunchMode.externalApplication,
@@ -171,13 +176,13 @@ class _SupportContactsSheetState extends State<SupportContactsSheet> {
                     width: 48,
                     height: 48,
                     decoration: BoxDecoration(
-                      color: _whatsAppGreen.withOpacity(0.1),
+                      color: _whatsAppGreen.withOpacity(0.12),
                       borderRadius: BorderRadius.circular(15),
                     ),
-                    child: const Icon(
-                      Icons.support_agent_rounded,
+                    child: const FaIcon(
+                      FontAwesomeIcons.whatsapp,
                       color: _whatsAppGreen,
-                      size: 27,
+                      size: 24,
                     ),
                   ),
                   const SizedBox(width: 12),
@@ -186,11 +191,21 @@ class _SupportContactsSheetState extends State<SupportContactsSheet> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          languagesController.tr('CONTACT_SUPPORT'),
+                          languagesController.tr('CHOOSE_SUPPORT_CONTACT'),
                           style: TextStyle(
                             color: textColor,
                             fontWeight: FontWeight.w800,
                             fontSize: 18,
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          languagesController.tr('CHOOSE_SUPPORT_CONTACT_HINT'),
+                          style: TextStyle(
+                            color: muted,
+                            fontWeight: FontWeight.w500,
+                            fontSize: 12,
+                            height: 1.35,
                           ),
                         ),
                       ],
@@ -203,7 +218,76 @@ class _SupportContactsSheetState extends State<SupportContactsSheet> {
                   ),
                 ],
               ),
-              const SizedBox(height: 19),
+              const SizedBox(height: 14),
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.fromLTRB(14, 14, 14, 14),
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topRight,
+                    end: Alignment.bottomLeft,
+                    colors: [
+                      _whatsAppGreen.withOpacity(0.14),
+                      _whatsAppGreen.withOpacity(0.05),
+                    ],
+                  ),
+                  borderRadius: BorderRadius.circular(18),
+                  border: Border.all(color: _whatsAppGreen.withOpacity(0.22)),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Container(
+                          width: 36,
+                          height: 36,
+                          decoration: BoxDecoration(
+                            color: _whatsAppGreen,
+                            borderRadius: BorderRadius.circular(11),
+                          ),
+                          child: const Icon(
+                            Icons.chat_bubble_rounded,
+                            color: Colors.white,
+                            size: 18,
+                          ),
+                        ),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: Text(
+                            languagesController.tr('WHATSAPP_CARD_FIRST_TEXT'),
+                            style: TextStyle(
+                              color: textColor,
+                              fontWeight: FontWeight.w800,
+                              fontSize: 14,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 10),
+                    Text(
+                      languagesController.tr('WHATSAPP_CARD_SECOND_TEXT'),
+                      style: TextStyle(
+                        color: muted,
+                        fontSize: 12.5,
+                        height: 1.45,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      languagesController.tr('SUPPORT_24_7'),
+                      style: const TextStyle(
+                        color: _whatsAppGreen,
+                        fontSize: 12,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 14),
               Flexible(
                 fit: FlexFit.loose,
                 child: Obx(() {
@@ -274,18 +358,44 @@ class _SupportContactsSheetState extends State<SupportContactsSheet> {
                     );
                   }
 
-                  return ListView.separated(
-                    shrinkWrap: true,
-                    physics: const ClampingScrollPhysics(),
-                    itemCount: contacts.length,
-                    separatorBuilder: (_, __) => const SizedBox(height: 10),
-                    itemBuilder: (context, index) => _contactTile(
-                      contacts[index],
-                      surface: tile,
-                      textColor: textColor,
-                      muted: muted,
-                      border: border,
-                    ),
+                  final countLabel = languagesController
+                      .tr('SUPPORT_CONTACTS_AVAILABLE')
+                      .replaceAll('{{count}}', '${contacts.length}');
+
+                  return Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Padding(
+                        padding: const EdgeInsetsDirectional.only(
+                          bottom: 10,
+                          start: 2,
+                        ),
+                        child: Text(
+                          countLabel,
+                          style: TextStyle(
+                            color: muted,
+                            fontSize: 12,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ),
+                      Expanded(
+                        child: ListView.separated(
+                          shrinkWrap: true,
+                          physics: const ClampingScrollPhysics(),
+                          itemCount: contacts.length,
+                          separatorBuilder: (_, __) =>
+                              const SizedBox(height: 10),
+                          itemBuilder: (context, index) => _contactTile(
+                            contacts[index],
+                            surface: tile,
+                            textColor: textColor,
+                            muted: muted,
+                            border: border,
+                          ),
+                        ),
+                      ),
+                    ],
                   );
                 }),
               ),
@@ -385,7 +495,7 @@ class _SupportContactsSheetState extends State<SupportContactsSheet> {
           const SizedBox(width: 7),
           if (contact.isWhatsapp == true) ...[
             _action(
-              tooltip: languagesController.tr('SUPPORT_CONTACT_WHATSAPP'),
+              tooltip: languagesController.tr('OPEN_WHATSAPP'),
               color: _whatsAppGreen,
               icon: const FaIcon(
                 FontAwesomeIcons.whatsapp,

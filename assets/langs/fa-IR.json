@@ -565,5 +565,21 @@
     "ACCOUNT_DEACTIVATED_MESSAGE": "حساب شما غیرفعال شده است. لطفاً با پشتیبانی مشتریان تماس بگیرید.",
     "ACCOUNT_DEACTIVATED": "حساب غیرفعال شده است",
     "ACCOUNT_ACCESS_RESTRICTED": "دسترسی به حساب محدود شده است",
-    "CUSTOMER_SUPPORT": "پشتیبانی مشتریان"
+    "CUSTOMER_SUPPORT": "پشتیبانی مشتریان",
+    "AMOUNT_CHARGED": "مبلغ کسر شده",
+    "BUNDLE_LIST_PRICE": "قیمت بسته",
+    "TRANSACTION_DESCRIPTION": "توضیحات",
+    "WALLETS": "کیف پول‌ها",
+    "TRANSFER_BETWEEN_WALLETS": "انتقال بین کیف پول‌ها",
+    "WHATSAPP_CARD_FIRST_TEXT": "پشتیبانی سریع و آسان از طریق واتس‌اپ",
+    "WHATSAPP_CARD_SECOND_TEXT": "ما اینجا هستیم تا به سوالات شما پاسخ دهیم و مشکلات شما را حل کنیم. فقط کافیست دکمه زیر را بزنید.",
+    "WHATSAPP_CARD_MESSAGE": "سلام، به کمک در مورد خدمات شما نیاز دارم",
+    "CHOOSE_SUPPORT_CONTACT": "تماس‌های پشتیبانی",
+    "CHOOSE_SUPPORT_CONTACT_HINT": "بخش مناسب را انتخاب کنید — مالی، فنی و سایر",
+    "SUPPORT_CONTACTS_AVAILABLE": "{{count}} بخش پشتیبانی",
+    "OPEN_WHATSAPP": "باز کردن واتساپ",
+    "CONTACT_US_VIA_WHATSAPP": "از طریق واتساپ با ما تماس بگیرید",
+    "SUPPORT_24_7": "پشتیبانی ۲۴/۷",
+    "PACKAGE_INQUIRY_NOTICE": "اطلاعیه استعلام بسته",
+    "PLEASE_TRY_ANOTHER_NUMBER": "لطفاً شماره دیگری را امتحان کنید یا بعداً دوباره بررسی کنید."
 }

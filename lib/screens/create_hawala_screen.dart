@@ -1,818 +1,1293 @@
-import 'dart:io';
+import 'package:insaftelecom/controllers/add_hawala_controller.dart';
+
+import 'package:insaftelecom/controllers/branch_controller.dart';
+
+import 'package:insaftelecom/controllers/conversation_controller.dart';
+
+import 'package:insaftelecom/controllers/currency_controller.dart';
+
+import 'package:insaftelecom/controllers/hawala_currency_controller.dart';
+
+import 'package:insaftelecom/controllers/sign_in_controller.dart';
+
+import 'package:insaftelecom/global_controller/languages_controller.dart';
+
+import 'package:insaftelecom/global_controller/page_controller.dart';
+
+import 'package:insaftelecom/utils/colors.dart';
+
+import 'package:insaftelecom/widgets/authtextfield.dart';
 
 import 'package:insaftelecom/widgets/custom_text.dart';
-import 'package:insaftelecom/widgets/default_button1.dart';
-import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-import 'package:fluttertoast/fluttertoast.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-import 'package:get/get.dart';
-import 'package:get_storage/get_storage.dart';
 
-import '../controllers/add_hawala_controller.dart';
-import '../controllers/branch_controller.dart';
-import '../controllers/conversation_controller.dart';
-import '../controllers/currency_controller.dart';
-import '../controllers/hawala_currency_controller.dart';
-import '../controllers/sign_in_controller.dart';
-import '../global_controller/font_controller.dart';
-import '../global_controller/languages_controller.dart';
-import '../global_controller/page_controller.dart';
-import '../utils/colors.dart';
-import '../widgets/authtextfield.dart';
-import '../widgets/bottomsheet.dart';
-import '../widgets/button_one.dart';
-import '../widgets/drawer.dart';
-import 'hawala_list_screen.dart';
+import 'package:insaftelecom/widgets/drawer.dart';
+
+import 'package:flutter/material.dart';
+
+import 'package:flutter/services.dart';
+
+import 'package:fluttertoast/fluttertoast.dart';
+
+import 'package:get/get.dart';
+
+import 'package:get_storage/get_storage.dart';
+import 'package:insaftelecom/helpers/currency_flag_helper.dart';
 
 class HawalaScreen extends StatefulWidget {
-  HawalaScreen({super.key});
+  const HawalaScreen({super.key});
 
   @override
   State<HawalaScreen> createState() => _HawalaScreenState();
 }
 
 class _HawalaScreenState extends State<HawalaScreen> {
-  final Mypagecontroller mypagecontroller = Get.find();
+  final Mypagecontroller mypagecontroller = Get.find<Mypagecontroller>();
+
   final AddHawalaController addHawalaController = Get.put(
     AddHawalaController(),
   );
-  SignInController signInController = Get.put(SignInController());
+
+  final SignInController signInController = Get.put(SignInController());
 
   final CurrencyController currencyController = Get.put(CurrencyController());
+
   final BranchController branchController = Get.put(BranchController());
 
-  final box = GetStorage();
-
-  List commissionpaidby = [];
-
-  RxString person = "".obs;
-  final pageController = Get.find<Mypagecontroller>();
-  final LanguagesController languagesController =
-      Get.find<LanguagesController>();
-
-  ConversationController conversationController = Get.put(
-    ConversationController(),
-  );
-  HawalaCurrencyController hawalaCurrencyController = Get.put(
+  final HawalaCurrencyController hawalaCurrencyController = Get.put(
     HawalaCurrencyController(),
   );
-  @override
-  void initState() {
-    // TODO: implement initState
-    super.initState();
-    hawalaCurrencyController.fetchcurrency();
-    SystemChrome.setSystemUIOverlayStyle(
-      SystemUiOverlayStyle(
-        statusBarColor: Color(0xff011A52), // Status bar background color
-        statusBarIconBrightness: Brightness.light, // For Android
-        statusBarBrightness: Brightness.light, // For iOS
-      ),
-    );
-    addHawalaController.amountController.clear();
-    addHawalaController.currency.value = '';
-    addHawalaController.finalAmount.value = '';
-    conversationController.selectedCurrency.value = "";
-    addHawalaController.senderNameController.clear();
-    addHawalaController.receiverNameController.clear();
-    addHawalaController.fatherNameController.clear();
-    addHawalaController.idcardController.clear();
-    addHawalaController.currencyID.value == "";
-    addHawalaController.paidbyreceiver.value = "";
-    addHawalaController.paidbysender.value = "";
-    addHawalaController.branchId.value = "";
-    addHawalaController.currency.value = "";
-    addHawalaController.currency2.value = "";
-    addHawalaController.branch.value = "";
 
-    currencyController.fetchCurrencyList();
-    branchController.fetchallbranch();
-    commissionpaidby = [
-      languagesController.tr("SENDER"),
-      languagesController.tr("RECEIVER"),
-    ];
-  }
+  final LanguagesController languagesController = Get.put(
+    LanguagesController(),
+  );
+
+  final ConversationController conversationController = Get.put(
+    ConversationController(),
+  );
+
+  final GetStorage box = GetStorage();
 
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
+
+  @override
+  void initState() {
+    super.initState();
+
+    SystemChrome.setSystemUIOverlayStyle(
+      const SystemUiOverlayStyle(
+        statusBarColor: AppColors.topinoBackground,
+
+        statusBarIconBrightness: Brightness.dark,
+
+        statusBarBrightness: Brightness.light,
+
+        systemNavigationBarColor: AppColors.topinoBackground,
+
+        systemNavigationBarIconBrightness: Brightness.dark,
+      ),
+    );
+
+    _resetForm();
+
+    hawalaCurrencyController.fetchcurrency();
+
+    currencyController.fetchCurrencyList();
+
+    branchController.fetchallbranch();
+  }
+
+  void _resetForm() {
+    addHawalaController.amountController.clear();
+
+    addHawalaController.currency.value = "";
+
+    addHawalaController.finalAmount.value = "";
+
+    conversationController.selectedCurrency.value = "";
+
+    addHawalaController.senderNameController.clear();
+
+    addHawalaController.receiverNameController.clear();
+
+    addHawalaController.fatherNameController.clear();
+
+    addHawalaController.idcardController.clear();
+
+    addHawalaController.currencyID.value = "";
+
+    addHawalaController.paidbyreceiver.value = "";
+
+    addHawalaController.paidbysender.value = "";
+
+    addHawalaController.branchId.value = "";
+
+    addHawalaController.currency2.value = "";
+
+    addHawalaController.branch.value = "";
+
+    addHawalaController.selectedRate.value = null;
+  }
+
   @override
   Widget build(BuildContext context) {
-    final pageController = Get.find<Mypagecontroller>();
-    var screenHeight = MediaQuery.of(context).size.height;
-    var screenWidth = MediaQuery.of(context).size.width;
     return Scaffold(
-      drawer: DrawerWidget(),
-      resizeToAvoidBottomInset: false,
       key: _scaffoldKey,
-      body: Container(
-        height: screenHeight,
-        width: screenWidth,
-        decoration: BoxDecoration(
-          image: DecorationImage(
-            image: AssetImage('assets/images/homeback.webp'),
-            fit: BoxFit.fill,
-          ),
-        ),
+      drawer: const DrawerWidget(),
+      resizeToAvoidBottomInset: true,
+      backgroundColor: AppColors.topinoBackground,
+      body: SafeArea(
+        bottom: false,
         child: Column(
           children: [
-            Padding(
-              padding: EdgeInsets.only(left: 15, right: 15, top: 40),
-              child: Center(
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 0),
-                  child: Row(
-                    children: [
-                      GestureDetector(
-                        onTap: () {
-                          mypagecontroller.handleBack();
-                        },
-                        child: Container(
-                          height: 45,
-                          width: 45,
-                          decoration: BoxDecoration(
-                            color: Colors.white,
-                            borderRadius: BorderRadius.circular(8),
-                          ),
-                          child: Center(
-                            child: FaIcon(FontAwesomeIcons.chevronLeft),
-                          ),
-                        ),
-                      ),
-                      Spacer(),
-                      Obx(
-                        () => GestureDetector(
-                          onTap: () {
-                            hawalaCurrencyController.fetchcurrency();
-                          },
-                          child: NText(
-                            text: languagesController.tr("CREATE_HAWALA"),
-                            fontWeight: FontWeight.bold,
-                            fontSize: screenWidth * 0.045,
-                            color: Colors.white,
-                          ),
-                        ),
-                      ),
-                      Spacer(),
-                      GestureDetector(
-                        onTap: () {
-                          _scaffoldKey.currentState?.openDrawer();
-                        },
-                        child: Container(
-                          height: 42,
-                          width: 42,
-                          decoration: BoxDecoration(
-                            color: Colors.white,
-                            borderRadius: BorderRadius.circular(8),
-                          ),
-                          child: Padding(
-                            padding: const EdgeInsets.all(8.0),
-                            child: Icon(Icons.menu, color: Colors.black),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-            SizedBox(height: 10),
-            Padding(
-              padding: EdgeInsets.symmetric(horizontal: 15),
-              child: Container(
-                height: 600,
-                width: screenWidth,
-                decoration: BoxDecoration(
-                  color: Color(0xffEEF4FF),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.grey.withOpacity(0.2),
-                      spreadRadius: 2,
-                      blurRadius: 2,
-                      offset: Offset(0, 0),
-                    ),
-                  ],
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                child: Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 15),
-                  child: ListView(
-                    children: [
-                      Text(
-                        languagesController.tr("SENDER_NAME"),
-                        style: TextStyle(
-                          color: Colors.grey.shade600,
-                          fontSize: screenHeight * 0.020,
-                          fontFamily: box.read("language").toString() == "Fa"
-                              ? Get.find<FontController>().currentFont
-                              : null,
-                        ),
-                      ),
-                      SizedBox(height: 5),
-                      Authtextfield(
-                        hinttext: "",
-                        controller: addHawalaController.senderNameController,
-                      ),
-                      SizedBox(height: 5),
-                      Text(
-                        languagesController.tr("RECEIVER_NAME"),
-                        style: TextStyle(
-                          color: Colors.grey.shade600,
-                          fontSize: screenHeight * 0.020,
-                          fontFamily: box.read("language").toString() == "Fa"
-                              ? Get.find<FontController>().currentFont
-                              : null,
-                        ),
-                      ),
-                      SizedBox(height: 5),
-                      Authtextfield(
-                        hinttext: "",
-                        controller: addHawalaController.receiverNameController,
-                      ),
-                      SizedBox(height: 10),
-                      Text(
-                        languagesController.tr("RECEIVER_FATHERS_NAME"),
-                        style: TextStyle(
-                          color: Colors.grey.shade600,
-                          fontSize: screenHeight * 0.020,
-                          fontFamily: box.read("language").toString() == "Fa"
-                              ? Get.find<FontController>().currentFont
-                              : null,
-                        ),
-                      ),
-                      SizedBox(height: 5),
-                      Authtextfield(
-                        hinttext: "",
-                        controller: addHawalaController.fatherNameController,
-                      ),
-                      SizedBox(height: 5),
-                      Text(
-                        languagesController.tr("RECEIVER_ID_CARD_NUMBER"),
-                        style: TextStyle(
-                          color: Colors.grey.shade600,
-                          fontSize: screenHeight * 0.020,
-                          fontFamily: box.read("language").toString() == "Fa"
-                              ? Get.find<FontController>().currentFont
-                              : null,
-                        ),
-                      ),
-                      SizedBox(height: 5),
-                      Authtextfield(
-                        hinttext: "",
-                        controller: addHawalaController.idcardController,
-                      ),
-                      SizedBox(height: 10),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text(
-                            languagesController.tr("HAWALA_AMOUNT"),
-                            style: TextStyle(
-                              color: Colors.grey.shade600,
-                              fontSize: screenHeight * 0.020,
-                              fontFamily:
-                                  box.read("language").toString() == "Fa"
-                                  ? Get.find<FontController>().currentFont
-                                  : null,
-                            ),
-                          ),
-                          Text(
-                            languagesController.tr("CURRENCY"),
-                            style: TextStyle(
-                              color: Colors.grey.shade600,
-                              fontSize: screenHeight * 0.020,
-                              fontFamily:
-                                  box.read("language").toString() == "Fa"
-                                  ? Get.find<FontController>().currentFont
-                                  : null,
-                            ),
-                          ),
-                        ],
-                      ),
-                      SizedBox(height: 10),
-                      Container(
-                        height: 50,
-                        width: screenWidth,
-                        child: Row(
-                          children: [
-                            Expanded(
-                              flex: 2,
-                              child: Container(
-                                height: screenHeight * 0.065,
-                                width: screenWidth,
-                                decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(10),
-                                  border: Border.all(
-                                    width: 1,
-                                    color: Colors.grey.shade300,
-                                  ),
-                                  color: Color(0xffF9FAFB),
-                                ),
-                                child: Padding(
-                                  padding: EdgeInsets.only(left: 15, right: 15),
-                                  child: TextField(
-                                    style: TextStyle(height: 1.1),
-                                    keyboardType: TextInputType.phone,
-                                    inputFormatters: <TextInputFormatter>[
-                                      FilteringTextInputFormatter.allow(
-                                        RegExp(r'^\d*\.?\d{0,2}'),
-                                      ),
-                                    ],
-                                    controller:
-                                        addHawalaController.amountController,
-                                    decoration: InputDecoration(
-                                      border: InputBorder.none,
-                                      hintStyle: TextStyle(
-                                        color: Colors.grey,
-                                        fontSize: screenHeight * 0.018,
-                                      ),
-                                    ),
-                                    onChanged: (value) {
-                                      final selected = addHawalaController
-                                          .selectedRate
-                                          .value;
-
-                                      // যদি কোন currency সিলেক্ট না করা হয় (selected null হয়) তাহলে হিসাব না করো
-                                      if (selected == null ||
-                                          addHawalaController
-                                              .currency
-                                              .value
-                                              .isEmpty) {
-                                        addHawalaController.finalAmount.value =
-                                            "0.00";
-                                        return;
-                                      }
-
-                                      double input =
-                                          double.tryParse(
-                                            addHawalaController
-                                                .amountController
-                                                .text
-                                                .trim(),
-                                          ) ??
-                                          0;
-                                      double dAmount =
-                                          double.tryParse(
-                                            selected.amount?.toString() ?? "0",
-                                          ) ??
-                                          0;
-                                      double sRate =
-                                          double.tryParse(
-                                            selected.sellRate?.toString() ??
-                                                "0",
-                                          ) ??
-                                          0;
-
-                                      double result = 0;
-                                      if (dAmount > 0 && sRate > 0) {
-                                        result = (input / dAmount) * sRate;
-                                      }
-
-                                      addHawalaController.finalAmount.value =
-                                          result.toStringAsFixed(2);
-                                    },
-                                  ),
-                                ),
-                              ),
-                            ),
-
-                            SizedBox(width: 10),
-                            Expanded(
-                              flex: 1,
-                              child: Obx(() {
-                                // Use dynamic since model name isn't specified
-                                final List<dynamic> rates =
-                                    (hawalaCurrencyController
-                                            .hawalafilteredcurrency
-                                            .value
-                                            .data
-                                            ?.rates
-                                        as List?) ??
-                                    <dynamic>[];
-
-                                return Container(
-                                  decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(10),
-                                    border: Border.all(
-                                      width: 1,
-                                      color: Colors.grey.shade300,
-                                    ),
-                                    color: Colors.white,
-                                  ),
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 10,
-                                  ),
-                                  child: DropdownButtonFormField<String>(
-                                    isExpanded: true,
-                                    alignment:
-                                        box.read("language").toString() != "Fa"
-                                        ? Alignment.centerLeft
-                                        : Alignment.centerRight,
-                                    value:
-                                        addHawalaController
-                                            .currencyID
-                                            .value
-                                            .isEmpty
-                                        ? null
-                                        : addHawalaController.currencyID.value,
-                                    items: rates.map<DropdownMenuItem<String>>((
-                                      r,
-                                    ) {
-                                      final String idStr =
-                                          ((r?.toCurrency?.id) ?? '')
-                                              .toString();
-                                      final String symbol =
-                                          ((r?.toCurrency?.symbol) ?? '')
-                                              .toString();
-                                      return DropdownMenuItem<String>(
-                                        value: idStr,
-                                        child: Text(symbol),
-                                      );
-                                    }).toList(),
-                                    onChanged: (value) {
-                                      if (value == null) return;
-
-                                      // find selected rate
-                                      dynamic selectedRate;
-                                      for (final r in rates) {
-                                        final String idStr =
-                                            ((r?.toCurrency?.id) ?? '')
-                                                .toString();
-                                        if (idStr == value) {
-                                          selectedRate = r;
-                                          break;
-                                        }
-                                      }
-                                      selectedRate ??= rates.isNotEmpty
-                                          ? rates.first
-                                          : null;
-
-                                      // update controllers
-                                      addHawalaController.currencyID.value =
-                                          value;
-                                      addHawalaController.currency.value =
-                                          ((selectedRate?.toCurrency?.symbol) ??
-                                                  '')
-                                              .toString();
-
-                                      // if selectedRate is Rx-typed to a specific model, ensure its type matches
-                                      addHawalaController.selectedRate.value =
-                                          selectedRate;
-
-                                      final double input =
-                                          double.tryParse(
-                                            addHawalaController
-                                                .amountController
-                                                .text
-                                                .trim(),
-                                          ) ??
-                                          0;
-                                      final double dAmount =
-                                          double.tryParse(
-                                            (selectedRate?.amount ?? '0')
-                                                .toString(),
-                                          ) ??
-                                          0;
-                                      final double sRate =
-                                          double.tryParse(
-                                            (selectedRate?.sellRate ?? '0')
-                                                .toString(),
-                                          ) ??
-                                          0;
-
-                                      double result = 0;
-                                      if (dAmount > 0 && sRate > 0) {
-                                        result = (input / dAmount) * sRate;
-                                      }
-                                      addHawalaController.finalAmount.value =
-                                          result.toStringAsFixed(2);
-                                    },
-                                    decoration: InputDecoration(
-                                      border: InputBorder.none,
-                                      contentPadding: EdgeInsets.zero,
-                                    ),
-                                    icon: FaIcon(
-                                      FontAwesomeIcons.chevronDown,
-                                      color: Colors.grey,
-                                      size: 20,
-                                    ),
-                                    hint: Text(
-                                      addHawalaController.currency.value.isEmpty
-                                          ? ''
-                                          : addHawalaController.currency.value,
-                                      style: TextStyle(
-                                        color: Colors.grey.shade600,
-                                      ),
-                                    ),
-                                  ),
-                                );
-                              }),
-                            ),
-                          ],
-                        ),
-                      ),
-                      SizedBox(height: 10),
-                      Text(
-                        languagesController.tr("YOUR_ACCOUNT_BALANCE_IS"),
-                        style: TextStyle(
-                          color: AppColors.primaryColor,
-                          fontWeight: FontWeight.w500,
-                          fontSize: screenHeight * 0.017,
-                          fontFamily: box.read("language").toString() == "Fa"
-                              ? Get.find<FontController>().currentFont
-                              : null,
-                        ),
-                      ),
-                      SizedBox(height: 10),
-                      Text(
-                        languagesController.tr("COMMISSION_PAID_BY"),
-                        style: TextStyle(
-                          color: Colors.grey.shade600,
-                          fontSize: screenHeight * 0.020,
-                          fontFamily: box.read("language").toString() == "Fa"
-                              ? Get.find<FontController>().currentFont
-                              : null,
-                        ),
-                      ),
-                      SizedBox(height: 10),
-                      Container(
-                        height: 50,
-                        width: screenWidth,
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.circular(10),
-                          border: Border.all(
-                            width: 1,
-                            color: Colors.grey.shade300,
-                          ),
-                        ),
-                        padding: const EdgeInsets.symmetric(horizontal: 10),
-                        child: DropdownButtonFormField<String>(
-                          isExpanded: true,
-                          alignment: box.read("language").toString() != "Fa"
-                              ? Alignment.centerLeft
-                              : Alignment.centerRight,
-                          value: person.value.isEmpty ? null : person.value,
-                          items: commissionpaidby.map((p) {
-                            return DropdownMenuItem<String>(
-                              value: p,
-                              child: Text(
-                                p,
-                                style: const TextStyle(fontSize: 16),
-                              ),
-                            );
-                          }).toList(),
-                          onChanged: (value) {
-                            if (value == null) return;
-
-                            person.value = value;
-
-                            if (value == "sender") {
-                              addHawalaController.paidbysender.value = "1";
-                              addHawalaController.paidbyreceiver.value = "0";
-                            } else {
-                              addHawalaController.paidbysender.value = "0";
-                              addHawalaController.paidbyreceiver.value = "1";
-                            }
-                          },
-                          decoration: const InputDecoration(
-                            border: InputBorder.none,
-                            contentPadding: EdgeInsets.zero,
-                          ),
-                          icon: const FaIcon(
-                            FontAwesomeIcons.chevronDown,
-                            color: Colors.grey,
-                            size: 20, // larger like the other dropdowns
-                          ),
-                          hint: Text(
-                            person.value.isEmpty ? '' : person.value,
-                            style: TextStyle(
-                              fontSize: screenHeight * 0.020,
-                              color: Colors.grey.shade600,
-                            ),
-                          ),
-                        ),
-                      ),
-
-                      SizedBox(height: 10),
-                      Container(
-                        height: 50,
-                        width: screenWidth,
-                        decoration: BoxDecoration(
-                          color: Color(0xff352B73),
-                          borderRadius: BorderRadius.circular(10),
-                        ),
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 12),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Obx(
-                                () => Text(
-                                  addHawalaController.finalAmount.toString(),
-                                  style: TextStyle(
-                                    color: Colors.white,
-                                    fontFamily:
-                                        box.read("language").toString() == "Fa"
-                                        ? Get.find<FontController>().currentFont
-                                        : null,
-                                  ),
-                                ),
-                              ),
-                              Text(
-                                box.read("currency_code"),
-                                style: TextStyle(
-                                  color: Colors.white,
-                                  fontFamily:
-                                      box.read("language").toString() == "Fa"
-                                      ? Get.find<FontController>().currentFont
-                                      : null,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                      SizedBox(height: 10),
-                      Text(
-                        languagesController.tr(
-                          "FINAL_AMOUNT_DEDUCTED_FROM_YOUR_BALANCE",
-                        ),
-                        style: TextStyle(
-                          color: AppColors.primaryColor,
-                          fontWeight: FontWeight.w500,
-                          fontSize: screenHeight * 0.015,
-                          fontFamily: box.read("language").toString() == "Fa"
-                              ? Get.find<FontController>().currentFont
-                              : null,
-                        ),
-                      ),
-                      SizedBox(height: 10),
-                      Text(
-                        languagesController.tr("BRANCH"),
-                        style: TextStyle(
-                          color: Colors.grey.shade600,
-                          fontSize: screenHeight * 0.020,
-                          fontFamily: box.read("language").toString() == "Fa"
-                              ? Get.find<FontController>().currentFont
-                              : null,
-                        ),
-                      ),
-                      SizedBox(height: 10),
-                      Container(
-                        height: 50,
-                        width: screenWidth,
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.circular(10),
-                          border: Border.all(
-                            width: 1,
-                            color: Colors.grey.shade300,
-                          ),
-                        ),
-                        padding: const EdgeInsets.symmetric(horizontal: 10),
-                        child: Obx(() {
-                          // Use dynamic since model name isn't specified; cast to list safely
-                          final List<dynamic> branches =
-                              (branchController
-                                      .allbranch
-                                      .value
-                                      .data
-                                      ?.hawalabranches
-                                  as List?) ??
-                              <dynamic>[];
-
-                          return DropdownButtonFormField<String>(
-                            isExpanded: true,
-                            alignment: box.read("language").toString() != "Fa"
-                                ? Alignment.centerLeft
-                                : Alignment.centerRight,
-
-                            // value is the selected branch id (String)
-                            value: addHawalaController.branchId.value.isEmpty
-                                ? null
-                                : addHawalaController.branchId.value,
-
-                            items: branches.map<DropdownMenuItem<String>>((b) {
-                              final String idStr = ((b?.id) ?? '').toString();
-                              final String name = ((b?.name) ?? '').toString();
-                              return DropdownMenuItem<String>(
-                                value: idStr,
-                                child: Text(
-                                  name,
-                                  style: const TextStyle(fontSize: 16),
-                                ),
-                              );
-                            }).toList(),
-
-                            onChanged: (value) {
-                              if (value == null) return;
-
-                              // find selected branch
-                              dynamic picked;
-                              for (final b in branches) {
-                                if (((b?.id) ?? '').toString() == value) {
-                                  picked = b;
-                                  break;
-                                }
-                              }
-                              picked ??= branches.isNotEmpty
-                                  ? branches.first
-                                  : null;
-
-                              // update controllers
-                              addHawalaController.branchId.value = value;
-                              addHawalaController.branch.value =
-                                  ((picked?.name) ?? '').toString();
-                            },
-
-                            decoration: const InputDecoration(
-                              border: InputBorder.none,
-                              contentPadding: EdgeInsets.zero,
-                            ),
-
-                            icon: const FaIcon(
-                              FontAwesomeIcons.chevronDown,
-                              color: Colors.grey,
-                              size: 20,
-                            ),
-
-                            // show current branch text like before
-                            hint: Text(
-                              addHawalaController.branch.value.isEmpty
-                                  ? ''
-                                  : addHawalaController.branch.value,
-                              style: TextStyle(
-                                fontSize: screenHeight * 0.020,
-                                color: Colors.grey.shade600,
-                              ),
-                            ),
-                          );
-                        }),
-                      ),
-                      SizedBox(height: 10),
-                      Obx(
-                        () => DefaultButton1(
-                          buttonName:
-                              addHawalaController.isLoading.value == false
-                              ? languagesController.tr("CONFIRM_AND_SUBMIT")
-                              : languagesController.tr("PLEASE_WAIT"),
-                          height: 50,
-                          width: double.maxFinite,
-                          onpressed: () async {
-                            if (addHawalaController
-                                    .senderNameController
-                                    .text
-                                    .isNotEmpty &&
-                                addHawalaController
-                                    .receiverNameController
-                                    .text
-                                    .isNotEmpty &&
-                                addHawalaController
-                                    .amountController
-                                    .text
-                                    .isNotEmpty &&
-                                addHawalaController
-                                    .fatherNameController
-                                    .text
-                                    .isNotEmpty &&
-                                addHawalaController
-                                    .idcardController
-                                    .text
-                                    .isNotEmpty &&
-                                addHawalaController.currencyID.value != "" &&
-                                addHawalaController.paidbyreceiver.value !=
-                                    "" &&
-                                addHawalaController.branchId.value != "") {
-                              print("All is ok............");
-
-                              bool success = await addHawalaController
-                                  .createhawala();
-                              if (success) {
-                                Get.find<Mypagecontroller>().handleBack();
-                              }
-                            } else {
-                              Fluttertoast.showToast(
-                                msg: "Enter All data",
-                                toastLength: Toast.LENGTH_SHORT,
-                                gravity: ToastGravity.TOP,
-                                timeInSecForIosWeb: 1,
-                                backgroundColor: Colors.red,
-                                textColor: Colors.white,
-                                fontSize: 16.0,
-                              );
-                            }
-                          },
-                        ),
-                      ),
-                      SizedBox(height: 80),
-                    ],
-                  ),
-                ),
+            _buildHeader(),
+            const SizedBox(height: 12),
+            Expanded(
+              child: ListView(
+                physics: const BouncingScrollPhysics(),
+                padding: const EdgeInsets.fromLTRB(15, 0, 15, 28),
+                children: [_buildFormCard()],
               ),
             ),
           ],
         ),
       ),
     );
+  }
+
+  Widget _buildHeader() {
+    return Container(
+      width: double.infinity,
+      margin: const EdgeInsets.fromLTRB(15, 10, 15, 0),
+      padding: const EdgeInsets.fromLTRB(12, 11, 12, 13),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(26),
+        gradient: const LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [
+            Color(0xFF0C78E8),
+            AppColors.primaryColor,
+            Color(0xFF004494),
+          ],
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: AppColors.primaryColor.withOpacity(0.18),
+            blurRadius: 24,
+            offset: const Offset(0, 9),
+          ),
+        ],
+      ),
+      child: Row(
+        children: [
+          _headerButton(
+            onTap: mypagecontroller.goBack,
+            icon: Icons.arrow_back_rounded,
+          ),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Column(
+              children: [
+                NText(
+                  text: languagesController.tr("CREATE_HAWALA"),
+                  color: Colors.white,
+                  fontSize: 17,
+                  fontWeight: FontWeight.w800,
+                  textAlign: TextAlign.center,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+                const SizedBox(height: 2),
+                NText(
+                  text: languagesController.tr("HAWALA_AMOUNT"),
+                  color: Colors.white.withOpacity(0.65),
+                  fontSize: 10,
+                  fontWeight: FontWeight.w500,
+                  textAlign: TextAlign.center,
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(width: 10),
+          _headerButton(
+            onTap: () {
+              _scaffoldKey.currentState?.openDrawer();
+            },
+            icon: Icons.menu_rounded,
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _headerButton({required VoidCallback onTap, required IconData icon}) {
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(12),
+        child: Ink(
+          height: 38,
+          width: 38,
+          decoration: BoxDecoration(
+            color: Colors.white.withOpacity(0.13),
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(color: Colors.white.withOpacity(0.14)),
+          ),
+          child: Icon(icon, color: Colors.white, size: 21),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildFormCard() {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.fromLTRB(14, 15, 14, 16),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(22),
+        border: Border.all(color: AppColors.primaryColor.withOpacity(0.06)),
+        boxShadow: [
+          BoxShadow(
+            color: const Color(0xFF153C68).withOpacity(0.05),
+            blurRadius: 16,
+            offset: const Offset(0, 6),
+          ),
+        ],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Container(
+                height: 40,
+                width: 40,
+                decoration: BoxDecoration(
+                  color: AppColors.secondaryColor,
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: const Icon(
+                  Icons.swap_horiz_rounded,
+                  color: AppColors.primaryColor,
+                  size: 21,
+                ),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: NText(
+                  text: languagesController.tr("CREATE_HAWALA"),
+                  color: const Color(0xFF172D49),
+                  fontSize: 14,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 17),
+          _fieldLabel(languagesController.tr("SENDER_NAME")),
+          const SizedBox(height: 7),
+          Authtextfield(
+            hinttext: "",
+            controller: addHawalaController.senderNameController,
+          ),
+          const SizedBox(height: 14),
+          _fieldLabel(languagesController.tr("RECEIVER_NAME")),
+          const SizedBox(height: 7),
+          Authtextfield(
+            hinttext: "",
+            controller: addHawalaController.receiverNameController,
+          ),
+          const SizedBox(height: 14),
+          Row(
+            children: [
+              Expanded(
+                flex: 2,
+                child: _fieldLabel(languagesController.tr("HAWALA_AMOUNT")),
+              ),
+              const SizedBox(width: 10),
+              Expanded(child: _fieldLabel(languagesController.tr("CURRENCY"))),
+            ],
+          ),
+          const SizedBox(height: 7),
+          Row(
+            children: [
+              Expanded(flex: 2, child: _buildAmountField()),
+              const SizedBox(width: 10),
+              Expanded(child: _buildCurrencySelector()),
+            ],
+          ),
+          const SizedBox(height: 14),
+          _buildFinalAmountCard(),
+          const SizedBox(height: 8),
+          NText(
+            text: languagesController.tr(
+              "FINAL_AMOUNT_DEDUCTED_FROM_YOUR_BALANCE",
+            ),
+            color: AppColors.fontColor,
+            fontSize: 10.5,
+            fontWeight: FontWeight.w500,
+            height: 1.35,
+          ),
+          const SizedBox(height: 16),
+          _fieldLabel(languagesController.tr("BRANCH")),
+          const SizedBox(height: 7),
+          _buildBranchSelector(),
+          const SizedBox(height: 20),
+          _buildSubmitButton(),
+        ],
+      ),
+    );
+  }
+
+  Widget _fieldLabel(String label) {
+    return NText(
+      text: label,
+      color: const Color(0xFF42556D),
+      fontSize: 12,
+      fontWeight: FontWeight.w700,
+    );
+  }
+
+  Widget _buildAmountField() {
+    return Container(
+      height: 52,
+      padding: const EdgeInsets.symmetric(horizontal: 11),
+      decoration: BoxDecoration(
+        color: const Color(0xFFF8FAFD),
+        borderRadius: BorderRadius.circular(13),
+        border: Border.all(color: const Color(0xFFE2E9F1)),
+      ),
+      child: Row(
+        children: [
+          const Icon(
+            Icons.payments_outlined,
+            color: AppColors.primaryColor,
+            size: 18,
+          ),
+          const SizedBox(width: 8),
+          Expanded(
+            child: TextField(
+              controller: addHawalaController.amountController,
+              keyboardType: const TextInputType.numberWithOptions(
+                decimal: true,
+              ),
+              inputFormatters: <TextInputFormatter>[
+                FilteringTextInputFormatter.allow(RegExp(r'^\d*\.?\d{0,2}')),
+              ],
+              cursorColor: AppColors.primaryColor,
+              style: const TextStyle(
+                color: Color(0xFF263B54),
+                fontSize: 13.5,
+                fontWeight: FontWeight.w600,
+              ),
+              decoration: InputDecoration(
+                border: InputBorder.none,
+                enabledBorder: InputBorder.none,
+                focusedBorder: InputBorder.none,
+                hintText: languagesController.tr("ENTER_AMOUNT"),
+                hintStyle: TextStyle(
+                  color: AppColors.fontColor.withOpacity(0.72),
+                  fontSize: 13,
+                ),
+              ),
+              onChanged: (_) {
+                _recalculateFinalAmount();
+              },
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildCurrencySelector() {
+    return GestureDetector(
+      onTap: _showCurrencyDialog,
+      child: Container(
+        height: 52,
+        padding: const EdgeInsets.symmetric(horizontal: 10),
+        decoration: BoxDecoration(
+          color: const Color(0xFFF8FAFD),
+          borderRadius: BorderRadius.circular(13),
+          border: Border.all(color: const Color(0xFFE2E9F1)),
+        ),
+        child: Row(
+          children: [
+            Obx(() {
+              final rate = addHawalaController.selectedRate.value;
+              final code = ((rate?.toCurrency?.code) ?? '').toString();
+              return CurrencyFlagImage(
+                code: code.isNotEmpty
+                    ? code
+                    : addHawalaController.currency.value,
+                flagUrl: resolveCurrencyFlagFromDynamic(rate?.toCurrency),
+                width: 30,
+                height: 22,
+                borderRadius: 4,
+              );
+            }),
+            const SizedBox(width: 8),
+            Expanded(
+              child: Obx(
+                () {
+                  final rate = addHawalaController.selectedRate.value;
+                  final code = ((rate?.toCurrency?.code) ?? '').toString();
+                  final symbol = addHawalaController.currency.value;
+                  final label = code.isNotEmpty && symbol.isNotEmpty
+                      ? "$code ($symbol)"
+                      : (symbol.isNotEmpty ? symbol : languagesController.tr("CURRENCY"));
+                  return NText(
+                    text: label,
+                    color: symbol.isEmpty
+                        ? AppColors.fontColor
+                        : const Color(0xFF263B54),
+                    fontSize: 12.5,
+                    fontWeight: FontWeight.w700,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  );
+                },
+              ),
+            ),
+            const Icon(
+              Icons.keyboard_arrow_down_rounded,
+              color: AppColors.primaryColor,
+              size: 20,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildFinalAmountCard() {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.fromLTRB(13, 12, 13, 12),
+      decoration: BoxDecoration(
+        gradient: const LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [
+            Color(0xFF0C78E8),
+            AppColors.primaryColor,
+            Color(0xFF004494),
+          ],
+        ),
+        borderRadius: BorderRadius.circular(15),
+        boxShadow: [
+          BoxShadow(
+            color: AppColors.primaryColor.withOpacity(0.14),
+            blurRadius: 10,
+            offset: const Offset(0, 4),
+          ),
+        ],
+      ),
+      child: Row(
+        children: [
+          Container(
+            height: 34,
+            width: 34,
+            decoration: BoxDecoration(
+              color: Colors.white.withOpacity(0.14),
+              borderRadius: BorderRadius.circular(10),
+            ),
+            child: const Icon(
+              Icons.account_balance_wallet_outlined,
+              color: Colors.white,
+              size: 18,
+            ),
+          ),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Obx(
+              () => NText(
+                text: addHawalaController.finalAmount.value.isEmpty
+                    ? "0.00"
+                    : addHawalaController.finalAmount.value,
+                color: Colors.white,
+                fontSize: 16,
+                fontWeight: FontWeight.w800,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
+          ),
+          NText(
+            text: box.read("currency_code")?.toString() ?? "",
+            color: Colors.white.withOpacity(0.88),
+            fontSize: 11.5,
+            fontWeight: FontWeight.w700,
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildBranchSelector() {
+    return GestureDetector(
+      onTap: _showBranchDialog,
+      child: Container(
+        constraints: const BoxConstraints(minHeight: 52),
+        padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 8),
+        decoration: BoxDecoration(
+          color: const Color(0xFFF8FAFD),
+          borderRadius: BorderRadius.circular(13),
+          border: Border.all(color: const Color(0xFFE2E9F1)),
+        ),
+        child: Row(
+          children: [
+            Container(
+              height: 32,
+              width: 32,
+              decoration: BoxDecoration(
+                color: AppColors.secondaryColor,
+                borderRadius: BorderRadius.circular(9),
+              ),
+              child: const Icon(
+                Icons.location_on_outlined,
+                color: AppColors.primaryColor,
+                size: 18,
+              ),
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Obx(() {
+                final value = addHawalaController.branch.value;
+
+                return NText(
+                  text: value.isEmpty
+                      ? languagesController.tr("BRANCH")
+                      : value,
+                  color: value.isEmpty
+                      ? AppColors.fontColor
+                      : const Color(0xFF263B54),
+                  fontSize: 13,
+                  fontWeight: FontWeight.w600,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                );
+              }),
+            ),
+            const Icon(
+              Icons.keyboard_arrow_down_rounded,
+              color: AppColors.primaryColor,
+              size: 20,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildSubmitButton() {
+    return Obx(
+      () => GestureDetector(
+        onTap: addHawalaController.isLoading.value ? null : _submitHawala,
+        child: Container(
+          height: 50,
+          width: double.infinity,
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            color: addHawalaController.isLoading.value
+                ? AppColors.primaryColor.withOpacity(0.45)
+                : AppColors.primaryColor,
+            borderRadius: BorderRadius.circular(14),
+            boxShadow: addHawalaController.isLoading.value
+                ? null
+                : [
+                    BoxShadow(
+                      color: AppColors.primaryColor.withOpacity(0.18),
+                      blurRadius: 12,
+                      offset: const Offset(0, 5),
+                    ),
+                  ],
+          ),
+          child: addHawalaController.isLoading.value
+              ? Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    const SizedBox(
+                      height: 18,
+                      width: 18,
+                      child: CircularProgressIndicator(
+                        strokeWidth: 2,
+                        color: Colors.white,
+                      ),
+                    ),
+                    const SizedBox(width: 9),
+                    NText(
+                      text: languagesController.tr("PLEASE_WAIT"),
+                      color: Colors.white,
+                      fontSize: 13,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ],
+                )
+              : Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    const Icon(
+                      Icons.check_circle_outline_rounded,
+                      color: Colors.white,
+                      size: 18,
+                    ),
+                    const SizedBox(width: 7),
+                    NText(
+                      text: languagesController.tr("CONFIRM_AND_SUBMIT"),
+                      color: Colors.white,
+                      fontSize: 13.5,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ],
+                ),
+        ),
+      ),
+    );
+  }
+
+  void _recalculateFinalAmount() {
+    final selected = addHawalaController.selectedRate.value;
+
+    if (selected == null || addHawalaController.currency.value.isEmpty) {
+      addHawalaController.finalAmount.value = "0.00";
+
+      return;
+    }
+
+    final input = _toDouble(addHawalaController.amountController.text.trim());
+
+    final dAmount = _toDouble(selected.amount);
+
+    final sRate = _toDouble(selected.sellRate);
+
+    var result = 0.0;
+
+    if (dAmount > 0 && sRate > 0) {
+      result = (input / dAmount) * sRate;
+    }
+
+    addHawalaController.finalAmount.value = result.toStringAsFixed(2);
+  }
+
+  double _toDouble(dynamic value) {
+    if (value == null) {
+      return 0;
+    }
+
+    return double.tryParse(value.toString()) ?? 0;
+  }
+
+  Map<String, dynamic> _uniqueRates() {
+    final List<dynamic> rates =
+        (hawalaCurrencyController.hawalafilteredcurrency.value.data?.rates
+            as List?) ??
+        <dynamic>[];
+
+    final Map<String, dynamic> uniqueByToId = {};
+
+    for (final rate in rates) {
+      final toId = ((rate?.toCurrency?.id) ?? "").toString();
+
+      if (toId.isEmpty) {
+        continue;
+      }
+
+      uniqueByToId.putIfAbsent(toId, () => rate);
+    }
+
+    return uniqueByToId;
+  }
+
+  void _showCurrencyDialog() {
+    hawalaCurrencyController.fetchcurrency();
+
+    showDialog(
+      context: context,
+
+      builder: (dialogContext) {
+        return Dialog(
+          backgroundColor: Colors.transparent,
+
+          insetPadding: const EdgeInsets.symmetric(horizontal: 24),
+
+          child: Container(
+            constraints: const BoxConstraints(maxHeight: 430),
+
+            padding: const EdgeInsets.fromLTRB(14, 14, 14, 14),
+
+            decoration: BoxDecoration(
+              color: Colors.white,
+
+              borderRadius: BorderRadius.circular(20),
+            ),
+
+            child: Column(
+              children: [
+                Row(
+                  children: [
+                    Container(
+                      height: 38,
+
+                      width: 38,
+
+                      decoration: BoxDecoration(
+                        gradient: const LinearGradient(
+                          colors: [
+                            AppColors.primarycolor2,
+
+                            AppColors.primaryColor,
+                          ],
+                        ),
+
+                        borderRadius: BorderRadius.circular(11),
+                      ),
+
+                      child: const Icon(
+                        Icons.currency_exchange_rounded,
+
+                        color: Colors.white,
+
+                        size: 19,
+                      ),
+                    ),
+
+                    const SizedBox(width: 9),
+
+                    Expanded(
+                      child: NText(
+                        text: languagesController.tr("CURRENCY"),
+
+                        color: AppColors.primaryColor,
+
+                        fontSize: 16,
+
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+
+                    GestureDetector(
+                      onTap: () {
+                        Navigator.pop(dialogContext);
+                      },
+
+                      child: Container(
+                        height: 34,
+
+                        width: 34,
+
+                        alignment: Alignment.center,
+
+                        decoration: BoxDecoration(
+                          color: AppColors.primaryColor.withOpacity(0.05),
+
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+
+                        child: const Icon(
+                          Icons.close_rounded,
+
+                          color: AppColors.primaryColor,
+
+                          size: 19,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+
+                const SizedBox(height: 12),
+
+                Expanded(
+                  child: Obx(() {
+                    if (hawalaCurrencyController.isLoading.value) {
+                      return const Center(
+                        child: CircularProgressIndicator(
+                          color: AppColors.primaryColor,
+                        ),
+                      );
+                    }
+
+                    final uniqueRates = _uniqueRates();
+
+                    final entries = uniqueRates.entries.toList();
+
+                    if (entries.isEmpty) {
+                      return Center(
+                        child: NText(
+                          text: languagesController.tr("NO_DATA_FOUND"),
+
+                          color: AppColors.fontColor,
+
+                          fontSize: 13,
+
+                          fontWeight: FontWeight.w600,
+                        ),
+                      );
+                    }
+
+                    return ListView.separated(
+                      physics: const BouncingScrollPhysics(),
+
+                      itemCount: entries.length,
+
+                      separatorBuilder: (context, index) {
+                        return const SizedBox(height: 8);
+                      },
+
+                      itemBuilder: (context, index) {
+                        final entry = entries[index];
+
+                        final rate = entry.value;
+
+                        final symbol = ((rate?.toCurrency?.symbol) ?? "")
+                            .toString();
+
+                        final code = ((rate?.toCurrency?.code) ?? "")
+                            .toString();
+
+                        final sellRate = (rate?.sellRate ?? "").toString();
+
+                        final amount = (rate?.amount ?? "").toString();
+
+                        final isSelected =
+                            addHawalaController.currencyID.value == entry.key;
+
+                        return GestureDetector(
+                          onTap: () {
+                            addHawalaController.currencyID.value = entry.key;
+
+                            addHawalaController.currency.value = symbol;
+
+                            addHawalaController.selectedRate.value = rate;
+
+                            _recalculateFinalAmount();
+
+                            Navigator.pop(dialogContext);
+                          },
+
+                          child: Container(
+                            padding: const EdgeInsets.fromLTRB(11, 10, 11, 10),
+
+                            decoration: BoxDecoration(
+                              color: isSelected
+                                  ? AppColors.primaryColor.withOpacity(0.07)
+                                  : AppColors.primaryColor.withOpacity(0.035),
+
+                              borderRadius: BorderRadius.circular(13),
+
+                              border: Border.all(
+                                color: isSelected
+                                    ? AppColors.primaryColor
+                                    : AppColors.primaryColor.withOpacity(0.07),
+                              ),
+                            ),
+
+                            child: Row(
+                              children: [
+                                CurrencyFlagImage(
+                                  code: code,
+                                  flagUrl: resolveCurrencyFlagFromDynamic(
+                                    rate?.toCurrency,
+                                  ),
+                                  width: 34,
+                                  height: 24,
+                                  borderRadius: 5,
+                                ),
+                                const SizedBox(width: 8),
+                                Container(
+                                  height: 36,
+                                  constraints: const BoxConstraints(
+                                    minWidth: 36,
+                                  ),
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 8,
+                                  ),
+                                  alignment: Alignment.center,
+                                  decoration: BoxDecoration(
+                                    color: AppColors.primaryColor.withOpacity(
+                                      0.08,
+                                    ),
+                                    borderRadius: BorderRadius.circular(10),
+                                  ),
+                                  child: NText(
+                                    text: code.isNotEmpty ? code : symbol,
+                                    color: AppColors.primaryColor,
+                                    fontSize: 11,
+                                    fontWeight: FontWeight.w800,
+                                  ),
+                                ),
+                                const SizedBox(width: 10),
+
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+
+                                    children: [
+                                      NText(
+                                        text: code.isEmpty ? symbol : code,
+
+                                        color: AppColors.primaryColor,
+
+                                        fontSize: 13,
+
+                                        fontWeight: FontWeight.w700,
+
+                                        maxLines: 1,
+
+                                        overflow: TextOverflow.ellipsis,
+                                      ),
+
+                                      const SizedBox(height: 3),
+
+                                      NText(
+                                        text: "$amount / $sellRate",
+
+                                        color: AppColors.fontColor,
+
+                                        fontSize: 10,
+
+                                        fontWeight: FontWeight.w500,
+
+                                        maxLines: 1,
+
+                                        overflow: TextOverflow.ellipsis,
+                                      ),
+                                    ],
+                                  ),
+                                ),
+
+                                if (isSelected)
+                                  const Icon(
+                                    Icons.check_circle_rounded,
+
+                                    color: AppColors.primaryColor,
+
+                                    size: 20,
+                                  ),
+                              ],
+                            ),
+                          ),
+                        );
+                      },
+                    );
+                  }),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  void _showBranchDialog() {
+    showDialog(
+      context: context,
+
+      builder: (dialogContext) {
+        return Dialog(
+          backgroundColor: Colors.transparent,
+
+          insetPadding: const EdgeInsets.symmetric(horizontal: 24),
+
+          child: Container(
+            constraints: const BoxConstraints(maxHeight: 430),
+
+            padding: const EdgeInsets.fromLTRB(14, 14, 14, 14),
+
+            decoration: BoxDecoration(
+              color: Colors.white,
+
+              borderRadius: BorderRadius.circular(20),
+            ),
+
+            child: Column(
+              children: [
+                Row(
+                  children: [
+                    Container(
+                      height: 38,
+
+                      width: 38,
+
+                      decoration: BoxDecoration(
+                        gradient: const LinearGradient(
+                          colors: [
+                            AppColors.primarycolor2,
+
+                            AppColors.primaryColor,
+                          ],
+                        ),
+
+                        borderRadius: BorderRadius.circular(11),
+                      ),
+
+                      child: const Icon(
+                        Icons.location_on_outlined,
+
+                        color: Colors.white,
+
+                        size: 19,
+                      ),
+                    ),
+
+                    const SizedBox(width: 9),
+
+                    Expanded(
+                      child: NText(
+                        text: languagesController.tr("BRANCH"),
+
+                        color: AppColors.primaryColor,
+
+                        fontSize: 16,
+
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+
+                    GestureDetector(
+                      onTap: () {
+                        Navigator.pop(dialogContext);
+                      },
+
+                      child: Container(
+                        height: 34,
+
+                        width: 34,
+
+                        alignment: Alignment.center,
+
+                        decoration: BoxDecoration(
+                          color: AppColors.primaryColor.withOpacity(0.05),
+
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+
+                        child: const Icon(
+                          Icons.close_rounded,
+
+                          color: AppColors.primaryColor,
+
+                          size: 19,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+
+                const SizedBox(height: 12),
+
+                Expanded(
+                  child: Obx(() {
+                    if (branchController.isLoading.value) {
+                      return const Center(
+                        child: CircularProgressIndicator(
+                          color: AppColors.primaryColor,
+                        ),
+                      );
+                    }
+
+                    final branches =
+                        branchController.allbranch.value.data?.hawalabranches ??
+                        [];
+
+                    if (branches.isEmpty) {
+                      return Center(
+                        child: NText(
+                          text: languagesController.tr("NO_DATA_FOUND"),
+
+                          color: AppColors.fontColor,
+
+                          fontSize: 13,
+
+                          fontWeight: FontWeight.w600,
+                        ),
+                      );
+                    }
+
+                    return ListView.separated(
+                      physics: const BouncingScrollPhysics(),
+
+                      itemCount: branches.length,
+
+                      separatorBuilder: (context, index) {
+                        return const SizedBox(height: 8);
+                      },
+
+                      itemBuilder: (context, index) {
+                        final data = branches[index];
+
+                        final isSelected =
+                            addHawalaController.branchId.value ==
+                            data.id.toString();
+
+                        return GestureDetector(
+                          onTap: () {
+                            addHawalaController.branch.value = data.name
+                                .toString();
+
+                            addHawalaController.branchId.value = data.id
+                                .toString();
+
+                            Navigator.pop(dialogContext);
+                          },
+
+                          child: Container(
+                            padding: const EdgeInsets.fromLTRB(11, 10, 11, 10),
+
+                            decoration: BoxDecoration(
+                              color: isSelected
+                                  ? AppColors.primaryColor.withOpacity(0.07)
+                                  : AppColors.primaryColor.withOpacity(0.035),
+
+                              borderRadius: BorderRadius.circular(13),
+
+                              border: Border.all(
+                                color: isSelected
+                                    ? AppColors.primaryColor
+                                    : AppColors.primaryColor.withOpacity(0.07),
+                              ),
+                            ),
+
+                            child: Row(
+                              children: [
+                                Container(
+                                  height: 36,
+
+                                  width: 36,
+
+                                  decoration: BoxDecoration(
+                                    color: AppColors.primaryColor.withOpacity(
+                                      0.08,
+                                    ),
+
+                                    borderRadius: BorderRadius.circular(10),
+                                  ),
+
+                                  child: const Icon(
+                                    Icons.location_city_outlined,
+
+                                    color: AppColors.primaryColor,
+
+                                    size: 18,
+                                  ),
+                                ),
+
+                                const SizedBox(width: 10),
+
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+
+                                    children: [
+                                      NText(
+                                        text: data.name.toString(),
+
+                                        color: AppColors.primaryColor,
+
+                                        fontSize: 13,
+
+                                        fontWeight: FontWeight.w700,
+
+                                        maxLines: 2,
+
+                                        overflow: TextOverflow.ellipsis,
+                                      ),
+
+                                      if (data.address != null &&
+                                          data.address
+                                              .toString()
+                                              .trim()
+                                              .isNotEmpty) ...[
+                                        const SizedBox(height: 3),
+
+                                        NText(
+                                          text: data.address.toString(),
+
+                                          color: AppColors.fontColor,
+
+                                          fontSize: 10,
+
+                                          fontWeight: FontWeight.w500,
+
+                                          maxLines: 2,
+
+                                          overflow: TextOverflow.ellipsis,
+                                        ),
+                                      ],
+                                    ],
+                                  ),
+                                ),
+
+                                if (isSelected)
+                                  const Icon(
+                                    Icons.check_circle_rounded,
+
+                                    color: AppColors.primaryColor,
+
+                                    size: 20,
+                                  ),
+                              ],
+                            ),
+                          ),
+                        );
+                      },
+                    );
+                  }),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  Future<void> _submitHawala() async {
+    final hasSender = addHawalaController.senderNameController.text.isNotEmpty;
+
+    final hasReceiver =
+        addHawalaController.receiverNameController.text.isNotEmpty;
+
+    final hasAmount = addHawalaController.amountController.text.isNotEmpty;
+
+    final hasBranch = addHawalaController.branchId.value.isNotEmpty;
+
+    final hasCurrency = addHawalaController.currencyID.value.isNotEmpty;
+
+    if (!hasSender ||
+        !hasReceiver ||
+        !hasAmount ||
+        !hasBranch ||
+        !hasCurrency) {
+      Fluttertoast.showToast(
+        msg: languagesController.tr("FILL_DATA_CORRECTLY"),
+
+        toastLength: Toast.LENGTH_SHORT,
+
+        gravity: ToastGravity.TOP,
+
+        timeInSecForIosWeb: 1,
+
+        backgroundColor: Colors.red,
+
+        textColor: Colors.white,
+
+        fontSize: 16,
+      );
+
+      return;
+    }
+
+    final success = await addHawalaController.createhawala();
+
+    if (success) {
+      Get.find<Mypagecontroller>().goBack();
+    }
   }
 }

@@ -566,5 +566,14 @@
     "ACCOUNT_DEACTIVATED_MESSAGE": "تم إلغاء تفعيل حسابك. يرجى التواصل مع دعم العملاء.",
     "ACCOUNT_DEACTIVATED": "الحساب غير نشط",
     "ACCOUNT_ACCESS_RESTRICTED": "الوصول إلى الحساب مقيد",
-    "CUSTOMER_SUPPORT": "دعم العملاء"
+    "CUSTOMER_SUPPORT": "دعم العملاء",
+    "AMOUNT_CHARGED": "المبلغ المخصوم",
+    "BUNDLE_LIST_PRICE": "سعر الباقة",
+    "TRANSACTION_DESCRIPTION": "الوصف",
+    "WALLETS": "المحافظ",
+    "TRANSFER_BETWEEN_WALLETS": "تحويل بين المحافظ",
+    "WHATSAPP_CARD_FIRST_TEXT": "دعم سريع وسهل عبر WhatsApp",
+    "WHATSAPP_CARD_SECOND_TEXT": "نحن هنا للإجابة على أسئلتك وحل مشاكلك. ما عليك سوى النقر على الزر أدناه للدردشة مباشرة مع فريق الدعم لدينا على WhatsApp.",
+    "PACKAGE_INQUIRY_NOTICE": "إشعار استعلام الباقة",
+    "PLEASE_TRY_ANOTHER_NUMBER": "يرجى تجربة رقم آخر أو التحقق لاحقاً."
 }

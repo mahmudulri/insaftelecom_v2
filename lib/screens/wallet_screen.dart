@@ -21,6 +21,7 @@ import '../widgets/wallet_details_dialog.dart';
 import '../widgets/wallet_summary_dialog.dart';
 import 'wallet_setting_screen.dart';
 import 'wallet_trans_screen.dart';
+import '../helpers/currency_flag_helper.dart';
 
 // Colors are scoped to this screen and its existing presentation helpers.
 class _WalletColors {
@@ -503,16 +504,33 @@ class _WalletScreenState extends State<WalletScreen> {
                                   dropdownColor: Colors.white,
                                   borderRadius: BorderRadius.circular(16),
                                   items: wallets.map((wallet) {
+                                    final code = wallet.currency?.code ?? '';
+                                    final symbol = wallet.currency?.symbol ?? '';
                                     return DropdownMenuItem<int>(
                                       value: wallet.walletId,
-                                      child: Text(
-                                        "${wallet.currency?.code ?? ''} (${wallet.currency?.symbol ?? ''})",
-                                        overflow: TextOverflow.ellipsis,
-                                        style: const TextStyle(
-                                          fontSize: 14,
-                                          fontWeight: FontWeight.w600,
-                                          color: _WalletColors.heading,
-                                        ),
+                                      child: Row(
+                                        children: [
+                                          CurrencyFlagImage(
+                                            code: code,
+                                            flagUrl: resolveCurrencyFlagFromDynamic(
+                                              wallet.currency,
+                                            ),
+                                            width: 28,
+                                            height: 20,
+                                          ),
+                                          const SizedBox(width: 8),
+                                          Expanded(
+                                            child: Text(
+                                              "$code ($symbol)",
+                                              overflow: TextOverflow.ellipsis,
+                                              style: const TextStyle(
+                                                fontSize: 14,
+                                                fontWeight: FontWeight.w700,
+                                                color: Color(0xff101828),
+                                              ),
+                                            ),
+                                          ),
+                                        ],
                                       ),
                                     );
                                   }).toList(),
