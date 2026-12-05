@@ -567,5 +567,6 @@
     "ACCOUNT_DEACTIVATED_MESSAGE": "আপনার অ্যাকাউন্ট নিষ্ক্রিয় করা হয়েছে। অনুগ্রহ করে কাস্টমার সাপোর্টে যোগাযোগ করুন।",
     "ACCOUNT_DEACTIVATED": "অ্যাকাউন্ট নিষ্ক্রিয়",
     "ACCOUNT_ACCESS_RESTRICTED": "অ্যাকাউন্টে প্রবেশ সীমাবদ্ধ",
-    "CUSTOMER_SUPPORT": "কাস্টমার সাপোর্ট"
+    "CUSTOMER_SUPPORT": "কাস্টমার সাপোর্ট",
+    "NO_ACTIVE_WALLET_FOUND": "কোনো সক্রিয় ওয়ালেট পাওয়া যায়নি"
 }

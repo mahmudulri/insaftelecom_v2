@@ -294,7 +294,6 @@ class _HomepagesState extends State<Homepages> {
 
                           return GestureDetector(
                             onTap: () {
-                              // print(box.read("userToken"));
                               // historyController.fetchHistory();
                             },
                             child: Container(
@@ -332,7 +331,7 @@ class _HomepagesState extends State<Homepages> {
                           () => dashboardController.isLoading.value == false
                               ? GestureDetector(
                                   onTap: () {
-                                    // Keep the existing profile tap behavior.
+                                    print(box.read("userToken"));
                                   },
                                   child: Column(
                                     crossAxisAlignment:
@@ -827,13 +826,16 @@ class _HomepagesState extends State<Homepages> {
                                               9,
                                             ),
                                           ),
-                                          child: FaIcon(
-                                            box.read("language").toString() ==
-                                                    "Fa"
-                                                ? FontAwesomeIcons.chevronLeft
-                                                : FontAwesomeIcons.chevronRight,
-                                            color: _primary,
-                                            size: 13,
+                                          child: Center(
+                                            child: FaIcon(
+                                              box.read("language").toString() ==
+                                                      "Fa"
+                                                  ? FontAwesomeIcons.chevronLeft
+                                                  : FontAwesomeIcons
+                                                        .chevronRight,
+                                              color: _primary,
+                                              size: 13,
+                                            ),
                                           ),
                                         ),
                                       ],
@@ -882,7 +884,9 @@ class _HomepagesState extends State<Homepages> {
                                           vertical: 8,
                                         ),
                                         child: Text(
-                                          "No wallet found",
+                                          languagesController.tr(
+                                            "NO_ACTIVE_WALLET_FOUND",
+                                          ),
                                           style: TextStyle(
                                             fontSize: 14,
                                             fontWeight: FontWeight.w500,
@@ -1912,11 +1916,10 @@ class _HomepagesState extends State<Homepages> {
 
         SizedBox(width: 4),
 
-        NText(
-          text: symbol ?? box.read("currency_symbol")?.toString() ?? "",
-          fontSize: 10,
-          color: amountColor,
-        ),
+        // Text(
+        //   box.read("currency_code"),
+        //   style: TextStyle(fontSize: 10, color: amountColor),
+        // ),
       ],
     );
   }

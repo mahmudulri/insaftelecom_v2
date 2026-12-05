@@ -77,9 +77,9 @@ class _SplashScreenState extends State<SplashScreen>
   Future<void> checkData() async {
     if (!mounted) return;
 
-    String languageShortName = box.read("language") ?? "Fa";
+    /// Default English if no language is saved
+    final String languageShortName = box.read("language") ?? "En";
 
-    // Preserve the existing language lookup and fallback.
     final matchedLang = languagesController.alllanguagedata.firstWhere(
       (lang) => lang["name"] == languageShortName,
       orElse: () => {
@@ -95,23 +95,41 @@ class _SplashScreenState extends State<SplashScreen>
     final String region = matchedLang["region"] ?? "US";
     final String direction = matchedLang["direction"] ?? "ltr";
 
-    await box.write("language", languageShortName);
-    await box.write("language_iso", isoCode);
-    await box.write("language_region", region);
-    await box.write("direction", direction);
+    /// Save only if not already stored
+    if (box.read("language") == null) {
+      await box.write("language", languageShortName);
+    }
 
+    if (box.read("language_iso") == null) {
+      await box.write("language_iso", isoCode);
+    }
+
+    if (box.read("language_region") == null) {
+      await box.write("language_region", region);
+    }
+
+    if (box.read("direction") == null) {
+      await box.write("direction", direction);
+    }
+
+    /// Apply saved language
     languagesController.changeLanguage(languageShortName);
 
     final Locale locale = Locale(isoCode, region);
 
     if (!mounted) return;
+
     await EasyLocalization.of(context)!.setLocale(locale);
+
     if (!mounted) return;
 
+    print("🌐 Selected Language: ${box.read("language")}");
     print("🌐 API Language: ${box.read("language_iso")}");
+    print("🌐 Language Region: ${box.read("language_region")}");
+    print("🌐 Direction: ${box.read("direction")}");
 
-    // Keep the existing token check, dashboard fetch and routes.
-    if (box.read('userToken') == null) {
+    /// Check authentication
+    if (box.read("userToken") == null) {
       Get.toNamed(onboardingscreen);
     } else {
       dashboardController.fetchDashboardData();

@@ -286,6 +286,34 @@ class Payload {
   Map<String, dynamic> toJson() => {"pagination": pagination.toJson()};
 }
 
+class PackageInquiry {
+  final String? message;
+  final String? messageEn;
+  final String? messageFa;
+  final String? messageTr;
+
+  PackageInquiry({
+    this.message,
+    this.messageEn,
+    this.messageFa,
+    this.messageTr,
+  });
+
+  factory PackageInquiry.fromJson(Map<String, dynamic> json) => PackageInquiry(
+    message: json["message"],
+    messageEn: json["message_en"],
+    messageFa: json["message_fa"],
+    messageTr: json["message_tr"],
+  );
+
+  Map<String, dynamic> toJson() => {
+    if (message != null) "message": message,
+    if (messageEn != null) "message_en": messageEn,
+    if (messageFa != null) "message_fa": messageFa,
+    if (messageTr != null) "message_tr": messageTr,
+  };
+}
+
 class Pagination {
   final int? currentPage;
   final int? totalItems;

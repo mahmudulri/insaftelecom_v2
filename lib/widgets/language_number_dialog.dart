@@ -153,25 +153,33 @@ class LanguageNumberDialog extends StatelessWidget {
                                   final String languageDirection =
                                       matched["direction"] ?? "ltr";
 
-                                  /// Change your JSON language
+                                  /// Save language information
+                                  await box.write("language", languageName);
+                                  await box.write("language_iso", languageISO);
+                                  await box.write(
+                                    "direction",
+                                    languageDirection,
+                                  );
+
+                                  /// Change JSON language
                                   languagesController.changeLanguage(
                                     languageName,
                                   );
 
-                                  /// Save
-                                  box.write("language", languageName);
-
-                                  box.write("direction", languageDirection);
-
                                   /// Change EasyLocalization locale
+                                  if (!context.mounted) return;
+
                                   await EasyLocalization.of(context)!.setLocale(
                                     Locale(languageISO, languageRegion),
                                   );
 
                                   print(
-                                    "🌐 Language changed to "
-                                    "$languageName "
-                                    "($languageISO-$languageRegion)",
+                                    "🌐 Language changed to: $languageName",
+                                  );
+                                  print("🌐 Language ISO: $languageISO");
+                                  print("🌐 Language Region: $languageRegion");
+                                  print(
+                                    "🌐 Language Direction: $languageDirection",
                                   );
                                 },
                                 child: Container(

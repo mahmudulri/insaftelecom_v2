@@ -16,14 +16,14 @@ import '../global_controller/page_controller.dart';
 import '../utils/colors.dart';
 import 'recharge_screen.dart';
 
-class InternetPack extends StatefulWidget {
-  const InternetPack({super.key});
+class CountrySelection extends StatefulWidget {
+  const CountrySelection({super.key});
 
   @override
-  State<InternetPack> createState() => _InternetPackState();
+  State<CountrySelection> createState() => _CountrySelectionState();
 }
 
-class _InternetPackState extends State<InternetPack> {
+class _CountrySelectionState extends State<CountrySelection> {
   final LanguagesController languagesController =
       Get.find<LanguagesController>();
 

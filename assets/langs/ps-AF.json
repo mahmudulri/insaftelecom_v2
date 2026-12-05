@@ -567,5 +567,6 @@
     "ACCOUNT_DEACTIVATED_MESSAGE": "ستاسو حساب غیرفعال شوی دی. مهرباني وکړئ د پېرودونکو له ملاتړ سره اړیکه ونیسئ.",
     "ACCOUNT_DEACTIVATED": "حساب غیرفعال شوی",
     "ACCOUNT_ACCESS_RESTRICTED": "حساب ته لاسرسی محدود شوی",
-    "CUSTOMER_SUPPORT": "د پېرودونکو ملاتړ"
+    "CUSTOMER_SUPPORT": "د پېرودونکو ملاتړ",
+    "NO_ACTIVE_WALLET_FOUND": "هیڅ فعاله بټوه ونه موندل شوه"
 }

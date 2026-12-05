@@ -29,6 +29,7 @@ import '../controllers/conversation_controller.dart';
 import '../controllers/dashboard_controller.dart';
 import '../controllers/service_controller.dart';
 import '../global_controller/font_controller.dart';
+import '../screens/recharge_screen.dart';
 import '../widgets/default_button1.dart';
 import '../screens/country_selection.dart';
 import '../screens/credit_transfer.dart';
@@ -67,42 +68,6 @@ class _ServiceScreenState extends State<ServiceScreen> {
     ConversationController(),
   );
 
-  Future<void> refresh() async {
-    final int totalPages =
-        customhistoryController
-            .allorderlist
-            .value
-            .payload
-            ?.pagination!
-            .totalPages ??
-        0;
-    final int currentPage = customhistoryController.initialpage;
-
-    // Prevent loading more pages if we've reached the last page
-    if (currentPage >= totalPages) {
-      print(
-        "End..........................................End.....................",
-      );
-      return;
-    }
-
-    // Check if the scroll position is at the bottom
-    if (scrollController.position.pixels ==
-        scrollController.position.maxScrollExtent) {
-      customhistoryController.initialpage++;
-
-      // Prevent fetching if the next page exceeds total pages
-      if (customhistoryController.initialpage <= totalPages) {
-        print("Load More...................");
-        customhistoryController.fetchHistory();
-      } else {
-        customhistoryController.initialpage =
-            totalPages; // Reset to the last valid page
-        print("Already on the last page");
-      }
-    }
-  }
-
   @override
   void initState() {
     // TODO: implement initState
@@ -125,7 +90,6 @@ class _ServiceScreenState extends State<ServiceScreen> {
     customhistoryController.finalList.clear();
     customhistoryController.initialpage = 1;
     customhistoryController.fetchHistory();
-    scrollController.addListener(refresh);
   }
 
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
@@ -354,23 +318,55 @@ class _ServiceScreenState extends State<ServiceScreen> {
                       final data = categories[index];
 
                       return GestureDetector(
-                        onTap: () {
-                          box.write("service_category_id", data.id);
+                        onTap: () async {
+                          /// Save selected category
+                          await box.write("service_category_id", data.id);
+                          await box.write("catName", data.categoryName ?? "");
 
-                          if (data.type.toString() == "nonsocial") {
-                            mypagecontroller.openSubPage(InternetPack());
+                          /// Clear previous filters
+                          await box.write("validity_type", "");
+                          await box.write("search_tag", "");
+                          await box.write("company_id", "");
+                          await box.write("country_id", "");
+
+                          /// Reset bundle data
+                          bundleController.finalList.clear();
+                          bundleController.initialpage = 1;
+
+                          final bool requiresCountrySelection =
+                              data.requiresCountrySelection ?? false;
+
+                          final String categoryType =
+                              data.type?.trim().toLowerCase() ?? "";
+
+                          print("Category ID: ${data.id}");
+                          print("Category Name: ${data.categoryName}");
+                          print("Category Type: $categoryType");
+                          print(
+                            "Requires Country Selection: $requiresCountrySelection",
+                          );
+
+                          /// Country selection required
+                          if (requiresCountrySelection) {
+                            mypagecontroller.openSubPage(CountrySelection());
+                            return;
+                          }
+
+                          /// Country selection not required
+                          await box.write("country_id", "");
+                          await box.write("countryName", "");
+                          await box.write("enable_operator_lookup", false);
+
+                          /// Social or nonsocial
+                          if (categoryType == "nonsocial") {
+                            mypagecontroller.openSubPage(
+                              RechargeScreen(enableOperatorLookup: false),
+                            );
                           } else {
-                            box.write("validity_type", "");
-                            box.write("search_tag", "");
-                            box.write("service_category_id", data.id);
-                            box.write("country_id", "");
-                            box.write("company_id", "");
-                            bundleController.finalList.clear();
-                            bundleController.initialpage = 1;
-
                             mypagecontroller.openSubPage(SocialBundles());
                           }
                         },
+
                         child: Container(
                           decoration: BoxDecoration(
                             color: Colors.white,

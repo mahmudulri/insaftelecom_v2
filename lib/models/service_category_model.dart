@@ -13,12 +13,7 @@ class CategoriesModel {
   final String? message;
   final Data? data;
 
-  CategoriesModel({
-    this.success,
-    this.code,
-    this.message,
-    this.data,
-  });
+  CategoriesModel({this.success, this.code, this.message, this.data});
 
   factory CategoriesModel.fromJson(Map<String, dynamic> json) =>
       CategoriesModel(
@@ -29,33 +24,34 @@ class CategoriesModel {
       );
 
   Map<String, dynamic> toJson() => {
-        "success": success,
-        "code": code,
-        "message": message,
-        "data": data!.toJson(),
-      };
+    "success": success,
+    "code": code,
+    "message": message,
+    "data": data!.toJson(),
+  };
 }
 
 class Data {
   final List<Servicecategory>? servicecategories;
 
-  Data({
-    this.servicecategories,
-  });
+  Data({this.servicecategories});
 
   factory Data.fromJson(Map<String, dynamic> json) => Data(
-        servicecategories: List<Servicecategory>.from(
-            json["servicecategories"].map((x) => Servicecategory.fromJson(x))),
-      );
+    servicecategories: List<Servicecategory>.from(
+      json["servicecategories"].map((x) => Servicecategory.fromJson(x)),
+    ),
+  );
 
   Map<String, dynamic> toJson() => {
-        "servicecategories":
-            List<dynamic>.from(servicecategories!.map((x) => x.toJson())),
-      };
+    "servicecategories": List<dynamic>.from(
+      servicecategories!.map((x) => x.toJson()),
+    ),
+  };
 }
 
 class Servicecategory {
   final int? id;
+  final bool? requiresCountrySelection;
   final String? categoryName;
   final String? type;
   final dynamic categoryImageUrl;
@@ -63,6 +59,7 @@ class Servicecategory {
 
   Servicecategory({
     this.id,
+    this.requiresCountrySelection,
     this.categoryName,
     this.type,
     this.categoryImageUrl,
@@ -72,22 +69,25 @@ class Servicecategory {
   factory Servicecategory.fromJson(Map<String, dynamic> json) =>
       Servicecategory(
         id: json["id"],
+        requiresCountrySelection: json["requires_country_selection"],
         categoryName: json["category_name"],
         type: json["type"],
         categoryImageUrl: json["category_image_url"],
         services: json["services"] != null
             ? List<Service>.from(
-                json["services"].map((x) => Service.fromJson(x)))
+                json["services"].map((x) => Service.fromJson(x)),
+              )
             : [],
       );
 
   Map<String, dynamic> toJson() => {
-        "id": id,
-        "category_name": categoryName,
-        "type": type,
-        "category_image_url": categoryImageUrl,
-        "services": List<dynamic>.from(services!.map((x) => x.toJson())),
-      };
+    "id": id,
+    "requires_country_selection": requiresCountrySelection,
+    "category_name": categoryName,
+    "type": type,
+    "category_image_url": categoryImageUrl,
+    "services": List<dynamic>.from(services!.map((x) => x.toJson())),
+  };
 }
 
 // Define the Service model
@@ -96,21 +96,17 @@ class Service {
   final String? serviceCategoryId;
   final String? companyId;
 
-  Service({
-    this.id,
-    this.serviceCategoryId,
-    this.companyId,
-  });
+  Service({this.id, this.serviceCategoryId, this.companyId});
 
   factory Service.fromJson(Map<String, dynamic> json) => Service(
-        id: json["id"],
-        serviceCategoryId: json["service_category_id"],
-        companyId: json["company_id"],
-      );
+    id: json["id"],
+    serviceCategoryId: json["service_category_id"],
+    companyId: json["company_id"],
+  );
 
   Map<String, dynamic> toJson() => {
-        "id": id,
-        "service_category_id": serviceCategoryId,
-        "company_id": companyId,
-      };
+    "id": id,
+    "service_category_id": serviceCategoryId,
+    "company_id": companyId,
+  };
 }

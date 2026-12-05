@@ -565,5 +565,6 @@
     "ACCOUNT_DEACTIVATED_MESSAGE": "حساب شما غیرفعال شده است. لطفاً با پشتیبانی مشتریان تماس بگیرید.",
     "ACCOUNT_DEACTIVATED": "حساب غیرفعال شده است",
     "ACCOUNT_ACCESS_RESTRICTED": "دسترسی به حساب محدود شده است",
-    "CUSTOMER_SUPPORT": "پشتیبانی مشتریان"
+    "CUSTOMER_SUPPORT": "پشتیبانی مشتریان",
+    "NO_ACTIVE_WALLET_FOUND": "هیچ کیف پول فعالی یافت نشد"
 }

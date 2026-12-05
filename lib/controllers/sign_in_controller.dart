@@ -79,22 +79,40 @@ class SignInController extends GetxController {
 
         /// SAVE USER INFORMATION
 
+        /// SAVE USER INFORMATION
+
+        final String currencyCode =
+            userInfo["currency_preference_code"]?.toString() ??
+            currency?["code"]?.toString() ??
+            '';
+
         await box.write("userToken", token);
 
-        await box.write("currency_code", currency?["code"]);
+        await box.write("currency_code", currencyCode);
 
-        await box.write("currency_symbol", currency?["symbol"]);
+        await box.write(
+          "currency_symbol",
+          currency?["symbol"]?.toString() ?? currencyCode,
+        );
 
-        await box.write("countryID", reseller?["country_id"]);
+        await box.write("countryID", reseller?["country_id"]?.toString() ?? '');
 
         await box.write(
           "currencypreferenceID",
-          userInfo["currency_preference_id"],
+          userInfo["currency_preference_id"]?.toString() ?? '',
         );
 
-        await box.write("currencyName", currency?["name"]);
+        await box.write("currencyName", currency?["name"]?.toString() ?? '');
 
-        await box.write("resellerrate", currency?["exchange_rate_per_usd"]);
+        await box.write(
+          "resellerrate",
+          currency?["exchange_rate_per_usd"]?.toString() ?? '0',
+        );
+
+        /// VERIFY SAVED DATA
+
+        debugPrint("API Currency Code: $currencyCode");
+        debugPrint("Saved Currency Code: ${box.read('currency_code')}");
 
         /// REGISTER CURRENT FCM TOKEN
 

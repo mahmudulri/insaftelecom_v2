@@ -386,7 +386,7 @@ class _SocialBundlesState extends State<SocialBundles> {
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
                             fontWeight: FontWeight.bold,
-                            fontSize: (screenWidth * 0.045)
+                            fontSize: (screenWidth * 0.040)
                                 .clamp(14.0, 18.0)
                                 .toDouble(),
                             color: Colors.white,
@@ -448,7 +448,7 @@ class _SocialBundlesState extends State<SocialBundles> {
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
                                 style: TextStyle(
-                                  fontSize: (screenWidth * 0.045)
+                                  fontSize: (screenWidth * 0.040)
                                       .clamp(14.0, 18.0)
                                       .toDouble(),
                                   fontWeight: FontWeight.w600,
@@ -525,12 +525,14 @@ class _SocialBundlesState extends State<SocialBundles> {
                         width: double.infinity,
                         child: Obx(() {
                           final services =
-                              serviceController
-                                  .allserviceslist
-                                  .value
-                                  .data
-                                  ?.services ??
-                              [];
+                              (serviceController
+                                          .allserviceslist
+                                          .value
+                                          .data
+                                          ?.services ??
+                                      [])
+                                  .where((service) => service.company != null)
+                                  .toList();
 
                           final filteredServices = inputNumber.isEmpty
                               ? services
@@ -540,9 +542,11 @@ class _SocialBundlesState extends State<SocialBundles> {
                                       ) {
                                         final reservedDigit =
                                             code.reservedDigit ?? '';
-                                        return inputNumber.startsWith(
-                                          reservedDigit,
-                                        );
+
+                                        return reservedDigit.isNotEmpty &&
+                                            inputNumber.startsWith(
+                                              reservedDigit,
+                                            );
                                       }) ??
                                       false;
                                 }).toList();

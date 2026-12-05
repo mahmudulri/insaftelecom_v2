@@ -511,15 +511,14 @@ class _RechargeScreenState extends State<RechargeScreen> {
                           ),
                         ),
                         Spacer(),
-                        Obx(
-                          () => NText(
-                            text:
-                                " ${box.read("countryName")} ${languagesController.tr("INTERNET_PACKAGE")}",
-                            fontWeight: FontWeight.bold,
-                            fontSize: screenWidth * 0.040,
-                            color: Colors.white,
-                          ),
+                        NText(
+                          text:
+                              " ${box.read("countryName")} ${box.read("catName")}",
+                          fontWeight: FontWeight.bold,
+                          fontSize: screenWidth * 0.040,
+                          color: Colors.white,
                         ),
+
                         Spacer(),
                         GestureDetector(
                           onTap: () {
@@ -1906,9 +1905,7 @@ class _RechargeScreenState extends State<RechargeScreen> {
                                                         //   ),
                                                         // ),
                                                         Text(
-                                                          data
-                                                              .displayCurrency!
-                                                              .code
+                                                          data.currency!.code
                                                               .toString(),
                                                           style: TextStyle(
                                                             fontSize: 12,
@@ -1934,7 +1931,23 @@ class _RechargeScreenState extends State<RechargeScreen> {
                                 ),
                               )
                             : bundleController.finalList.isEmpty
-                            ? Center(child: CircularProgressIndicator())
+                            ? Center(
+                                child:
+                                    bundleController.isLoading.value ||
+                                        bundleController.isLookupLoading.value
+                                    ? const CircularProgressIndicator(
+                                        color: Colors.grey,
+                                      )
+                                    : NText(
+                                        text: languagesController.tr(
+                                          "NO_DATA_FOUND",
+                                        ),
+                                        fontSize: 14,
+                                        fontWeight: FontWeight.w500,
+                                        color: Colors.grey,
+                                        textAlign: TextAlign.center,
+                                      ),
+                              )
                             : RefreshIndicator(
                                 onRefresh: refresh,
                                 child: ListView.builder(
