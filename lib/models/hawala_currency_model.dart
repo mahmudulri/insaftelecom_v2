@@ -133,11 +133,11 @@ class Currency {
 
   factory Currency.fromJson(Map<String, dynamic> json) => Currency(
     id: json["id"],
-    name: json["name"]?.toString(),
-    code: json["code"]?.toString(),
-    symbol: json["symbol"]?.toString(),
+    name: json["name"]!.toString(),
+    code: json["code"]!.toString(),
+    symbol: json["symbol"]!.toString(),
     ignoreDigitsCount: json["ignore_digits_count"]?.toString(),
-    exchangeRatePerUsd: json["exchange_rate_per_usd"]?.toString(),
+    exchangeRatePerUsd: json["exchange_rate_per_usd"]!.toString(),
   );
 
   Map<String, dynamic> toJson() => {
