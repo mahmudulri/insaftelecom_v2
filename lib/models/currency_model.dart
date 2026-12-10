@@ -75,7 +75,7 @@ class Currency {
         name: json["name"],
         code: json["code"],
         symbol: json["symbol"],
-        exchangeRatePerUsd: json["exchange_rate_per_usd"],
+        exchangeRatePerUsd: json["exchange_rate_per_usd"]?.toString(),
       );
 
   Map<String, dynamic> toJson() => {

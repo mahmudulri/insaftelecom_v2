@@ -134,8 +134,8 @@ class Currency {
 
   factory Currency.fromJson(Map<String, dynamic> json) => Currency(
         id: json["id"] == null ? null : json["id"],
-        code: json["code"] == null ? null : json["code"],
-        symbol: json["symbol"] == null ? null : json["symbol"],
+        code: json["code"]?.toString(),
+        symbol: json["symbol"]?.toString(),
       );
 
   Map<String, dynamic> toJson() => {
@@ -232,7 +232,7 @@ class User {
 
   factory User.fromJson(Map<String, dynamic> json) => User(
         id: json["id"] == null ? null : json["id"],
-        name: json["name"] == null ? null : json["name"],
+        name: json["name"]?.toString(),
         createdAt: json["created_at"] == null
             ? null
             : DateTime.parse(json["created_at"]),

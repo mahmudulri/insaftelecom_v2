@@ -182,13 +182,15 @@ class Currency {
   });
 
   factory Currency.fromJson(Map<String, dynamic> json) => Currency(
-    id: json["id"] == null ? null : json["id"],
-    name: json["name"] == null ? null : json["name"],
-    code: json["code"] == null ? null : json["code"],
-    symbol: json["symbol"] == null ? null : json["symbol"],
-    exchangeRatePerUsd: json["exchange_rate_per_usd"] == null
+    id: json["id"] == null
         ? null
-        : json["exchange_rate_per_usd"],
+        : (json["id"] is int
+              ? json["id"] as int
+              : int.tryParse(json["id"].toString())),
+    name: json["name"]?.toString(),
+    code: json["code"]?.toString(),
+    symbol: json["symbol"]?.toString(),
+    exchangeRatePerUsd: json["exchange_rate_per_usd"]?.toString(),
   );
 
   Map<String, dynamic> toJson() => {

@@ -1,5 +1,7 @@
 import 'dart:convert';
 
+import '../helpers/json_parse.dart';
+
 DashboardDataModel dashboardDataModelFromJson(String str) =>
     DashboardDataModel.fromJson(json.decode(str));
 
@@ -16,15 +18,17 @@ class DashboardDataModel {
 
   factory DashboardDataModel.fromJson(Map<String, dynamic> json) =>
       DashboardDataModel(
-        success: json["success"],
-        message: json["message"],
-        data: Data.fromJson(json["data"]),
+        success: asBool(json["success"]),
+        message: asString(json["message"]),
+        data: json["data"] == null
+            ? null
+            : Data.fromJson(Map<String, dynamic>.from(json["data"] as Map)),
       );
 
   Map<String, dynamic> toJson() => {
     "success": success,
     "message": message,
-    "data": data!.toJson(),
+    "data": data?.toJson(),
   };
 }
 
@@ -32,18 +36,15 @@ class Data {
   final UserInfo? userInfo;
   final List<AdvertisementSlider>? advertisementSliders;
 
-  // =========================
-  // NEW WALLET FIELDS
-  // =========================
   final Wallet? activeWallet;
   final List<Wallet>? wallets;
 
-  final dynamic? balance;
-  final dynamic? loanBalance;
-  final dynamic? totalSoldAmount;
-  final dynamic? totalRevenue;
-  final dynamic? todaySale;
-  final dynamic? todayProfit;
+  final dynamic balance;
+  final dynamic loanBalance;
+  final dynamic totalSoldAmount;
+  final dynamic totalRevenue;
+  final dynamic todaySale;
+  final dynamic todayProfit;
   final String? resellerGroup;
 
   Data({
@@ -60,59 +61,43 @@ class Data {
     this.resellerGroup,
   });
 
-  factory Data.fromJson(Map<String, dynamic> json) => Data(
-    userInfo: json["user_info"] == null
-        ? null
-        : UserInfo.fromJson(json["user_info"]),
-    advertisementSliders: json["advertisement_sliders"] == null
-        ? <AdvertisementSlider>[]
-        : List<AdvertisementSlider>.from(
-            json["advertisement_sliders"].map(
-              (x) => AdvertisementSlider.fromJson(x),
-            ),
-          ),
+  factory Data.fromJson(Map<String, dynamic> json) {
+    final userInfoMap = asMap(json["user_info"]);
+    final activeWalletMap = asMap(json["active_wallet"]);
+    final walletsRaw = asList(json["wallets"]);
+    final slidersRaw = asList(json["advertisement_sliders"]);
 
-    // =========================
-    // NEW ACTIVE WALLET
-    // =========================
-    activeWallet: json["active_wallet"] == null
-        ? null
-        : Wallet.fromJson(json["active_wallet"]),
-
-    // =========================
-    // NEW WALLETS LIST
-    // =========================
-    wallets: json["wallets"] == null
-        ? null
-        : List<Wallet>.from(json["wallets"].map((x) => Wallet.fromJson(x))),
-
-    balance: json["balance"] == null ? null : json["balance"],
-    loanBalance: json["loan_balance"] == null ? null : json["loan_balance"],
-    totalSoldAmount: json["total_sold_amount"] == null
-        ? null
-        : json["total_sold_amount"],
-    totalRevenue: json["total_revenue"] == null ? null : json["total_revenue"],
-    todaySale: json["today_sale"] == null ? null : json["today_sale"],
-    todayProfit: json["today_profit"] == null ? null : json["today_profit"],
-    resellerGroup: json["reseller_group"] == null
-        ? null
-        : json["reseller_group"],
-  );
+    return Data(
+      userInfo: userInfoMap == null ? null : UserInfo.fromJson(userInfoMap),
+      advertisementSliders: slidersRaw
+          .whereType<Map>()
+          .map((x) => AdvertisementSlider.fromJson(Map<String, dynamic>.from(x)))
+          .toList(),
+      activeWallet:
+          activeWalletMap == null ? null : Wallet.fromJson(activeWalletMap),
+      wallets: walletsRaw
+          .whereType<Map>()
+          .map((x) => Wallet.fromJson(Map<String, dynamic>.from(x)))
+          .toList(),
+      balance: json["balance"],
+      loanBalance: json["loan_balance"],
+      totalSoldAmount: json["total_sold_amount"],
+      totalRevenue: json["total_revenue"],
+      todaySale: json["today_sale"],
+      todayProfit: json["today_profit"],
+      resellerGroup: asString(json["reseller_group"]),
+    );
+  }
 
   Map<String, dynamic> toJson() => {
-    "user_info": userInfo!.toJson(),
-    "advertisement_sliders": List<dynamic>.from(
-      advertisementSliders!.map((x) => x.toJson()),
-    ),
-
-    // =========================
-    // NEW WALLET FIELDS
-    // =========================
+    "user_info": userInfo?.toJson(),
+    "advertisement_sliders": advertisementSliders == null
+        ? null
+        : List<dynamic>.from(advertisementSliders!.map((x) => x.toJson())),
     "active_wallet": activeWallet?.toJson(),
     "wallets": wallets == null
         ? null
         : List<dynamic>.from(wallets!.map((x) => x.toJson())),
-
     "balance": balance,
     "loan_balance": loanBalance,
     "total_sold_amount": totalSoldAmount,
@@ -123,15 +108,8 @@ class Data {
   };
 }
 
-// ============================================================
-// WALLET
-// Used for both:
-// active_wallet
-// wallets
-// ============================================================
-
 class Wallet {
-  final dynamic? walletId;
+  final dynamic walletId;
   final Currency? currency;
   final String? balance;
   final String? payment;
@@ -159,32 +137,25 @@ class Wallet {
     this.report,
   });
 
-  factory Wallet.fromJson(Map<String, dynamic> json) => Wallet(
-    walletId: json["wallet_id"] == null ? null : json["wallet_id"],
-    currency: json["currency"] == null
-        ? null
-        : Currency.fromJson(json["currency"]),
-    balance: json["balance"] == null ? null : json["balance"],
-    payment: json["payment"] == null ? null : json["payment"],
-    availablePayment: json["available_payment"] == null
-        ? null
-        : json["available_payment"],
-    outstandingLoan: json["outstanding_loan"] == null
-        ? null
-        : json["outstanding_loan"],
-    earningBalance: json["earning_balance"] == null
-        ? null
-        : json["earning_balance"],
-    totalHawalaSent: json["total_hawala_sent"] == null
-        ? null
-        : json["total_hawala_sent"],
-    totalHawalaReceived: json["total_hawala_received"] == null
-        ? null
-        : json["total_hawala_received"],
-    isDefault: json["is_default"] == null ? null : json["is_default"],
-    isActive: json["is_active"] == null ? null : json["is_active"],
-    report: json["report"] == null ? null : Report.fromJson(json["report"]),
-  );
+  factory Wallet.fromJson(Map<String, dynamic> json) {
+    final currencyMap = asMap(json["currency"]);
+    final reportMap = asMap(json["report"]);
+
+    return Wallet(
+      walletId: json["wallet_id"],
+      currency: currencyMap == null ? null : Currency.fromJson(currencyMap),
+      balance: asString(json["balance"]),
+      payment: asString(json["payment"]),
+      availablePayment: asString(json["available_payment"]),
+      outstandingLoan: asString(json["outstanding_loan"]),
+      earningBalance: asString(json["earning_balance"]),
+      totalHawalaSent: asString(json["total_hawala_sent"]),
+      totalHawalaReceived: asString(json["total_hawala_received"]),
+      isDefault: asBool(json["is_default"]),
+      isActive: asBool(json["is_active"]),
+      report: reportMap == null ? null : Report.fromJson(reportMap),
+    );
+  }
 
   Map<String, dynamic> toJson() => {
     "wallet_id": walletId,
@@ -202,16 +173,13 @@ class Wallet {
   };
 }
 
-// ============================================================
-// CURRENCY
-// ============================================================
-
 class Currency {
-  final dynamic? id;
+  final dynamic id;
   final String? code;
   final String? symbol;
   final String? name;
   final String? exchangeRatePerUsd;
+  final String? flagImageUrl;
 
   Currency({
     this.id,
@@ -219,16 +187,18 @@ class Currency {
     this.symbol,
     this.name,
     this.exchangeRatePerUsd,
+    this.flagImageUrl,
   });
 
   factory Currency.fromJson(Map<String, dynamic> json) => Currency(
-    id: json["id"] == null ? null : json["id"],
-    code: json["code"] == null ? null : json["code"],
-    symbol: json["symbol"] == null ? null : json["symbol"],
-    name: json["name"] == null ? null : json["name"],
-    exchangeRatePerUsd: json["exchange_rate_per_usd"] == null
-        ? null
-        : json["exchange_rate_per_usd"],
+    id: json["id"],
+    code: asString(json["code"]),
+    symbol: asString(json["symbol"]),
+    name: asString(json["name"]),
+    exchangeRatePerUsd: asString(
+      json["exchange_rate_per_usd"] ?? json["exchange_rate"],
+    ),
+    flagImageUrl: asString(json["flag_image_url"]),
   );
 
   Map<String, dynamic> toJson() => {
@@ -237,20 +207,17 @@ class Currency {
     "symbol": symbol,
     "name": name,
     "exchange_rate_per_usd": exchangeRatePerUsd,
+    "flag_image_url": flagImageUrl,
   };
 }
 
-// ============================================================
-// WALLET REPORT
-// ============================================================
-
 class Report {
-  final dynamic? totalOrders;
-  final dynamic? todayOrders;
-  final dynamic? totalSale;
-  final dynamic? totalProfit;
-  final dynamic? todaySale;
-  final dynamic? todayProfit;
+  final dynamic totalOrders;
+  final dynamic todayOrders;
+  final dynamic totalSale;
+  final dynamic totalProfit;
+  final dynamic todaySale;
+  final dynamic todayProfit;
   final Currency? reportingCurrency;
 
   Report({
@@ -263,17 +230,19 @@ class Report {
     this.reportingCurrency,
   });
 
-  factory Report.fromJson(Map<String, dynamic> json) => Report(
-    totalOrders: json["total_orders"] == null ? null : json["total_orders"],
-    todayOrders: json["today_orders"] == null ? null : json["today_orders"],
-    totalSale: json["total_sale"] == null ? null : json["total_sale"],
-    totalProfit: json["total_profit"] == null ? null : json["total_profit"],
-    todaySale: json["today_sale"] == null ? null : json["today_sale"],
-    todayProfit: json["today_profit"] == null ? null : json["today_profit"],
-    reportingCurrency: json["reporting_currency"] == null
-        ? null
-        : Currency.fromJson(json["reporting_currency"]),
-  );
+  factory Report.fromJson(Map<String, dynamic> json) {
+    final reportingMap = asMap(json["reporting_currency"]);
+    return Report(
+      totalOrders: json["total_orders"],
+      todayOrders: json["today_orders"],
+      totalSale: json["total_sale"],
+      totalProfit: json["total_profit"],
+      todaySale: json["today_sale"],
+      todayProfit: json["today_profit"],
+      reportingCurrency:
+          reportingMap == null ? null : Currency.fromJson(reportingMap),
+    );
+  }
 
   Map<String, dynamic> toJson() => {
     "total_orders": totalOrders,
@@ -287,7 +256,7 @@ class Report {
 }
 
 class AdvertisementSlider {
-  final dynamic? id;
+  final dynamic id;
   final String? advertisementTitle;
   final String? adSliderImageUrl;
 
@@ -300,12 +269,8 @@ class AdvertisementSlider {
   factory AdvertisementSlider.fromJson(Map<String, dynamic> json) =>
       AdvertisementSlider(
         id: json["id"],
-        advertisementTitle: json["advertisement_title"] == null
-            ? null
-            : json["advertisement_title"],
-        adSliderImageUrl: json["ad_slider_image_url"] == null
-            ? null
-            : json["ad_slider_image_url"],
+        advertisementTitle: asString(json["advertisement_title"]),
+        adSliderImageUrl: asString(json["ad_slider_image_url"]),
       );
 
   Map<String, dynamic> toJson() => {
@@ -316,8 +281,8 @@ class AdvertisementSlider {
 }
 
 class UserInfo {
-  final dynamic? id;
-  final dynamic? userId;
+  final dynamic id;
+  final dynamic userId;
 
   final String? resellerName;
   final String? contactName;
@@ -326,13 +291,13 @@ class UserInfo {
   final String? profileImageUrl;
   final String? email;
   final String? phone;
-  final dynamic? countryId;
-  final dynamic? provinceId;
-  final dynamic? districtsId;
-  final dynamic? isResellerVerified;
-  final dynamic? status;
-  final dynamic? balance;
-  final dynamic? loanBalance;
+  final dynamic countryId;
+  final dynamic provinceId;
+  final dynamic districtsId;
+  final dynamic isResellerVerified;
+  final dynamic status;
+  final dynamic balance;
+  final dynamic loanBalance;
   final String? totalearning;
 
   UserInfo({
@@ -355,28 +320,22 @@ class UserInfo {
   });
 
   factory UserInfo.fromJson(Map<String, dynamic> json) => UserInfo(
-    id: json["id"] == null ? null : json["id"],
-    userId: json["user_id"] == null ? null : json["user_id"],
-    resellerName: json["reseller_name"] == null ? null : json["reseller_name"],
-    contactName: json["contact_name"] == null ? null : json["contact_name"],
-    resellerType: json["reseller_type"] == null ? null : json["reseller_type"],
-    profileImageUrl: json["profile_image_url"] == null
-        ? null
-        : json["profile_image_url"],
-    email: json["email"] == null ? null : json["email"],
-    phone: json["phone"] == null ? null : json["phone"],
-    countryId: json["country_id"] == null ? null : json["country_id"],
-    provinceId: json["province_id"] == null ? null : json["province_id"],
-    districtsId: json["districts_id"] == null ? null : json["districts_id"],
-    isResellerVerified: json["is_reseller_verified"] == null
-        ? null
-        : json["is_reseller_verified"],
-    status: json["status"] == null ? null : json["status"],
-    balance: json["balance"] == null ? null : json["balance"],
-    loanBalance: json["loan_balance"] == null ? null : json["loan_balance"],
-    totalearning: json["total_earning_balance"] == null
-        ? null
-        : json["total_earning_balance"],
+    id: json["id"],
+    userId: json["user_id"],
+    resellerName: asString(json["reseller_name"]),
+    contactName: asString(json["contact_name"]),
+    resellerType: asString(json["reseller_type"]),
+    profileImageUrl: asString(json["profile_image_url"]),
+    email: asString(json["email"]),
+    phone: asString(json["phone"]),
+    countryId: json["country_id"],
+    provinceId: json["province_id"],
+    districtsId: json["districts_id"],
+    isResellerVerified: json["is_reseller_verified"],
+    status: json["status"],
+    balance: json["balance"],
+    loanBalance: json["loan_balance"],
+    totalearning: asString(json["total_earning_balance"]),
   );
 
   Map<String, dynamic> toJson() => {

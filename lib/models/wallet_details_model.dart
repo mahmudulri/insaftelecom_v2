@@ -24,7 +24,7 @@ class WalletDetailsModel {
   factory WalletDetailsModel.fromJson(Map<String, dynamic> json) =>
       WalletDetailsModel(
         success: json["success"] == null ? null : json["success"],
-        code: json["code"] == null ? null : json["code"],
+        code: json["code"]?.toString(),
         message: json["message"] == null ? null : json["message"],
         data: json["data"] == null ? null : Data.fromJson(json["data"]),
         payload: json["payload"] == null
@@ -194,8 +194,8 @@ class Currency {
 
   factory Currency.fromJson(Map<String, dynamic> json) => Currency(
     id: json["id"] == null ? null : json["id"],
-    code: json["code"] == null ? null : json["code"],
-    symbol: json["symbol"] == null ? null : json["symbol"],
+    code: json["code"]?.toString(),
+    symbol: json["symbol"]?.toString(),
   );
 
   Map<String, dynamic> toJson() => {"id": id, "code": code, "symbol": symbol};
