@@ -19,6 +19,7 @@ import '../controllers/sign_in_controller.dart';
 import '../global_controller/font_controller.dart';
 import '../global_controller/languages_controller.dart';
 import '../global_controller/page_controller.dart';
+import '../helpers/money_currency.dart';
 import '../utils/colors.dart';
 import '../widgets/authtextfield.dart';
 import '../widgets/bottomsheet.dart';
@@ -619,7 +620,7 @@ class _HawalaScreenState extends State<HawalaScreen> {
                                 ),
                               ),
                               Text(
-                                box.read("currency_code"),
+                                MoneyCurrency.activeWalletCurrencyCode(),
                                 style: TextStyle(
                                   color: Colors.white,
                                   fontFamily:

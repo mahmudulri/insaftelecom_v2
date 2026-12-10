@@ -61,10 +61,16 @@ class Data {
   });
 
   factory Data.fromJson(Map<String, dynamic> json) => Data(
-    userInfo: UserInfo.fromJson(json["user_info"]),
-    advertisementSliders: List<AdvertisementSlider>.from(
-      json["advertisement_sliders"].map((x) => AdvertisementSlider.fromJson(x)),
-    ),
+    userInfo: json["user_info"] == null
+        ? null
+        : UserInfo.fromJson(json["user_info"]),
+    advertisementSliders: json["advertisement_sliders"] == null
+        ? <AdvertisementSlider>[]
+        : List<AdvertisementSlider>.from(
+            json["advertisement_sliders"].map(
+              (x) => AdvertisementSlider.fromJson(x),
+            ),
+          ),
 
     // =========================
     // NEW ACTIVE WALLET

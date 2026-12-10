@@ -52,9 +52,15 @@ class Bundle {
   final String? adminBuyingPrice;
   final String? buyingPrice;
   final String? sellingPrice;
+  final String? originalBuyingPrice;
+  final bool? hasDiscount;
+  final String? priceDisplayMode;
 
   final Service? service;
   final Currency? currency;
+  /// Current API key for display amounts.
+  final DisplayCurrency? priceCurrency;
+  /// Legacy alias; prefer [priceCurrency].
   final DisplayCurrency? displayCurrency;
 
   Bundle({
@@ -66,46 +72,78 @@ class Bundle {
     this.adminBuyingPrice,
     this.buyingPrice,
     this.sellingPrice,
+    this.originalBuyingPrice,
+    this.hasDiscount,
+    this.priceDisplayMode,
     this.service,
     this.currency,
+    this.priceCurrency,
     this.displayCurrency,
   });
 
-  String get currencyCode => displayCurrency?.code ?? currency?.code ?? '';
+  String get currencyCode =>
+      priceCurrency?.code ?? displayCurrency?.code ?? currency?.code ?? '';
 
   String get currencySymbol =>
-      displayCurrency?.symbol ?? currency?.symbol ?? currency?.code ?? '';
+      priceCurrency?.symbol ??
+      displayCurrency?.symbol ??
+      currency?.symbol ??
+      currency?.code ??
+      '';
 
-  String get currencyName => displayCurrency?.name ?? currency?.name ?? '';
+  String get currencyName =>
+      priceCurrency?.name ?? displayCurrency?.name ?? currency?.name ?? '';
 
   String get currencyExchangeRate =>
-      displayCurrency?.exchangeRatePerUsd ?? currency?.exchangeRatePerUsd ?? '';
+      priceCurrency?.exchangeRatePerUsd ??
+      displayCurrency?.exchangeRatePerUsd ??
+      currency?.exchangeRatePerUsd ??
+      '';
 
-  factory Bundle.fromJson(Map<String, dynamic> json) => Bundle(
-    id: json["id"] == null ? null : json["id"],
-    bundleCode: json["bundle_code"] == null ? null : json["bundle_code"],
-    bundleTitle: json["bundle_title"] == null ? null : json["bundle_title"],
-    bundleDescription: json["bundle_description"] == null
+  factory Bundle.fromJson(Map<String, dynamic> json) {
+    final DisplayCurrency? priceCur = json["price_currency"] == null
         ? null
-        : json["bundle_description"],
-    validityType: json["validity_type"] == null ? null : json["validity_type"],
-    adminBuyingPrice: json["admin_buying_price"] == null
+        : DisplayCurrency.fromJson(json["price_currency"]);
+    final DisplayCurrency? displayCur = json["display_currency"] == null
         ? null
-        : json["admin_buying_price"].toString(),
-    buyingPrice: json["buying_price"] == null
-        ? null
-        : json["buying_price"].toString(),
-    sellingPrice: json["selling_price"] == null
-        ? null
-        : json["selling_price"].toString(),
-    service: json["service"] == null ? null : Service.fromJson(json["service"]),
-    currency: json["currency"] == null
-        ? null
-        : Currency.fromJson(json["currency"]),
-    displayCurrency: json["display_currency"] == null
-        ? null
-        : DisplayCurrency.fromJson(json["display_currency"]),
-  );
+        : DisplayCurrency.fromJson(json["display_currency"]);
+
+    return Bundle(
+      id: json["id"] == null ? null : json["id"],
+      bundleCode: json["bundle_code"] == null ? null : json["bundle_code"],
+      bundleTitle: json["bundle_title"] == null ? null : json["bundle_title"],
+      bundleDescription: json["bundle_description"] == null
+          ? null
+          : json["bundle_description"],
+      validityType:
+          json["validity_type"] == null ? null : json["validity_type"],
+      adminBuyingPrice: json["admin_buying_price"] == null
+          ? null
+          : json["admin_buying_price"].toString(),
+      buyingPrice: json["buying_price"] == null
+          ? null
+          : json["buying_price"].toString(),
+      sellingPrice: json["selling_price"] == null
+          ? null
+          : json["selling_price"].toString(),
+      originalBuyingPrice: json["original_buying_price"] == null
+          ? null
+          : json["original_buying_price"].toString(),
+      hasDiscount: json["has_discount"] == null
+          ? null
+          : json["has_discount"] is bool
+          ? json["has_discount"]
+          : json["has_discount"].toString().toLowerCase() == "true",
+      priceDisplayMode: json["price_display_mode"]?.toString(),
+      service:
+          json["service"] == null ? null : Service.fromJson(json["service"]),
+      currency: json["currency"] == null
+          ? null
+          : Currency.fromJson(json["currency"]),
+      priceCurrency: priceCur ?? displayCur,
+      displayCurrency: displayCur ?? priceCur,
+    );
+  }
 
   Map<String, dynamic> toJson() => {
     "id": id,
@@ -116,8 +154,12 @@ class Bundle {
     "admin_buying_price": adminBuyingPrice,
     "buying_price": buyingPrice,
     "selling_price": sellingPrice,
+    "original_buying_price": originalBuyingPrice,
+    "has_discount": hasDiscount,
+    "price_display_mode": priceDisplayMode,
     "service": service?.toJson(),
     "currency": currency?.toJson(),
+    "price_currency": priceCurrency?.toJson(),
     "display_currency": displayCurrency?.toJson(),
   };
 }

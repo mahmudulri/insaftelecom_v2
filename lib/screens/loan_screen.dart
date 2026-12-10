@@ -19,6 +19,7 @@ import '../global_controller/font_controller.dart';
 import '../widgets/custom_text.dart';
 import '../widgets/drawer.dart';
 import 'create_payments_screen.dart';
+import '../helpers/money_currency.dart';
 
 class RequestLoanScreen extends StatefulWidget {
   const RequestLoanScreen({super.key});
@@ -243,7 +244,7 @@ class _RequestLoanScreenState extends State<RequestLoanScreen> {
                                                 ),
                                               ),
                                               NText(
-                                                text: box.read("currency_code"),
+                                                text: MoneyCurrency.activeWalletCurrencyCode(),
                                                 color: Colors.grey.shade600,
                                                 fontWeight: FontWeight.w500,
                                                 fontSize: 12,

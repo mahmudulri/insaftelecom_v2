@@ -26,8 +26,10 @@ import '../controllers/conversation_controller.dart';
 import '../controllers/custom_recharge_controller.dart';
 import '../controllers/history_controller.dart';
 import '../controllers/slider_controller.dart';
+import '../controllers/switch_active_wallet_controller.dart';
 import '../global_controller/balance_controller.dart';
 import '../global_controller/page_controller.dart';
+import '../helpers/money_currency.dart';
 import '../screens/order_details_screen.dart';
 import '../utils/colors.dart';
 import '../widgets/drawer.dart';
@@ -191,7 +193,14 @@ class _HomepagesState extends State<Homepages> {
     _dashboardLoadingWorker = ever<bool>(dashboardController.isLoading, (
       loading,
     ) {
-      if (loading) _selectedDashboardWalletKey.value = null;
+      if (loading) {
+        _selectedDashboardWalletKey.value = null;
+        return;
+      }
+      final active = dashboardController.alldashboardData.value.data?.activeWallet;
+      if (active?.walletId != null) {
+        _selectedDashboardWalletKey.value = active!.walletId!.toString();
+      }
     });
 
     SystemChrome.setSystemUIOverlayStyle(
@@ -1015,12 +1024,38 @@ class _HomepagesState extends State<Homepages> {
                                           ),
                                         );
                                       }).toList(),
-                                      onChanged: (value) {
-                                        if (value != null) {
-                                          final wallet = wallets[value];
+                                      onChanged: (value) async {
+                                        if (value == null) return;
+                                        final wallet = wallets[value];
+                                        final walletId = wallet.walletId;
+                                        if (walletId == null) return;
+
+                                        final previousKey =
+                                            _selectedDashboardWalletKey.value;
+                                        _selectedDashboardWalletKey.value =
+                                            walletId.toString();
+
+                                        final switchController =
+                                            Get.isRegistered<
+                                                SwitchActiveWalletController>()
+                                            ? Get.find<
+                                                SwitchActiveWalletController>()
+                                            : Get.put(
+                                                SwitchActiveWalletController(),
+                                              );
+
+                                        final ok = await switchController
+                                            .switchActiveWallet(
+                                              walletId: walletId,
+                                            );
+
+                                        if (!ok) {
                                           _selectedDashboardWalletKey.value =
-                                              wallet.walletId?.toString() ??
-                                              wallet.currency?.code;
+                                              previousKey;
+                                          Get.snackbar(
+                                            languagesController.tr("ERROR"),
+                                            switchController.responseMessage,
+                                          );
                                         }
                                       },
                                     );
@@ -1634,6 +1669,8 @@ class _HomepagesState extends State<Homepages> {
           itemCount: historyController.finalList.length,
           itemBuilder: (context, index) {
             final data = historyController.finalList[index];
+            final sellAmount = MoneyCurrency.sellAmountOf(data) ?? '';
+            final sellCurrency = MoneyCurrency.sellCurrencyOf(data) ?? '';
             return GestureDetector(
               onTap: () {
                 Navigator.push(
@@ -1648,7 +1685,7 @@ class _HomepagesState extends State<Homepages> {
                       bundleTitle: data.bundle!.bundleTitle!.toString(),
                       rechargebleAccount: data.rechargebleAccount!.toString(),
                       validityType: data.bundle?.validityType?.toString() ?? "",
-                      sellingPrice: data.bundle!.sellingPrice.toString(),
+                      sellingPrice: sellAmount,
                       orderID: data.id!.toString(),
                       resellerName: dashboardController
                           .alldashboardData
@@ -1666,7 +1703,7 @@ class _HomepagesState extends State<Homepages> {
                           .toString(),
                       companyLogo: data.bundle!.service!.company!.companyLogo
                           .toString(),
-                      currencyCode: data.chargedCurrency!.code.toString(),
+                      currencyCode: sellCurrency,
                     ),
                   ),
                 );
@@ -1752,7 +1789,7 @@ class _HomepagesState extends State<Homepages> {
                         children: [
                           Flexible(
                             child: NText(
-                              text: data.bundle!.sellingPrice.toString(),
+                              text: sellAmount,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               fontSize: 11.5,
@@ -1780,7 +1817,7 @@ class _HomepagesState extends State<Homepages> {
                               ),
                             ),
                             child: Text(
-                              data.chargedCurrency!.code.toString(),
+                              sellCurrency,
                               maxLines: 1,
                               style: TextStyle(
                                 fontSize: 10,
@@ -1914,12 +1951,13 @@ class _HomepagesState extends State<Homepages> {
           fontSize: 16,
         ),
 
-        SizedBox(width: 4),
-
-        // Text(
-        //   box.read("currency_code"),
-        //   style: TextStyle(fontSize: 10, color: amountColor),
-        // ),
+        if (symbol != null && symbol.trim().isNotEmpty) ...[
+          SizedBox(width: 4),
+          Text(
+            symbol,
+            style: TextStyle(fontSize: 11, color: amountColor, fontWeight: FontWeight.w600),
+          ),
+        ],
       ],
     );
   }

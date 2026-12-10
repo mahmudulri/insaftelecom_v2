@@ -22,6 +22,7 @@ import '../helpers/share_image_helper.dart';
 import 'base_screen.dart';
 import '../utils/colors.dart';
 import '../widgets/custom_text.dart';
+import '../helpers/money_currency.dart';
 
 class ResultScreen extends StatefulWidget {
   @override
@@ -369,7 +370,7 @@ class _ResultScreenState extends State<ResultScreen> {
                                           Row(
                                             children: [
                                               NText(
-                                                text: box.read("currency_code"),
+                                                text: MoneyCurrency.activeWalletCurrencyCode(),
                                                 fontSize: 14,
                                                 color: Colors.grey,
                                                 fontWeight: FontWeight.w600,

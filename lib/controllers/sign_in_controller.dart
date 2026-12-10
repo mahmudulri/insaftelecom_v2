@@ -86,14 +86,22 @@ class SignInController extends GetxController {
             currency?["code"]?.toString() ??
             '';
 
+        // Prefer preference-aligned symbol/name when API embeds preference currency.
+        final String currencySymbol =
+            userInfo["currency_preference_symbol"]?.toString() ??
+            currency?["symbol"]?.toString() ??
+            currencyCode;
+        final String currencyName =
+            userInfo["currency_preference_name"]?.toString() ??
+            currency?["name"]?.toString() ??
+            '';
+
         await box.write("userToken", token);
 
         await box.write("currency_code", currencyCode);
+        await box.write("currency_preference_code", currencyCode);
 
-        await box.write(
-          "currency_symbol",
-          currency?["symbol"]?.toString() ?? currencyCode,
-        );
+        await box.write("currency_symbol", currencySymbol);
 
         await box.write("countryID", reseller?["country_id"]?.toString() ?? '');
 
@@ -102,7 +110,7 @@ class SignInController extends GetxController {
           userInfo["currency_preference_id"]?.toString() ?? '',
         );
 
-        await box.write("currencyName", currency?["name"]?.toString() ?? '');
+        await box.write("currencyName", currencyName);
 
         await box.write(
           "resellerrate",

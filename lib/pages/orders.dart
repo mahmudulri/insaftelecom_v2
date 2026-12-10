@@ -18,6 +18,7 @@ import 'package:insaftelecom/widgets/drawer.dart';
 import '../controllers/drawer_controller.dart';
 import '../global_controller/page_controller.dart';
 import '../helpers/capture_image_helper.dart';
+import '../helpers/money_currency.dart';
 import '../helpers/share_image_helper.dart';
 import '../screens/order_details_screen.dart';
 import 'homepages.dart';
@@ -558,14 +559,9 @@ class _OrdersState extends State<Orders> {
                                                       .bundle!
                                                       .validityType!
                                                       .toString(),
-                                                  sellingPrice: data
-                                                      .bundle!
-                                                      .sellingPrice
-                                                      .toString(),
-                                                  buyingPrice: data
-                                                      .bundle!
-                                                      .buyingPrice
-                                                      .toString(),
+                                                  sellingPrice: MoneyCurrency.sellAmountOf(data) ?? '',
+                                                  buyingPrice: MoneyCurrency.buyAmountOf(data) ?? '',
+                                                  currencyCode: MoneyCurrency.sellCurrencyOf(data),
                                                   orderID: data.id!.toString(),
                                                   resellerName:
                                                       dashboardController
@@ -882,12 +878,10 @@ class _OrdersState extends State<Orders> {
                                                                       decimalDigits:
                                                                           2,
                                                                     ).format(
-                                                                      double.parse(
-                                                                        data
-                                                                            .bundle!
-                                                                            .buyingPrice
-                                                                            .toString(),
-                                                                      ),
+                                                                      double.tryParse(
+                                                                            MoneyCurrency.buyAmountOf(data) ?? '0',
+                                                                          ) ??
+                                                                          0,
                                                                     ),
                                                                 color: Colors
                                                                     .grey
@@ -914,10 +908,7 @@ class _OrdersState extends State<Orders> {
                                                               //           .w600,
                                                               // ),
                                                               NText(
-                                                                text: data
-                                                                    .chargedCurrency
-                                                                    .code
-                                                                    .toString(),
+                                                                text: MoneyCurrency.buyCurrencyOf(data) ?? '',
                                                               ),
                                                             ],
                                                           ),
@@ -950,12 +941,10 @@ class _OrdersState extends State<Orders> {
                                                                       decimalDigits:
                                                                           2,
                                                                     ).format(
-                                                                      double.parse(
-                                                                        data
-                                                                            .bundle!
-                                                                            .sellingPrice
-                                                                            .toString(),
-                                                                      ),
+                                                                      double.tryParse(
+                                                                            MoneyCurrency.sellAmountOf(data) ?? '0',
+                                                                          ) ??
+                                                                          0,
                                                                     ),
                                                                 color: Colors
                                                                     .grey
@@ -971,10 +960,7 @@ class _OrdersState extends State<Orders> {
                                                                 width: 5,
                                                               ),
                                                               NText(
-                                                                text: data
-                                                                    .chargedCurrency
-                                                                    .code
-                                                                    .toString(),
+                                                                text: MoneyCurrency.sellCurrencyOf(data) ?? '',
                                                               ),
                                                             ],
                                                           ),
@@ -1045,14 +1031,9 @@ class _OrdersState extends State<Orders> {
                                                       .bundle!
                                                       .validityType!
                                                       .toString(),
-                                                  sellingPrice: data
-                                                      .bundle!
-                                                      .sellingPrice
-                                                      .toString(),
-                                                  buyingPrice: data
-                                                      .bundle!
-                                                      .buyingPrice
-                                                      .toString(),
+                                                  sellingPrice: MoneyCurrency.sellAmountOf(data) ?? '',
+                                                  buyingPrice: MoneyCurrency.buyAmountOf(data) ?? '',
+                                                  currencyCode: MoneyCurrency.sellCurrencyOf(data),
                                                   orderID: data.id!.toString(),
                                                   resellerName:
                                                       dashboardController
@@ -1369,12 +1350,10 @@ class _OrdersState extends State<Orders> {
                                                                       decimalDigits:
                                                                           2,
                                                                     ).format(
-                                                                      double.parse(
-                                                                        data
-                                                                            .bundle!
-                                                                            .buyingPrice
-                                                                            .toString(),
-                                                                      ),
+                                                                      double.tryParse(
+                                                                            MoneyCurrency.buyAmountOf(data) ?? '0',
+                                                                          ) ??
+                                                                          0,
                                                                     ),
                                                                 color: Colors
                                                                     .grey
@@ -1401,10 +1380,7 @@ class _OrdersState extends State<Orders> {
                                                               //           .w600,
                                                               // ),
                                                               NText(
-                                                                text: data
-                                                                    .chargedCurrency
-                                                                    .code
-                                                                    .toString(),
+                                                                text: MoneyCurrency.buyCurrencyOf(data) ?? '',
                                                               ),
                                                             ],
                                                           ),
@@ -1437,12 +1413,10 @@ class _OrdersState extends State<Orders> {
                                                                       decimalDigits:
                                                                           2,
                                                                     ).format(
-                                                                      double.parse(
-                                                                        data
-                                                                            .bundle!
-                                                                            .sellingPrice
-                                                                            .toString(),
-                                                                      ),
+                                                                      double.tryParse(
+                                                                            MoneyCurrency.sellAmountOf(data) ?? '0',
+                                                                          ) ??
+                                                                          0,
                                                                     ),
                                                                 color: Colors
                                                                     .grey
@@ -1458,10 +1432,7 @@ class _OrdersState extends State<Orders> {
                                                                 width: 5,
                                                               ),
                                                               NText(
-                                                                text: data
-                                                                    .chargedCurrency
-                                                                    .code
-                                                                    .toString(),
+                                                                text: MoneyCurrency.sellCurrencyOf(data) ?? '',
                                                               ),
                                                             ],
                                                           ),
@@ -1500,6 +1471,7 @@ class DetailsDialog extends StatelessWidget {
     this.bundletitle,
     this.phoneNumber,
     this.sellingPrice,
+    this.currencyCode,
     this.orderId,
     this.imagelink,
     this.date,
@@ -1509,6 +1481,7 @@ class DetailsDialog extends StatelessWidget {
   String? bundletitle;
   String? phoneNumber;
   String? sellingPrice;
+  String? currencyCode;
   String? orderId;
   String? imagelink;
   String? date;
@@ -1647,7 +1620,7 @@ class DetailsDialog extends StatelessWidget {
                               ),
                               SizedBox(width: 5),
                               Text(
-                                box.read("currency_code"),
+                                currencyCode ?? MoneyCurrency.activeWalletCurrencyCode(),
                                 style: TextStyle(
                                   fontSize: 10,
                                   color: Colors.grey,

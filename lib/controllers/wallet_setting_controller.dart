@@ -1,6 +1,8 @@
 import 'package:get/get.dart';
+import 'package:get_storage/get_storage.dart';
 import '../models/walletsettings_model.dart';
 import '../services/wallet_setting_service.dart';
+import 'bundle_controller.dart';
 
 class WalletSettingController extends GetxController {
   final WalletSettingsApi _walletSettingsApi = WalletSettingsApi();
@@ -74,6 +76,7 @@ class WalletSettingController extends GetxController {
           "Preferred currency updated successfully";
 
       await fetchsettings();
+      await _syncPreferenceStorageAndBundles();
 
       return true;
     } catch (e) {
@@ -115,6 +118,7 @@ class WalletSettingController extends GetxController {
           "Bundle price display mode updated successfully";
 
       await fetchsettings();
+      await _refetchBundles();
 
       return true;
     } catch (e) {
@@ -125,6 +129,40 @@ class WalletSettingController extends GetxController {
     } finally {
       isUpdatingBundlePriceMode.value = false;
     }
+  }
+
+  Future<void> _syncPreferenceStorageAndBundles() async {
+    final box = GetStorage();
+    final preferred = allsettings.value.data?.preferredCurrency;
+    final code = preferred?.code?.toString();
+    final id = preferred?.id;
+    final symbol = preferred?.symbol?.toString();
+    final name = preferred?.name?.toString();
+
+    if (id != null) {
+      await box.write("currencypreferenceID", id);
+    }
+    if (code != null && code.isNotEmpty) {
+      await box.write("currency_code", code);
+      await box.write("currency_preference_code", code);
+    }
+    if (symbol != null && symbol.isNotEmpty) {
+      await box.write("currency_symbol", symbol);
+    } else if (code != null && code.isNotEmpty) {
+      await box.write("currency_symbol", code);
+    }
+    if (name != null && name.isNotEmpty) {
+      await box.write("currencyName", name);
+    }
+
+    await _refetchBundles();
+  }
+
+  Future<void> _refetchBundles() async {
+    if (!Get.isRegistered<BundleController>()) return;
+    final bundles = Get.find<BundleController>();
+    bundles.resetBundles();
+    await bundles.fetchallbundles();
   }
 
   Future<bool> changeWalletDeductionMode({required String mode}) async {

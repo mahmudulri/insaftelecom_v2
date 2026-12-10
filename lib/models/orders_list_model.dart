@@ -113,6 +113,14 @@ class Order {
   final String? chargedAmount;
   final Currency? chargedCurrency;
 
+  /// Multi-wallet snapshot fields (current API).
+  final String? paidPrice;
+  final String? originalPrice;
+  final String? priceCurrencyCode;
+  final String? listSellingPrice;
+  final String? listSellingCurrencyCode;
+  final bool? hasDiscount;
+
   final bool? hasWalletSnapshot;
   final PaymentSnapshot? paymentSnapshot;
 
@@ -157,6 +165,12 @@ class Order {
     this.playerId,
     this.chargedAmount,
     this.chargedCurrency,
+    this.paidPrice,
+    this.originalPrice,
+    this.priceCurrencyCode,
+    this.listSellingPrice,
+    this.listSellingCurrencyCode,
+    this.hasDiscount,
     this.hasWalletSnapshot,
     this.paymentSnapshot,
     this.performedByName,
@@ -293,6 +307,32 @@ class Order {
         ? null
         : Currency.fromJson(json["charged_currency"]),
 
+    paidPrice: json["paid_price"] == null
+        ? null
+        : json["paid_price"].toString(),
+
+    originalPrice: json["original_price"] == null
+        ? null
+        : json["original_price"].toString(),
+
+    priceCurrencyCode: json["price_currency_code"] == null
+        ? null
+        : json["price_currency_code"].toString(),
+
+    listSellingPrice: json["list_selling_price"] == null
+        ? null
+        : json["list_selling_price"].toString(),
+
+    listSellingCurrencyCode: json["list_selling_currency_code"] == null
+        ? null
+        : json["list_selling_currency_code"].toString(),
+
+    hasDiscount: json["has_discount"] == null
+        ? null
+        : json["has_discount"] is bool
+        ? json["has_discount"]
+        : json["has_discount"].toString().toLowerCase() == "true",
+
     hasWalletSnapshot: json["has_wallet_snapshot"] == null
         ? null
         : json["has_wallet_snapshot"] is bool
@@ -347,6 +387,12 @@ class Order {
     "player_id": playerId,
     "charged_amount": chargedAmount,
     "charged_currency": chargedCurrency?.toJson(),
+    "paid_price": paidPrice,
+    "original_price": originalPrice,
+    "price_currency_code": priceCurrencyCode,
+    "list_selling_price": listSellingPrice,
+    "list_selling_currency_code": listSellingCurrencyCode,
+    "has_discount": hasDiscount,
     "has_wallet_snapshot": hasWalletSnapshot,
     "payment_snapshot": paymentSnapshot?.toJson(),
     "performed_by_name": performedByName,

@@ -15,6 +15,7 @@ import 'package:insaftelecom/widgets/button_one.dart';
 import 'package:insaftelecom/widgets/drawer.dart';
 
 import '../controllers/change_balance_controller.dart';
+import '../helpers/money_currency.dart';
 
 class ChangeBalance extends StatefulWidget {
   String? subID;
@@ -306,7 +307,7 @@ class _ChangeBalanceState extends State<ChangeBalance> {
                                         height: 30,
                                       ),
                                       Text(
-                                        box.read("currency_code"),
+                                        MoneyCurrency.activeWalletCurrencyCode(),
                                         style: TextStyle(
                                           color: Colors.grey.shade600,
                                         ),

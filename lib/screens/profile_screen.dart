@@ -20,6 +20,7 @@ import 'package:insaftelecom/widgets/button_one.dart';
 import 'package:insaftelecom/widgets/drawer.dart';
 
 import '../global_controller/page_controller.dart';
+import '../helpers/money_currency.dart';
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
@@ -265,7 +266,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                   .balance
                                   .toString() +
                               " " +
-                              box.read("currency_code"),
+                              MoneyCurrency.activeWalletCurrencyCode(),
                         ),
                       ),
                       SizedBox(height: 10),
@@ -281,7 +282,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                   .loanBalance
                                   .toString() +
                               " " +
-                              box.read("currency_code"),
+                              MoneyCurrency.activeWalletCurrencyCode(),
                         ),
                       ),
                       SizedBox(height: 10),
@@ -296,7 +297,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                   .totalSoldAmount
                                   .toString() +
                               " " +
-                              box.read("currency_code"),
+                              MoneyCurrency.activeWalletCurrencyCode(),
                         ),
                       ),
                       SizedBox(height: 10),
@@ -311,7 +312,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                   .totalRevenue
                                   .toString() +
                               " " +
-                              box.read("currency_code"),
+                              MoneyCurrency.activeWalletCurrencyCode(),
                         ),
                       ),
 

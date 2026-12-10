@@ -29,6 +29,7 @@ import '../global_controller/afghan_recharge_controller.dart';
 import '../global_controller/font_controller.dart';
 import '../global_controller/recharge_config_controller.dart';
 import '../widgets/default_button1.dart';
+import '../helpers/money_currency.dart';
 
 class CreditTransfer extends StatefulWidget {
   CreditTransfer({super.key});
@@ -927,7 +928,7 @@ class _CreditTransferState extends State<CreditTransfer> {
                                                     ),
                                                   ),
                                                   Text(
-                                                    "${data.bundle.amount} ${box.read("currency_code")}",
+                                                    "${data.bundle.amount} ${MoneyCurrency.activeWalletCurrencyCode()}",
                                                     style: TextStyle(
                                                       fontWeight:
                                                           FontWeight.w500,
@@ -1195,7 +1196,7 @@ class _CreditTransferState extends State<CreditTransfer> {
                                                   ),
                                                 ),
                                                 Text(
-                                                  "${data.bundle.amount} ${box.read("currency_code")}",
+                                                  "${data.bundle.amount} ${MoneyCurrency.activeWalletCurrencyCode()}",
                                                   style: TextStyle(
                                                     fontWeight: FontWeight.w500,
                                                   ),

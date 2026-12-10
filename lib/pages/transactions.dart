@@ -1008,7 +1008,7 @@ class _TransactionsState extends State<Transactions> {
                                                       ),
                                                       SizedBox(width: 5),
                                                       Text(
-                                                        "${box.read("currency_code")} ",
+                                                        "${data.currencyCode ?? data.currency?.code ?? ''} ",
                                                         style: TextStyle(
                                                           fontSize:
                                                               screenHeight *

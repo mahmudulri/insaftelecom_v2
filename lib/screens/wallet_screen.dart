@@ -9,6 +9,7 @@ import '../controllers/wallet_details_controller.dart';
 import '../controllers/wallet_setting_controller.dart';
 import '../controllers/wallet_summary_controller.dart';
 import '../controllers/wallet_trans_controller.dart';
+import '../controllers/switch_active_wallet_controller.dart';
 import '../controllers/wallets_controller.dart';
 import '../global_controller/languages_controller.dart';
 import '../global_controller/page_controller.dart';
@@ -516,9 +517,31 @@ class _WalletScreenState extends State<WalletScreen> {
                                       ),
                                     );
                                   }).toList(),
-                                  onChanged: (value) {
+                                  onChanged: (value) async {
+                                    if (value == null) return;
+                                    final previous =
+                                        walletsController.selectedWalletId.value;
                                     walletsController.selectWallet(value);
-                                    print(value.toString());
+
+                                    final switchController =
+                                        Get.isRegistered<
+                                            SwitchActiveWalletController>()
+                                        ? Get.find<
+                                            SwitchActiveWalletController>()
+                                        : Get.put(
+                                            SwitchActiveWalletController(),
+                                          );
+
+                                    final ok = await switchController
+                                        .switchActiveWallet(walletId: value);
+
+                                    if (!ok) {
+                                      walletsController.selectWallet(previous);
+                                      Get.snackbar(
+                                        languagesController.tr("ERROR"),
+                                        switchController.responseMessage,
+                                      );
+                                    }
                                   },
                                 ),
                               ),

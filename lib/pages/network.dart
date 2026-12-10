@@ -22,6 +22,7 @@ import '../global_controller/font_controller.dart';
 import '../global_controller/languages_controller.dart';
 import '../screens/set_subreseller_pin.dart';
 import '../widgets/custom_text.dart';
+import '../helpers/money_currency.dart';
 
 class Network extends StatefulWidget {
   const Network({super.key});
@@ -889,9 +890,7 @@ class _NetworkState extends State<Network> {
                                                                                   detailsController.allsubresellerDetailsData.value.data!.reseller!.todayOrders
                                                                                       .toString() +
                                                                                   "  " +
-                                                                                  box.read(
-                                                                                    "currency_code",
-                                                                                  ),
+                                                                                  MoneyCurrency.activeWalletCurrencyCode(),
                                                                               fontSize: 12,
                                                                             ),
                                                                           ),
@@ -926,9 +925,7 @@ class _NetworkState extends State<Network> {
                                                                                   detailsController.allsubresellerDetailsData.value.data!.reseller!.totalOrders
                                                                                       .toString() +
                                                                                   "  " +
-                                                                                  box.read(
-                                                                                    "currency_code",
-                                                                                  ),
+                                                                                  MoneyCurrency.activeWalletCurrencyCode(),
                                                                               fontSize: 12,
                                                                             ),
                                                                           ),
@@ -972,9 +969,7 @@ class _NetworkState extends State<Network> {
                                                                                   detailsController.allsubresellerDetailsData.value.data!.reseller!.totalSale
                                                                                       .toString() +
                                                                                   "  " +
-                                                                                  box.read(
-                                                                                    "currency_code",
-                                                                                  ),
+                                                                                  MoneyCurrency.activeWalletCurrencyCode(),
                                                                               fontSize: 12,
                                                                             ),
                                                                           ),
@@ -1009,9 +1004,7 @@ class _NetworkState extends State<Network> {
                                                                                   detailsController.allsubresellerDetailsData.value.data!.reseller!.totalProfit
                                                                                       .toString() +
                                                                                   "  " +
-                                                                                  box.read(
-                                                                                    "currency_code",
-                                                                                  ),
+                                                                                  MoneyCurrency.activeWalletCurrencyCode(),
                                                                               fontSize: 12,
                                                                             ),
                                                                           ),
@@ -1055,9 +1048,7 @@ class _NetworkState extends State<Network> {
                                                                                   detailsController.allsubresellerDetailsData.value.data!.reseller!.todaySale
                                                                                       .toString() +
                                                                                   "  " +
-                                                                                  box.read(
-                                                                                    "currency_code",
-                                                                                  ),
+                                                                                  MoneyCurrency.activeWalletCurrencyCode(),
                                                                               fontSize: 12,
                                                                             ),
                                                                           ),
@@ -1092,9 +1083,7 @@ class _NetworkState extends State<Network> {
                                                                                   detailsController.allsubresellerDetailsData.value.data!.reseller!.todayProfit
                                                                                       .toString() +
                                                                                   "  " +
-                                                                                  box.read(
-                                                                                    "currency_code",
-                                                                                  ),
+                                                                                  MoneyCurrency.activeWalletCurrencyCode(),
                                                                               fontSize: 12,
                                                                             ),
                                                                           ),
@@ -1152,9 +1141,7 @@ class _NetworkState extends State<Network> {
                                                                           .balance
                                                                           .toString() +
                                                                       " " +
-                                                                      box.read(
-                                                                        "currency_code",
-                                                                      ),
+                                                                      MoneyCurrency.activeWalletCurrencyCode(),
                                                                 ),
                                                               ],
                                                             ),
