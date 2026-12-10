@@ -36,7 +36,10 @@ class Mypagecontroller extends GetxController {
       return;
     }
 
-    navigatorKey.currentState?.popUntil((route) => route.isFirst);
+    final navigator = navigatorKey.currentState;
+    if (navigator != null && navigator.canPop()) {
+      navigator.popUntil((route) => route.isFirst);
+    }
 
     if (selectedIndex.value == index) {
       return;

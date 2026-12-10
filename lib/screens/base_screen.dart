@@ -26,8 +26,9 @@ class _BaseScreenState extends State<BaseScreen> {
   void _onTabTap(int index) {
     if (mypagecontroller.selectedIndex.value == index) return;
 
+    // onTabSelected already calls goToMainPageByIndex — don't call it twice
+    // (double popUntil + rebuild races IME/focus and can null-crash Navigator).
     mypagecontroller.onTabSelected(index);
-    mypagecontroller.goToMainPageByIndex(index);
   }
 
   var currentIndex = 0;
@@ -67,10 +68,18 @@ class _BaseScreenState extends State<BaseScreen> {
                 child: Navigator(
                   key: mypagecontroller.navigatorKey,
                   onGenerateRoute: (_) => MaterialPageRoute(
-                    builder: (_) => Obx(
-                      () => mypagecontroller
-                          .mainPages[mypagecontroller.selectedIndex.value],
-                    ),
+                    builder: (_) => Obx(() {
+                      final pages = mypagecontroller.mainPages;
+                      final raw = mypagecontroller.selectedIndex.value;
+                      final index = (raw >= 0 && raw < pages.length) ? raw : 0;
+                      // IndexedStack keeps tab roots mounted so tab switches
+                      // don't dispose/rebuild under an active IME focus node
+                      // (was: Null check operator used on a null value on Navigator).
+                      return IndexedStack(
+                        index: index,
+                        children: pages,
+                      );
+                    }),
                   ),
                 ),
               ),
