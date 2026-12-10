@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
@@ -175,6 +176,14 @@ class _RechargeScreenState extends State<RechargeScreen> {
     // TextEditingController listener selection/cursor change হলেও fire করতে পারে.
     // Long press / Paste menu open করলে text same থাকলে ignore করবো.
     if (number == _lastProcessedNumber) {
+      return;
+    }
+
+    // Never setState while another widget (e.g. Homepages) is building.
+    if (SchedulerBinding.instance.schedulerPhase != SchedulerPhase.idle) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _onTextChanged();
+      });
       return;
     }
 
@@ -1268,20 +1277,16 @@ class _RechargeScreenState extends State<RechargeScreen> {
                                                                                   ),
                                                                                 ),
                                                                                 Spacer(),
-                                                                                PriceTextView(
-                                                                                  price: data.buyingPrice.toString(),
-                                                                                  textStyle: TextStyle(
+                                                                                DiscountedPriceText(
+                                                                                  original: data.originalBuyingPrice,
+                                                                                  price: data.buyingPrice?.toString(),
+                                                                                  currencyCode: data.currencyCode,
+                                                                                  priceStyle: const TextStyle(
                                                                                     color: Colors.black87,
                                                                                     fontSize: 15,
                                                                                     fontWeight: FontWeight.bold,
                                                                                   ),
-                                                                                ),
-                                                                                SizedBox(
-                                                                                  width: 4,
-                                                                                ),
-                                                                                Text(
-                                                                                  data.currencyCode,
-                                                                                  style: TextStyle(
+                                                                                  currencyStyle: TextStyle(
                                                                                     fontSize: 12,
                                                                                     fontWeight: FontWeight.w600,
                                                                                     color: Colors.grey.shade600,
@@ -2305,20 +2310,16 @@ class _RechargeScreenState extends State<RechargeScreen> {
                                                                                   ),
                                                                                 ),
                                                                                 Spacer(),
-                                                                                PriceTextView(
-                                                                                  price: data.buyingPrice.toString(),
-                                                                                  textStyle: TextStyle(
+                                                                                DiscountedPriceText(
+                                                                                  original: data.originalBuyingPrice,
+                                                                                  price: data.buyingPrice?.toString(),
+                                                                                  currencyCode: data.currencyCode,
+                                                                                  priceStyle: const TextStyle(
                                                                                     color: Colors.black87,
                                                                                     fontSize: 15,
                                                                                     fontWeight: FontWeight.bold,
                                                                                   ),
-                                                                                ),
-                                                                                SizedBox(
-                                                                                  width: 4,
-                                                                                ),
-                                                                                Text(
-                                                                                  data.currencyCode,
-                                                                                  style: TextStyle(
+                                                                                  currencyStyle: TextStyle(
                                                                                     fontSize: 12,
                                                                                     fontWeight: FontWeight.w600,
                                                                                     color: Colors.grey.shade600,

@@ -19,6 +19,7 @@ import '../controllers/drawer_controller.dart';
 import '../global_controller/page_controller.dart';
 import '../helpers/capture_image_helper.dart';
 import '../helpers/money_currency.dart';
+import '../helpers/price.dart';
 import '../helpers/share_image_helper.dart';
 import '../screens/order_details_screen.dart';
 import 'homepages.dart';
@@ -868,47 +869,23 @@ class _OrdersState extends State<Orders> {
                                                                     0.018,
                                                               ),
                                                               Text(" : "),
-                                                              NText(
-                                                                text:
-                                                                    NumberFormat.currency(
-                                                                      locale:
-                                                                          'en_US',
-                                                                      symbol:
-                                                                          '',
-                                                                      decimalDigits:
-                                                                          2,
-                                                                    ).format(
-                                                                      double.tryParse(
-                                                                            MoneyCurrency.buyAmountOf(data) ?? '0',
-                                                                          ) ??
-                                                                          0,
-                                                                    ),
-                                                                color: Colors
-                                                                    .grey
-                                                                    .shade700,
-                                                                fontWeight:
-                                                                    FontWeight
-                                                                        .w400,
-                                                                fontSize:
-                                                                    screenHeight *
-                                                                    0.018,
-                                                              ),
-                                                              SizedBox(
-                                                                width: 5,
-                                                              ),
-                                                              // NText(
-                                                              //   text: box.read(
-                                                              //     "currency_code",
-                                                              //   ),
-                                                              //   fontSize: 10,
-                                                              //   color:
-                                                              //       Colors.grey,
-                                                              //   fontWeight:
-                                                              //       FontWeight
-                                                              //           .w600,
-                                                              // ),
-                                                              NText(
-                                                                text: MoneyCurrency.buyCurrencyOf(data) ?? '',
+                                                              DiscountedPriceText(
+                                                                original: data.originalPrice,
+                                                                price: MoneyCurrency.buyAmountOf(data),
+                                                                currencyCode: MoneyCurrency.buyCurrencyOf(data),
+                                                                showBadge: data.hasDiscount == true ||
+                                                                    ((double.tryParse(data.originalPrice ?? '') ?? 0) >
+                                                                        (double.tryParse(MoneyCurrency.buyAmountOf(data) ?? '') ?? 0)),
+                                                                priceStyle: TextStyle(
+                                                                  color: Colors.grey.shade700,
+                                                                  fontWeight: FontWeight.w400,
+                                                                  fontSize: screenHeight * 0.018,
+                                                                ),
+                                                                currencyStyle: TextStyle(
+                                                                  color: Colors.grey.shade700,
+                                                                  fontWeight: FontWeight.w400,
+                                                                  fontSize: screenHeight * 0.015,
+                                                                ),
                                                               ),
                                                             ],
                                                           ),
@@ -1340,47 +1317,23 @@ class _OrdersState extends State<Orders> {
                                                                     0.018,
                                                               ),
                                                               Text(" : "),
-                                                              NText(
-                                                                text:
-                                                                    NumberFormat.currency(
-                                                                      locale:
-                                                                          'en_US',
-                                                                      symbol:
-                                                                          '',
-                                                                      decimalDigits:
-                                                                          2,
-                                                                    ).format(
-                                                                      double.tryParse(
-                                                                            MoneyCurrency.buyAmountOf(data) ?? '0',
-                                                                          ) ??
-                                                                          0,
-                                                                    ),
-                                                                color: Colors
-                                                                    .grey
-                                                                    .shade700,
-                                                                fontWeight:
-                                                                    FontWeight
-                                                                        .w400,
-                                                                fontSize:
-                                                                    screenHeight *
-                                                                    0.018,
-                                                              ),
-                                                              SizedBox(
-                                                                width: 5,
-                                                              ),
-                                                              // NText(
-                                                              //   text: box.read(
-                                                              //     "currency_code",
-                                                              //   ),
-                                                              //   fontSize: 10,
-                                                              //   color:
-                                                              //       Colors.grey,
-                                                              //   fontWeight:
-                                                              //       FontWeight
-                                                              //           .w600,
-                                                              // ),
-                                                              NText(
-                                                                text: MoneyCurrency.buyCurrencyOf(data) ?? '',
+                                                              DiscountedPriceText(
+                                                                original: data.originalPrice,
+                                                                price: MoneyCurrency.buyAmountOf(data),
+                                                                currencyCode: MoneyCurrency.buyCurrencyOf(data),
+                                                                showBadge: data.hasDiscount == true ||
+                                                                    ((double.tryParse(data.originalPrice ?? '') ?? 0) >
+                                                                        (double.tryParse(MoneyCurrency.buyAmountOf(data) ?? '') ?? 0)),
+                                                                priceStyle: TextStyle(
+                                                                  color: Colors.grey.shade700,
+                                                                  fontWeight: FontWeight.w400,
+                                                                  fontSize: screenHeight * 0.018,
+                                                                ),
+                                                                currencyStyle: TextStyle(
+                                                                  color: Colors.grey.shade700,
+                                                                  fontWeight: FontWeight.w400,
+                                                                  fontSize: screenHeight * 0.015,
+                                                                ),
                                                               ),
                                                             ],
                                                           ),

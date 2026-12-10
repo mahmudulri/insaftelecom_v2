@@ -158,6 +158,7 @@ class _SocialBundlesState extends State<SocialBundles> {
     final String logo = _safeString(data.service?.company?.companyLogo);
     final String sellingPrice = _safeString(data.sellingPrice);
     final String buyingPrice = _safeString(data.buyingPrice);
+    final String originalBuyingPrice = _safeString(data.originalBuyingPrice);
     final String currencyCode = _safeString(data.currencyCode);
 
     return GestureDetector(
@@ -244,6 +245,7 @@ class _SocialBundlesState extends State<SocialBundles> {
                           child: _buildCompactPrice(
                             label: languagesController.tr("BUY"),
                             price: buyingPrice,
+                            originalPrice: originalBuyingPrice,
                             currencyCode: currencyCode,
                             color: Colors.red,
                             alignment: Alignment.centerRight,
@@ -265,6 +267,7 @@ class _SocialBundlesState extends State<SocialBundles> {
   Widget _buildCompactPrice({
     required String label,
     required String price,
+    String? originalPrice,
     required String currencyCode,
     required Color color,
     required Alignment alignment,
@@ -288,27 +291,24 @@ class _SocialBundlesState extends State<SocialBundles> {
                 fontFamily: _currentFont,
               ),
             ),
-            PriceTextView(
+            DiscountedPriceText(
+              original: originalPrice,
               price: price,
-              textStyle: TextStyle(
+              currencyCode: currencyCode,
+              showBadge: false,
+              priceStyle: TextStyle(
                 fontSize: 12,
                 fontWeight: FontWeight.w600,
                 color: color,
                 fontFamily: _currentFont,
               ),
-            ),
-            if (currencyCode.isNotEmpty) ...[
-              const SizedBox(width: 3),
-              Text(
-                currencyCode,
-                style: TextStyle(
-                  fontSize: 10,
-                  fontWeight: FontWeight.w500,
-                  color: color,
-                  fontFamily: _currentFont,
-                ),
+              currencyStyle: TextStyle(
+                fontSize: 10,
+                fontWeight: FontWeight.w500,
+                color: color,
+                fontFamily: _currentFont,
               ),
-            ],
+            ),
           ],
         ),
       ),

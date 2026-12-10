@@ -214,6 +214,11 @@ class _HomepagesState extends State<Homepages> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
 
+      // Clear shared controllers after first frame (safe for IndexedStack peers).
+      conversationController.resetConversion();
+      customRechargeController.amountController.clear();
+      confirmPinController.numberController.clear();
+
       notificationController.fetchData();
 
       historyController.finalList.clear();
@@ -247,9 +252,9 @@ class _HomepagesState extends State<Homepages> {
 
   @override
   Widget build(BuildContext context) {
-    conversationController.resetConversion();
-    customRechargeController.amountController.clear();
-    confirmPinController.numberController.clear();
+    // Do NOT clear shared TextEditingControllers here — RechargeScreen (kept
+    // alive in IndexedStack) listens to numberController and setState during
+    // Homepages build causes "setState() called during build".
 
     var screenHeight = MediaQuery.of(context).size.height;
     var screenWidth = MediaQuery.of(context).size.width;
