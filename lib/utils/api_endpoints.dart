@@ -22,6 +22,12 @@ class ApiEndPoints {
   // static String publicUrl =
   //     "https://app-api-vpro-as-afghanstore.milliekit.com/api/public/";
 
+  // static String baseUrl =
+  //     "https://app-api-vpro-ti-topino.milliekit.com/api/reseller/";
+
+  // static String publicUrl =
+  //     "https://app-api-vpro-ti-topino.milliekit.com/api/public/";
+
   static OtherendPoints otherendpoints = OtherendPoints();
 }
 
