@@ -36,7 +36,7 @@ class DashboardApi {
 
     final response = await http
         .get(url, headers: ApiHeaders.authenticated())
-        .timeout(const Duration(seconds: 30));
+        .timeout(const Duration(seconds: 60));
 
     debugPrint("========== DASHBOARD API ==========");
     debugPrint("URL: $url");

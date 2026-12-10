@@ -130,10 +130,10 @@ class _SplashScreenState extends State<SplashScreen>
 
     /// Check authentication
     if (box.read("userToken") == null) {
-      Get.toNamed(onboardingscreen);
+      Get.offAllNamed(onboardingscreen);
     } else {
+      Get.offAllNamed(basescreen);
       dashboardController.fetchDashboardData();
-      Get.toNamed(basescreen);
     }
   }
 

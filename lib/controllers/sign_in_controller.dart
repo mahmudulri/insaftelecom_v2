@@ -135,22 +135,21 @@ class SignInController extends GetxController {
           debugPrintStack(stackTrace: stackTrace);
         }
 
-        /// FETCH DASHBOARD DATA
-
-        dashboardController.fetchDashboardData();
-
         /// SUCCESS MESSAGE
 
         loginsuccess.value = false;
+
+        /// Replace stack so BaseScreen is not mounted twice
+        /// (shared nested Navigator GlobalKey would duplicate).
+        Get.offAllNamed(basescreen);
+
+        /// Load dashboard after navigation (BaseScreen also triggers it).
+        dashboardController.fetchDashboardData();
 
         _showToast(
           results["message"]?.toString() ?? "Login successful",
           isSuccess: true,
         );
-
-        /// NAVIGATE TO HOME
-
-        Get.toNamed(basescreen);
       } else {
         _showError(results);
       }

@@ -10,14 +10,9 @@ class AccountDeactivatedScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Navigator(
-      onGenerateRoute: (settings) {
-        return MaterialPageRoute(
-          settings: settings,
-          builder: (_) => const _AccountDeactivatedContent(),
-        );
-      },
-    );
+    // No nested Navigator — overlay sits above GetMaterialApp's navigator.
+    // A second Navigator here caused Duplicate GlobalKey / reparenting crashes.
+    return const _AccountDeactivatedContent();
   }
 }
 

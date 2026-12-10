@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
@@ -175,12 +177,17 @@ class DashboardController extends GetxController {
     /// ========================================================
     /// GENERAL ERROR
     /// ========================================================
-    catch (error, stackTrace) {
+    on TimeoutException catch (error, stackTrace) {
       debugPrint("Dashboard API Error: $error");
-
+      debugPrintStack(stackTrace: stackTrace);
+      // Leave previous dashboard data in place; UI can retry from home tab.
+    } catch (error, stackTrace) {
+      debugPrint("Dashboard API Error: $error");
       debugPrintStack(stackTrace: stackTrace);
     } finally {
-      isLoading.value = false;
+      if (!isClosed) {
+        isLoading.value = false;
+      }
     }
   }
 
